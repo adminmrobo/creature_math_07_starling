@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상 렌더링 · creature_math_07_starling</title>
+<!-- 이 페이지는 영상(starling_build.mp4)을 한 장면씩 그리기 위한 것입니다. 브라우저에서 열면 그대로 재생됩니다. ?lang=en 이면 영어판 -->
+<style>
+<title>영상 렌더링 · creature_math_01_jellyfish</title>
+<!-- 이 페이지는 영상(jelly_build.mp4)을 한 장면씩 그리기 위한 것입니다. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#0b1030; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#0b1030; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; left:0; top:0; width:720px; height:820px; }
+  #title { position:absolute; left:0; right:0; top:34px; text-align:center; color:#e8f4ff; transition:none; }
+  #title h1 { margin:0; font-size:40px; font-weight:700; letter-spacing:-0.5px; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  #title p { margin:6px 0 0; font-size:20px; color:#9fc3dc; }
+  #hud { position:absolute; left:24px; top:770px; font:15px 'DejaVu Sans Mono',monospace; color:#7fa7c2; }
+  #code { position:absolute; left:0; top:820px; width:720px; height:460px; background:#0b1219; border-top:1px solid #1d2b38; }
+  #bar { height:40px; display:flex; align-items:center; gap:8px; padding:0 18px; border-bottom:1px solid #1a2631; color:#6f8799; font:14px 'DejaVu Sans Mono',monospace; }
+  #bar i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  #lines { padding:14px 0 0; font:19px/1.75 'DejaVu Sans Mono',monospace; color:#d7e3ee; }
+  .ln { display:flex; white-space:pre; }
+  .ln .no { width:46px; text-align:right; padding-right:16px; color:#3d5163; }
+  .ln.active { background:rgba(127,211,255,.07); }
+  .kw { color:#ff9ac1; } .fn { color:#7fd3ff; } .num { color:#f2b155; } .cm { color:#5f7f62; } .arg { color:#c7a6ff; }
+  .cur { display:inline-block; width:10px; height:22px; background:#7fd3ff; vertical-align:-4px; }
+  #status { position:absolute; left:18px; bottom:14px; font:14px 'DejaVu Sans Mono',monospace; color:#6f8799; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; background:rgba(3,10,16,.0); opacity:0; }
+  #end h2 { font-size:44px; margin:0 0 10px; text-shadow:0 2px 20px rgba(0,0,0,.7); }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div>
+  <div id="title"><h1>새 300마리, 수학 몇 줄</h1><p>creature_math_07 · 찌르레기 수학 연구실</p></div>
+  <div id="hud"></div>
+  <div id="code"><div id="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; starling_summary.py — 장별 요약 코드</div><div id="lines"></div><div id="status"></div></div>
+  <div id="end"><h2>코드 몇 줄 = 수학 일곱 가지</h2><p>이웃 찾기 · 떨어지기 · 맞추기 · 모이기</p><p>세 힘의 합 · 질서 지표 · 일곱 이웃</p><small>실제 코드와 해설: adminmrobo.github.io/creature_math_07_starling</small></div>
+</div>
+<script type="module">
+import { Flock, order } from '../js/starling-core.js';
+import { createView } from '../js/starling-render.js';
+
+const FPS = 30, TOTAL = 40 * FPS;
+const CODE = [
+  { t: [['kw', 'import'], ['', ' flock'], ['cm', '                    # 요약 코드']], at: 2.4 },
+  { t: [['', 'f = flock.'], ['fn', 'birds'], ['', '('], ['num', '300'], ['', ')'], ['cm', '            # 제각각']], at: 3.4 },
+  { t: [['', 'f.'], ['fn', 'see'], ['', '('], ['arg', 'R'], ['', '='], ['num', '3'], ['', ', '], ['arg', 'fov'], ['', '='], ['num', '270'], ['', ')'], ['cm', '       # 1장']], at: 6.5 },
+  { t: [['', 'f.'], ['fn', 'separate'], ['', '('], ['arg', 'w'], ['', '='], ['num', '1.5'], ['', ')'], ['cm', '          # 2장']], at: 10.0 },
+  { t: [['', 'f.'], ['fn', 'align'], ['', '('], ['arg', 'w'], ['', '='], ['num', '1.0'], ['', ')'], ['cm', '             # 3장']], at: 14.0 },
+  { t: [['', 'f.'], ['fn', 'cohere'], ['', '('], ['arg', 'w'], ['', '='], ['num', '1.0'], ['', ')'], ['cm', '            # 4장']], at: 18.0 },
+  { t: [['', 'f.'], ['fn', 'limit'], ['', '('], ['arg', 'force'], ['', '='], ['num', '6'], ['', ', '], ['arg', 'speed'], ['', '=('], ['num', '2.5'], ['', ','], ['num', '5'], ['', '))'], ['cm', ' # 5장']], at: 22.0 },
+  { t: [['', 'f.'], ['fn', 'nearest'], ['', '('], ['arg', 'k'], ['', '='], ['num', '7'], ['', ')'], ['cm', '            # 7장']], at: 26.0 },
+  { t: [['', 'f.'], ['fn', 'hawk'], ['', '()'], ['cm', '   # 6장 질서 지표로 확인']], at: 29.5 },
+];
+const TYPE = 1.0;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const ease = x => x * x * (3 - 2 * x);
+
+const flock = new Flock({ count: 300, wSep: 0, wAli: 0, wCoh: 0, R: 0.01, noise: 0.25, maxForce: 6, minSpeed: 2.5, maxSpeed: 5 }, { seed: 9 });
+const view = createView(document.getElementById('stage'), flock, { capture: true, pixelRatio: 1 });
+view.setFollow(false);
+
+const lines = document.getElementById('lines');
+function drawCode(t) {
+  let html = '', active = -1;
+  CODE.forEach((L, n) => {
+    if (t < L.at) return;
+    const full = L.t.map(x => x[1]).join(''), shown = Math.floor(full.length * Math.min(1, (t - L.at) / TYPE));
+    let left = shown, h = '';
+    for (const [cls, s] of L.t) { if (left <= 0) break; const part = s.slice(0, left); left -= part.length; h += cls ? `<span class="${cls}">${part.replace(/</g, '&lt;')}</span>` : part.replace(/</g, '&lt;'); }
+    const typing = shown < full.length; if (typing || n === CODE.length - 1 || t < (CODE[n + 1]?.at ?? 1e9)) active = n;
+    const cursor = (n === active && Math.floor(t * 2) % 2 === 0) ? '<span class="cur"></span>' : '';
+    html += `<div class="ln${n === active ? ' active' : ''}"><span class="no">${n + 1}</span>${h}${cursor}</div>`;
+  });
+  lines.innerHTML = html;
+}
+const hud = document.getElementById('hud'), status = document.getElementById('status'), title = document.getElementById('title'), end = document.getElementById('end');
+let frameNo = -1, cam = [0, 0, 0];
+function frame(n, draw = true) {
+  if (n !== frameNo + 1) throw new Error('frames must be sequential');
+  frameNo = n;
+  const t = n / FPS, P = flock.p;
+  P.R = 0.01 + 2.99 * ease(ramp(t, 7.5, 9.5));
+  P.wSep = 1.5 * ease(ramp(t, 11, 12.5)); P.wAli = 1.0 * ease(ramp(t, 15, 16.5)); P.wCoh = 1.0 * ease(ramp(t, 19, 20.5));
+  P.noise = 0.25 * (1 - ease(ramp(t, 15, 18))) + 0.05;
+  P.topo = t >= 27 ? 1 : 0; P.hawk = t >= 30.5 ? 1 : 0;
+  flock.step(1 / FPS);
+  if (!draw) return;
+  let m = [0, 0, 0]; for (const b of flock.birds) { m[0] += b.pos[0]; m[1] += b.pos[1]; m[2] += b.pos[2]; } m = m.map(x => x / flock.birds.length);
+  cam = cam.map((c, i) => c + (m[i] - c) * 0.05);
+  const tg = view.controls.target; tg.set(cam[0], cam[1], cam[2]);
+  const dist = 34 - 6 * ease(ramp(t, 18, 26)), az = 0.2 + 0.02 * t, el = -0.12;
+  view.camera.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  view.camera.lookAt(tg);
+  view.render();
+  title.style.opacity = String(1 - ramp(t, 2.0, 3.2));
+  end.style.opacity = String(ease(ramp(t, 36.0, 37.2)));
+  end.style.background = `rgba(3,10,16,${0.55 * ease(ramp(t, 36.0, 37.2))})`;
+  const nb = flock.birds.reduce((s, b) => s + b.nb, 0) / flock.birds.length;
+  hud.textContent = t < 3.4 ? '' : `새 ${flock.birds.length}마리 · 이웃 평균 ${nb.toFixed(1)}마리 · 질서 지표 ${order(flock.birds).toFixed(2)}`;
+  drawCode(t);
+  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length}줄`;
+}
+window.VID = { frame, TOTAL, FPS, flock, view };
+if (!new URLSearchParams(location.search).has('capture')) {
+  let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick();
+}
+</script>
+</body>
+</html>
