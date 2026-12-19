@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 1장 · 찌르레기 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch01.html">1장 해설로</a></div>
+<div class="meta">찌르레기 수학 연구실 · 활동지</div>
+<h1>1장 누가 내 이웃일까 — 거리와 시야각</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 찌르레기 한 마리가 &#x27;내 이웃&#x27;으로 여기는 새를, 거리와 보이는 각도 두 가지로 고릅니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">거리 d = √(Δx² + Δy²)       → d &lt; R 이면 가깝다<br>cos θ = (속도 · 상대 위치) ÷ (|속도| × d)   → cos θ ≥ cos(시야각 ÷ 2) 이면 보인다</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>시야각을 120°, 270°, 360°로</td><td></td><td></td></tr><tr><td>이웃 거리 R을 1.5와 4로</td><td></td><td></td></tr><tr><td>가운데 새를 무리 맨 앞으로 옮기기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>나는 (0, 0)에서 오른쪽으로 납니다. 새 A가 (3, 4)에 있을 때 거리는?</p><ol type="a"><li>7</li><li>5</li><li>25</li></ol><p class="blank">내 답과 이유: </p></li><li><p>시야각이 270°일 때 보이지 않는 자리(뒤쪽)는 몇 도일까요?</p><ol type="a"><li>90°</li><li>135°</li><li>270°</li></ol><p class="blank">내 답과 이유: </p></li><li><p>거리를 비교할 때 √를 계산하지 않아도 되는 까닭은?</p><ol type="a"><li>d &lt; R 과 d² &lt; R² 는 같은 뜻이라서</li><li>√는 항상 1보다 작아서</li><li>거리는 비교할 필요가 없어서</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>5 — 맞아요. √(3² + 4²) = √25 = 5입니다. R = 6보다 가까워요.</li><li>90° — 맞아요. 360 − 270 = 90°입니다. 앞쪽 양옆으로 135°씩 보고, 꼬리 쪽 90°는 못 봅니다.</li><li>d &lt; R 과 d² &lt; R² 는 같은 뜻이라서 — 맞아요. 거리는 0 이상이라 제곱해도 크기 순서가 그대로입니다. 25 &lt; 36이면 5 &lt; 6.</li></ol><p class="meta">숫자는 저장소의 python/ch01_neighbors.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

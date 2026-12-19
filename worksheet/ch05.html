@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 5장 · 찌르레기 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch05.html">5장 해설로</a></div>
+<div class="meta">찌르레기 수학 연구실 · 활동지</div>
+<h1>5장 세 힘을 하나로 — 벡터의 합과 크기 제한</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 떨어지기·맞추기·모이기 화살표에 무게를 곱해 더하고, 너무 크면 잘라 하나의 힘으로 만듭니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">a = w_S·S + w_A·A + w_C·C<br>|a| &gt; 최대 힘 이면  a ← a × (최대 힘 ÷ |a|)<br>v ← v + a·Δt,   속력 |v|를 [최소, 최대] 안으로</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>떨어지기 무게를 0과 4로</td><td></td><td></td></tr><tr><td>모이기 무게를 3으로</td><td></td><td></td></tr><tr><td>&#x27;크기·속력 제한 끄기&#x27; 켜고 10초 기다리기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>합 a = (0.5, 2.25)의 크기를 최대 1로 자르면?</p><ol type="a"><li>(0.5, 1)</li><li>(0.217, 0.976)</li><li>(1, 1)</li></ol><p class="blank">내 답과 이유: </p></li><li><p>크기 제한을 성분마다 따로 하면(np.clip) 무엇이 문제일까요?</p><ol type="a"><li>방향이 바뀐다</li><li>계산이 느려진다</li><li>아무 문제 없다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>속력에 최솟값(2.5)을 두는 까닭은?</p><ol type="a"><li>새는 멈춰서는 날 수 없어서</li><li>화면이 느려져서</li><li>질서 지표를 높이려고</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>(0.217, 0.976) — 맞아요. a ÷ |a| = (0.5, 2.25) ÷ 2.305 = (0.217, 0.976). 방향은 그대로, 길이만 1입니다.</li><li>방향이 바뀐다 — 맞아요. (0.5, 2.25)를 성분마다 1로 자르면 (0.5, 1)이 되어 방향이 오른쪽으로 꺾입니다.</li><li>새는 멈춰서는 날 수 없어서 — 맞아요. 제한이 없으면 맞추기·모이기가 속력을 깎아 평균 0.59까지 느려졌습니다.</li></ol><p class="meta">숫자는 저장소의 python/ch05_steer.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

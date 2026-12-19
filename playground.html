@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>찌르레기 놀이터 · creature_math_07_starling</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+</head>
+<body>
+<header>
+  <h1>찌르레기 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 찌르레기 떼</span></h1>
+  <p>끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 새 한 마리가 몸(숫자 = 지금 보고 있는 이웃 수), 머리(모음), 날개 끝(자음 ㅅ)으로 되어 있는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 무리를 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/starling-core.js</code>) 속 이름입니다.</p>
+    <div class="group">
+      <h3>새의 수 · <a href="ch06.html">6장 질서 지표</a></h3>
+      <div class="btns" id="countBtns">
+        <button data-n="100">100마리</button><button data-n="300" class="on">300마리</button><button data-n="800">800마리</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">파랑 = 질서 지표 φ (위 = 1, 모두 같은 쪽) · <a href="ch06.html">6장</a></small>
+    </div>
+    <div class="group">
+      <h3>이웃 · 1장 거리와 시야각 / 7장 일곱 이웃</h3>
+      <div class="row"><label>이웃 거리<code>R</code><span class="v" id="v-R"></span></label><input type="range" id="R" min="0.8" max="6" step="0.1"><small class="hint">작으면 작은 무리로 쪼개지고, 크면 한 덩어리 · <a href="ch01.html">1장</a></small></div>
+      <div class="row"><label>시야각(도)<code>fov</code><span class="v" id="v-fov"></span></label><input type="range" id="fov" min="60" max="360" step="10"><small class="hint">360이면 뒤도 봄</small></div>
+      <div class="btns"><button id="topo">일곱 이웃 모드 끔</button></div>
+      <div class="row"><label>가장 가까운 몇 마리<code>k</code><span class="v" id="v-k"></span></label><input type="range" id="k" min="1" max="15" step="1"><small class="hint">일곱 이웃 모드일 때만. 거리와 상관없이 k마리 · <a href="ch07.html">7장</a></small></div>
+    </div>
+    <div class="group">
+      <h3>세 규칙 · 2장 떨어지기 / 3장 맞추기 / 4장 모이기 / 5장 합</h3>
+      <div class="row"><label>떨어지기 무게<code>wSep</code><span class="v" id="v-wSep"></span></label><input type="range" id="wSep" min="0" max="5" step="0.1"><small class="hint">0이면 새들이 겹쳐 뭉침 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>떨어지는 거리<code>sepR</code><span class="v" id="v-sepR"></span></label><input type="range" id="sepR" min="0.2" max="2.5" step="0.05"></div>
+      <div class="row"><label>맞추기 무게<code>wAli</code><span class="v" id="v-wAli"></span></label><input type="range" id="wAli" min="0" max="4" step="0.1"><small class="hint">0이면 제각각, 올리면 한 방향으로 흐름 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>모이기 무게<code>wCoh</code><span class="v" id="v-wCoh"></span></label><input type="range" id="wCoh" min="0" max="4" step="0.1"><small class="hint">0이면 가장자리가 새어 나감 · <a href="ch04.html">4장</a></small></div>
+      <div class="row"><label>최대 힘<code>maxForce</code><span class="v" id="v-maxForce"></span></label><input type="range" id="maxForce" min="0.5" max="30" step="0.5"><small class="hint">작으면 느릿하게 돌고, 크면 날카롭게 꺾음 · <a href="ch05.html">5장</a></small></div>
+      <div class="row"><label>최고 속력<code>maxSpeed</code><span class="v" id="v-maxSpeed"></span></label><input type="range" id="maxSpeed" min="2.5" max="12" step="0.5"></div>
+    </div>
+    <div class="group">
+      <h3>흔들림과 매 · 6장 질서 지표</h3>
+      <div class="row"><label>흔들림<code>noise</code><span class="v" id="v-noise"></span></label><input type="range" id="noise" min="0" max="3" step="0.05"><small class="hint">올리면 질서 지표가 어느 순간 뚝 떨어짐 · <a href="ch06.html">6장</a></small></div>
+      <div class="btns"><button id="hawk">매 끔</button></div>
+      <div class="row"><label>매에게서 달아나는 무게<code>flee</code><span class="v" id="v-flee"></span></label><input type="range" id="flee" min="0" max="10" step="0.5"></div>
+    </div>
+    <div class="group">
+      <h3>빛 번짐</h3>
+      <div class="row"><label>번짐 세기<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="2.5" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐</small></div>
+    </div>
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="zoom">한 마리 따라가기</button>
+        <button id="far">멀리서 보기</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 떨어지기를 0으로 하면 새들이 한 점에 겹치고, 맞추기를 0으로 하면 모기떼처럼 웅성거립니다. 2·3장에서 이유를 볼 수 있어요.</p>
+    </div>
+  </aside>
+</div>
+<footer>
+  creature_math_07_starling · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/starling-core.js">starling-core.js</a> · 그리기 Three.js (MIT) · <a href="index.html">처음으로</a>
+</footer>
+<script type="module">
+import { Flock, DEFAULTS, order } from './js/starling-core.js';
+import { createView } from './js/starling-render.js';
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['R', 'fov', 'k', 'wSep', 'sepR', 'wAli', 'wCoh', 'maxForce', 'maxSpeed', 'noise', 'flee', 'glow'];
+const fmt = { R: 1, fov: 0, k: 0, wSep: 1, sepR: 2, wAli: 1, wCoh: 1, maxForce: 1, maxSpeed: 1, noise: 2, flee: 1, glow: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?noise=1&topo=1
+for (const k of [...keys, 'topo', 'hawk']) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+preset.count = +(Q.get('n') || 300);
+const flock = new Flock(preset, { maxBirds: 1200, seed: +(Q.get('seed') || 7) });
+if (!Q.has('cold')) for (let i = 0; i < 240; i++) flock.step(1 / 30);   // 8초 미리 날려 무리가 생긴 뒤 보여 줌 (?cold 면 처음부터)
+const view = createView(document.getElementById('stage'), flock, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+const hist = [];
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = flock.p[k]; document.getElementById('v-' + k).textContent = (+flock.p[k]).toFixed(fmt[k]); }
+  const t = document.getElementById('topo'), h = document.getElementById('hawk');
+  t.classList.toggle('on', !!flock.p.topo); t.textContent = flock.p.topo ? '일곱 이웃 모드 켬' : '일곱 이웃 모드 끔';
+  h.classList.toggle('on', !!flock.p.hawk); h.textContent = flock.p.hawk ? '매 켬' : '매 끔';
+  document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === flock.p.count));
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  flock.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+flock.p[k]).toFixed(fmt[k]);
+});
+syncUI();
+function setCount(n) { flock.p.count = n; flock.rebuild(); hist.length = 0; syncUI(); view.watchBird(null); view.zoomTo(n > 400 ? 40 : 30); }
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+if (flock.p.count > 400) view.zoomTo(40);
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = () => { view.watchBird(flock.birds[0]); view.zoomTo(7); };
+document.getElementById('far').onclick = () => { view.watchBird(null); view.zoomTo(flock.p.count > 400 ? 40 : 30); };
+document.getElementById('topo').onclick = () => { flock.p.topo = flock.p.topo ? 0 : 1; syncUI(); };
+document.getElementById('hawk').onclick = () => { flock.p.hawk = flock.p.hawk ? 0 : 1; syncUI(); };
+document.getElementById('reset').onclick = () => { Object.assign(flock.p, DEFAULTS); setCount(300); };
+// 질서 지표 그래프 (6장)
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const top = 8, bot = h - 16;
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(0, top); g.lineTo(w, top); g.moveTo(0, bot); g.lineTo(w, bot); g.stroke();
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); hist.forEach((v, i) => { const x = i / 240 * w, y = bot - v * (bot - top); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif'; g.fillText('질서 지표 φ (최근 60초)', 4, h - 3);
+}
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now(), phi = 0;
+function status() {
+  const nb = flock.birds.reduce((s, b) => s + b.nb, 0) / flock.birds.length;
+  statusEl.innerHTML =
+    `<span>새 <b>${flock.birds.length}</b>마리</span>` +
+    `<span>글자 <b>${flock.count.toLocaleString()}</b></span>` +
+    `<span>이웃 평균 <b>${nb.toFixed(1)}</b>마리</span>` +
+    `<span>질서 지표 <b>${phi.toFixed(3)}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '나는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0, tq = 0;
+function tick() { flock.step(DT); phi = order(flock.birds); tq += DT; if (tq > 0.25) { tq = 0; hist.push(phi); if (hist.length > 240) hist.shift(); } }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 2) { tick(); acc -= DT; } if (k >= 2) acc = 0; }
+  view.render(); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.STARLING = { flock, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(); drawGraph(); status(); } };
+  window.STARLING.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

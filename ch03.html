@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 같은 쪽으로 — 맞추기와 벡터 평균 · 찌르레기 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="이웃들이 나는 방향의 평균을 구해 내 방향을 그쪽으로 조금씩 돌립니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3장 같은 쪽으로 — 맞추기와 벡터 평균">
+<meta property="og:description" content="이웃들이 나는 방향의 평균을 구해 내 방향을 그쪽으로 조금씩 돌립니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "같은 쪽으로 — 맞추기와 벡터 평균", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["맞추기", "벡터 평균", "원형 평균"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch03.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 이웃 찾기</a><a href="ch02.html">2 떨어지기</a><a href="ch03.html" class=on>3 맞추기</a><a href="ch04.html">4 모이기</a><a href="ch05.html">5 세 힘의 합</a><a href="ch06.html">6 질서 지표</a><a href="ch07.html">7 일곱 이웃</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">찌르레기 수학 연구실 · 3장</div>
+<h1>같은 쪽으로 — 맞추기와 벡터 평균</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 찌르레기 떼. 노을 하늘에 글자로 된 새 수백 마리가 한 덩어리로 휘어지며 난다." width="1200" height="675"><figcaption>3D 놀이터 속 찌르레기 떼. 노을 하늘에 글자로 된 새 수백 마리가 한 덩어리로 휘어지며 난다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 이웃들이 나는 방향의 평균을 구해 내 방향을 그쪽으로 조금씩 돌립니다.</li><li><b>왜 중요한가:</b> 제각각 날던 새들이 몇 초 만에 한 방향으로 흐르는 까닭입니다. 방향을 평균하는 방법을 잘못 고르면 정반대로 날아갑니다.</li><li><b>현장에서는:</b> 드론 편대의 방향 맞추기, 물고기 떼 시뮬레이션, 여러 센서의 방향(나침반) 값을 합치는 데 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 이웃 찾기</span><i>→</i><span class="">2 떨어지기</span><i>→</i><span class="on">3 맞추기</span><i>→</i><span class="">4 모이기</span><i>→</i><span class="">5 세 힘의 합</span><i>→</i><span class="">6 질서 지표</span><i>→</i><span class="">7 일곱 이웃</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 친구 한 명은 북쪽에서 서쪽으로 10° 돈 쪽(350°)을, 다른 친구는 동쪽으로 10° 돈 쪽(10°)을 가리켜요. 평균은 어느 쪽일까요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>350 더하기 10을 2로 나누면… 180°? 남쪽이요? 이상한데요. 둘 다 거의 북쪽을 가리켰잖아요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>바로 그 이상함이 오늘의 주제예요. 방향은 숫자가 아니라 화살표로 평균해야 합니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 이웃이 날아가는 쪽을 따라 하려면 이웃들의 &#x27;평균 방향&#x27;이 필요합니다.</p>
+      <p><b>앞 방법의 한계</b> — 각도 숫자를 그냥 더해 나누면 0°와 360°가 같은 방향이라는 사실을 모릅니다. 350°와 10°의 평균이 180°, 정반대가 됩니다.</p>
+      <p><b>해법</b> — 각 이웃의 속도를 화살표(벡터)로 보고 가로끼리, 세로끼리 더해 마리 수로 나눕니다. 그 평균 화살표에서 내 속도를 빼면 &#x27;방향을 얼마나 틀어야 하나&#x27;가 나옵니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 줄다리기 줄을 여러 사람이 여러 쪽으로 당기면, 줄은 당긴 힘을 화살표로 더한 쪽으로 움직입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 평균인데 왜 각도로 하면 안 되고 화살표로 해야 해요?</div></div>
+      <p class="school">학교 수학으로 보면: 벡터의 덧셈, 평균, 좌표로 나타낸 방향(cos, sin)</p>
+      <div class="formula">평균 속도 = (v₁ + v₂ + … + vₙ) ÷ n<br>맞추기 A = 평균 속도 − 내 속도</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>vᵢ</b></td><td>i번째 이웃의 속도 화살표 (가로, 세로)</td></tr><tr><td><b>÷ n</b></td><td>이웃 수로 나눠 평균</td></tr><tr><td><b>− 내 속도</b></td><td>지금 내 화살표를 평균 화살표 끝으로 옮기려면 더해야 할 화살표</td></tr><tr><td><b>방향 → 화살표</b></td><td>각 θ는 (cos θ, sin θ)로 바꿔 더하면 360°를 넘어가는 문제가 없음</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>이웃 속도 (2, 0), (1, 1), (0, 2) → 합 (3, 3) ÷ 3 = <b>(1, 1)</b></li><li>내 속도 (2, −1) → 맞추기 A = (1, 1) − (2, −1) = <b>(−1, 2)</b> → 왼쪽 위로 틀어야 함</li><li>350°와 10°를 그냥 평균 → <b>180°</b> (틀림)</li><li>(cos 350°, sin 350°) + (cos 10°, sin 10°) = (1.970, 0) → 방향 <b>0°</b> (맞음)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 화살표로 더하면 350°와 10°가 서로 가까운 걸 저절로 알게 되는 거군요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="왼쪽은 350도와 10도 화살표를 숫자로 평균하면 180도가 되고 화살표로 더하면 0도가 되는 비교, 오른쪽은 이웃 속도 세 개의 평균과 내 속도의 차이가 맞추기 화살표인 그림">
+<defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<circle cx="170" cy="140" r="90" fill="none" stroke="#e3e8ee"/>
+<line x1="170" y1="140" x2="258.6" y2="155.6" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m3)"/><text x="262" y="170" font-size="13" fill="#2f7fb8">350°</text>
+<line x1="170" y1="140" x2="258.6" y2="124.4" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m3)"/><text x="262" y="122" font-size="13" fill="#2f7fb8">10°</text>
+<line x1="170" y1="140" x2="80" y2="140" stroke="#e2577f" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m3)"/><text x="40" y="128" font-size="13" fill="#e2577f">숫자 평균 180° ✗</text>
+<line x1="170" y1="140" x2="250" y2="140" stroke="#2f8f63" stroke-width="2" marker-end="url(#m3)"/><text x="120" y="250" font-size="13" fill="#2f8f63">화살표로 더하면 0° ✓</text>
+<g transform="translate(560,190)">
+<line x1="0" y1="0" x2="80" y2="0" stroke="#9ec5e6" stroke-width="2" marker-end="url(#m3)"/><line x1="0" y1="0" x2="40" y2="-40" stroke="#9ec5e6" stroke-width="2" marker-end="url(#m3)"/><line x1="0" y1="0" x2="0" y2="-80" stroke="#9ec5e6" stroke-width="2" marker-end="url(#m3)"/>
+<line x1="0" y1="0" x2="40" y2="-40" stroke="#2f7fb8" stroke-width="4" marker-end="url(#m3)"/><text x="44" y="-46" font-size="13" fill="#2f7fb8">평균 (1, 1)</text>
+<line x1="0" y1="0" x2="80" y2="40" stroke="#e0952f" stroke-width="3" marker-end="url(#m3)"/><text x="86" y="50" font-size="13" fill="#e0952f">내 속도 (2, −1)</text>
+<line x1="80" y1="40" x2="40" y2="-40" stroke="#e2577f" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#m3)"/><text x="96" y="0" font-size="13" fill="#e2577f">맞추기 (−1, 2)</text>
+</g>
+</svg><figcaption>방향은 화살표로 평균합니다. 평균 화살표 − 내 화살표가 맞추기 힘입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>새 쉰 마리가 제각각 날고 있습니다. 맞추기만 켜면 몇 초 만에 같은 쪽을 볼까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>각도를 평균하면 됩니다! 숫자니까 더해서 나누면 끝입니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>&#x27;각도를 그냥 평균&#x27;을 켜 봐. 북쪽 근처에서 무슨 일이 생기는지.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>0°와 360° 경계에서 새들이 갑자기 휙 뒤돌아요! 질서 지표도 1까지 안 올라가요.</div></div></div>
+  <div id="anim" data-hint="맞추기 세기와 이웃 거리를 바꿔 보세요. 아래 숫자는 질서 지표(1이면 모두 같은 쪽, 6장)입니다. &#x27;처음으로&#x27;를 누르면 방향을 다시 흩뜨립니다." data-alt="같은 쪽으로 — 맞추기와 벡터 평균 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wAli=1.0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>운동장에서 몇 명이 같은 쪽으로 뛰기 시작하면, 옆 사람만 보고 따라 뛰어도 곧 전체가 한 방향으로 달립니다.</p></div><div><h3>현장에서는</h3><p>드론 편대 비행의 &#x27;합의(consensus)&#x27; 알고리즘, 여러 센서의 방향 값 합치기, 바람 방향 통계(풍향의 평균)는 모두 각도를 벡터로 바꿔 평균합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>이웃 평균을 그대로 따라 하면 무리 전체가 너무 빨리 굳어 버립니다. 실제 새는 반응에 시간이 걸리고, 몸집·날개 힘에 따라 따라 하는 정도가 다릅니다. 여기서는 모든 새가 똑같이 반응한다고 단순하게 봤습니다.</p><p class="kicker" style="margin:10px 0 0">함께 보면 좋은 글: <a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">수리 도감 03장 · 벡터 연산 — 더하기·내적·길이·각도</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch03_alignment.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>avg = vels.mean(0)</code></td><td>속도 화살표를 가로·세로끼리 평균</td></tr><tr><td><code>avg - mine</code></td><td>맞추기 힘 = 평균 − 내 속도</td></tr><tr><td><code>np.arctan2(m[:, 1], m[:, 0])</code></td><td>더한 화살표의 방향을 각도로 되돌림</td></tr></table>
+    <pre class="code"><code># 3장 맞추기 — 이웃 속도의 평균(벡터 평균)으로 방향을 맞춘다. 각도를 그냥 평균하면 틀린다
+# 실행: python ch03_alignment.py  →  ch03_alignment.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (가로, 세로) 보기 좋게
+
+vels = np.array([[2.0, 0.0], [1.0, 1.0], [0.0, 2.0]])
+mine = np.array([2.0, -1.0])
+avg = vels.mean(0)
+print(f&quot;이웃 속도 {&#x27;, &#x27;.join(T2(v) for v in vels)} → 평균 {T2(avg)}&quot;)
+print(f&quot;맞추기 힘 = 평균 − 내 속도 = {T2(avg - mine)}&quot;)
+
+a, b = 350.0, 10.0
+print(f&quot;각도 {a:.0f}°와 {b:.0f}°를 그냥 평균 → {(a + b) / 2:.0f}°  (정반대!)&quot;)
+v = np.array([math.cos(math.radians(a)) + math.cos(math.radians(b)), math.sin(math.radians(a)) + math.sin(math.radians(b))])
+print(f&quot;벡터로 더해서 방향 → {round(math.degrees(math.atan2(v[1], v[0]))) % 360:.0f}°&quot;)
+
+# 50마리, 이웃 평균 방향으로 돌기만: 질서 지표(1이면 모두 같은 쪽)가 커짐
+rng = np.random.default_rng(3)
+N, L, R = 50, 10.0, 2.5
+pos = rng.uniform(0, L, (N, 2)); ang = rng.uniform(-np.pi, np.pi, N)
+order = []
+for step in range(120):
+    u = np.c_[np.cos(ang), np.sin(ang)]
+    order.append(np.linalg.norm(u.sum(0)) / N)
+    d = pos[:, None, :] - pos[None, :, :]; d -= L * np.round(d / L)
+    nb = (d ** 2).sum(2) &lt; R * R
+    m = nb.astype(float) @ u
+    ang = np.arctan2(m[:, 1], m[:, 0])
+    pos = (pos + 0.1 * np.c_[np.cos(ang), np.sin(ang)]) % L
+print(f&quot;질서 지표: 처음 {order[0]:.3f} → 10걸음 {order[10]:.3f} → 120걸음 {order[-1]:.3f}&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 3.6), dpi=110)
+ax.plot(order, color=&quot;#2f7fb8&quot;, lw=2); ax.set_ylim(0, 1.05)
+ax.set_xlabel(&quot;step&quot;); ax.set_ylabel(&quot;order (|sum of unit velocities| / N)&quot;); ax.set_title(&quot;Alignment only: 50 birds turn the same way&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_alignment.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">이웃 속도 (2, 0), (1, 1), (0, 2) → 평균 (1, 1)
+맞추기 힘 = 평균 − 내 속도 = (-1, 2)
+각도 350°와 10°를 그냥 평균 → 180°  (정반대!)
+벡터로 더해서 방향 → 0°
+질서 지표: 처음 0.240 → 10걸음 0.998 → 120걸음 1.000</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch03_alignment.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch03_alignment.webp" alt="같은 쪽으로 — 맞추기와 벡터 평균 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch03_alignment.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 보이드의 &#x27;맞추기&#x27;를 계산하는 코드를 써 줘.
+- 이웃 속도 (2, 0), (1, 1), (0, 2)의 평균과, 내 속도 (2, -1)에 대한 맞추기 힘(평균 − 내 속도)을 출력한다.
+- 각도 350°와 10°를 숫자로 평균한 값과, (cos, sin) 화살표로 더해 구한 방향(0~360°)을 함께 출력한다.
+- 시드 3으로 50마리를 한 변 10인 정사각형(가장자리가 이어진 공간)에 흩고, 반경 2.5 안 이웃(자기 포함)의 단위 방향 합으로 방향을 정한 뒤 0.1씩 나아가기를 120번 한다.
+- 매 걸음 질서 지표 = |단위 속도의 합| ÷ 50 을 기록해, 처음·10걸음·120걸음 값을 출력하고 그래프로 그린다. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>방향을 각도 숫자로 평균하는지 — 350°와 10°에서 180°가 나오면 벡터로 바꾸지 않은 것입니다.</li><li>맞추기 힘을 &#x27;평균 − 내 속도&#x27;가 아니라 평균 그 자체로 쓰는지 — 그러면 새가 이미 같은 쪽이어도 계속 가속합니다.</li><li>가장자리가 이어진 공간에서 거리를 잴 때 반대편 이웃을 빼먹는지 확인하세요(d − L × round(d ÷ L)).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 합 (3, 3)을 이웃 수 3으로 나누면 (1, 1)입니다." data-wrong="가로끼리 더하면 3, 세로끼리 더하면 3이에요. 이웃 수로 나누는 것까지 해야 평균입니다."><b>질문 1. 이웃 속도가 (2, 0), (1, 1), (0, 2)일 때 평균 속도는?</b><div class="opts"><button class="opt" data-ok="0">(3, 3)</button><button class="opt" data-ok="1">(1, 1)</button><button class="opt" data-ok="0">(2, 2)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 평균 − 내 속도 = 0이라 더 틀 필요가 없습니다." data-wrong="맞추기 = 평균 속도 − 내 속도예요. 둘이 같으면?"><b>질문 2. 내 속도가 이미 이웃 평균과 같다면 맞추기 힘은?</b><div class="opts"><button class="opt" data-ok="0">평균 속도만큼</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">내 속도의 두 배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 위쪽과 아래쪽 화살표가 서로 지워집니다. 이웃이 정반대로 나뉘면 평균 방향이 없습니다." data-wrong="(0, 1)과 (0, −1)을 더해 보세요."><b>질문 3. 방향 90°와 270°를 화살표로 더하면?</b><div class="opts"><button class="opt" data-ok="0">180°</button><button class="opt" data-ok="0">0°</button><button class="opt" data-ok="1">길이 0 — 방향이 정해지지 않는다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>같은 쪽으로 날게 되었습니다. 그런데 무리 가장자리의 새가 조금씩 바깥으로 새어 나가요. 다음 장은 &#x27;가운데로 모이기&#x27;입니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 앞 장</small>2장 떨어지기</a><a class="next" href="ch04.html"><small>다음 장 →</small>4장 모이기</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>맞추기</dt><dd>이웃 속도의 평균 − 내 속도. 방향을 이웃과 같게 틂</dd><dt>벡터 평균</dt><dd>화살표를 가로·세로끼리 더해 개수로 나눔. 각도 평균의 360° 문제가 없음</dd><dt>원형 평균</dt><dd>각도를 (cos, sin)으로 바꿔 평균한 뒤 다시 각도로 되돌리는 방법</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

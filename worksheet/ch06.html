@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 6장 · 찌르레기 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch06.html">6장 해설로</a></div>
+<div class="meta">찌르레기 수학 연구실 · 활동지</div>
+<h1>6장 얼마나 질서 있게 나나 — 질서 지표와 흔들림</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 모든 새의 방향 화살표(길이 1)를 더한 길이를 마리 수로 나눠, 무리가 얼마나 한 방향인지 0~1로 잽니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">φ = | v̂₁ + v̂₂ + … + v̂ₙ | ÷ N      (v̂ = v ÷ |v|, 길이 1)<br>φ = 1 : 모두 같은 쪽,   φ ≈ 1/√N : 제멋대로</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>흔들림을 0, 2, 4로</td><td></td><td></td></tr><tr><td>이웃 거리를 0.5로</td><td></td><td></td></tr><tr><td>흔들림 2에서 새 수를 늘리기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>새 두 마리가 0°와 180°로 날고 있습니다. 질서 지표 φ는?</p><ol type="a"><li>0.5</li><li>0</li><li>1</li></ol><p class="blank">내 답과 이유: </p></li><li><p>질서 지표 φ가 1이라는 것은?</p><ol type="a"><li>모두 같은 쪽으로 난다</li><li>모두 같은 속력이다</li><li>모두 한 점에 모였다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>흔들림 η를 0.5에서 5.5로 올릴 때 φ는 어떻게 바뀌나요? (300마리)</p><ol type="a"><li>곧은 선으로 천천히 줄어든다</li><li>한동안 높다가 3~4 근처에서 크게 떨어진다</li><li>변하지 않는다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0 — 맞아요. 길이 1 화살표 두 개가 정반대라 서로 지워져 합의 길이가 0입니다.</li><li>모두 같은 쪽으로 난다 — 맞아요. 길이 1 화살표 N개가 모두 같은 쪽이면 합의 길이가 N, ÷ N = 1입니다.</li><li>한동안 높다가 3~4 근처에서 크게 떨어진다 — 맞아요. 0.99, 0.90, 0.72, 0.50, 0.16, 0.06 — 가운데에서 급하게 무너지는 상전이입니다.</li></ol><p class="meta">숫자는 저장소의 python/ch06_order.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

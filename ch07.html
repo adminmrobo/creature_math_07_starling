@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="&#x27;거리 R 안&#x27;이 아니라 &#x27;가장 가까운 일곱 마리&#x27;를 이웃으로 봅니다. 그리고 비교해야 할 쌍의 수를 셉니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수">
+<meta property="og:description" content="&#x27;거리 R 안&#x27;이 아니라 &#x27;가장 가까운 일곱 마리&#x27;를 이웃으로 봅니다. 그리고 비교해야 할 쌍의 수를 셉니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["위상적 이웃", "조합 ₙC₂", "밀도"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 이웃 찾기</a><a href="ch02.html">2 떨어지기</a><a href="ch03.html">3 맞추기</a><a href="ch04.html">4 모이기</a><a href="ch05.html">5 세 힘의 합</a><a href="ch06.html">6 질서 지표</a><a href="ch07.html" class=on>7 일곱 이웃</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">찌르레기 수학 연구실 · 7장</div>
+<h1>거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수</h1>
+<figure class="hero"><img src="img/preview_hawk.webp" alt="빨간 매(ㅎ 글자)가 가로지르자 무리가 둘로 갈라지며 구멍이 뚫린다." width="1200" height="675"><figcaption>빨간 매(ㅎ 글자)가 가로지르자 무리가 둘로 갈라지며 구멍이 뚫린다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> &#x27;거리 R 안&#x27;이 아니라 &#x27;가장 가까운 일곱 마리&#x27;를 이웃으로 봅니다. 그리고 비교해야 할 쌍의 수를 셉니다.</li><li><b>왜 중요한가:</b> 무리가 퍼졌다 좁아졌다 해도 끊기지 않는 비결이고, 수천 마리를 계산할 수 있게 해 주는 지름길입니다.</li><li><b>현장에서는:</b> 실제 찌르레기 떼를 3D로 촬영한 연구가 &#x27;약 7마리&#x27;를 찾았고, 휴대폰 지도·추천 시스템의 &#x27;가장 가까운 k개 찾기&#x27;, 통신망 설계에 같은 생각이 쓰입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 이웃 찾기</span><i>→</i><span class="">2 떨어지기</span><i>→</i><span class="">3 맞추기</span><i>→</i><span class="">4 모이기</span><i>→</i><span class="">5 세 힘의 합</span><i>→</i><span class="">6 질서 지표</span><i>→</i><span class="on">7 일곱 이웃</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 매가 나타나면 무리가 확 퍼졌다가 다시 모여요. 퍼진 순간, 거리 R 안의 이웃은 어떻게 될까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>간격이 넓어지니까 R 안에 아무도 없는 새가 생기겠네요. 그 새는 혼자 떨어져 나가고요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그래서 진짜 찌르레기는 다른 방법을 쓰는 것 같아요. 거리와 상관없이 &#x27;가장 가까운 몇 마리&#x27;를 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 무리의 밀도는 늘 바뀝니다. 매를 피할 때는 퍼지고, 쉴 곳 위에서는 빽빽해집니다.</p>
+      <p><b>앞 방법의 한계</b> — 거리 R 안만 보면, 무리가 두 배 퍼질 때 이웃 수가 평면에서는 1/4로 줄어 무리가 조각조각 끊어집니다. 또 모든 새가 모든 새와 거리를 재면 쌍의 수가 N(N−1)/2로 늘어 1만 마리면 5천만 번입니다.</p>
+      <p><b>해법</b> — 새마다 가장 가까운 k마리(찌르레기는 약 6~7마리)만 이웃으로 봅니다. 밀도가 바뀌어도 이웃 수는 늘 7이라 무리가 이어지고, 공간을 칸으로 나눠 가까운 칸만 찾으면 계산도 줄어듭니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> &#x27;반경 10 m 안의 사람&#x27;이 아니라 &#x27;가장 가까운 일곱 명&#x27;과 손을 잡으면, 사람들이 퍼져도 줄이 끊기지 않습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> N(N−1)/2는 어디서 나온 거예요? 왜 2로 나눠요?</div></div>
+      <p class="school">학교 수학으로 보면: 경우의 수와 조합(ₙC₂), 넓이와 밀도(반지름이 두 배면 넓이 네 배)</p>
+      <div class="formula">쌍의 수 = N(N − 1) ÷ 2 = ₙC₂<br>거리 R 안의 이웃 수 ≈ 밀도 × πR²  (퍼짐 s배 → 1/s²배)<br>위상적 이웃 수 = k  (퍼짐과 상관없음)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>N − 1</b></td><td>한 마리가 비교할 상대 수(나 빼고)</td></tr><tr><td><b>÷ 2</b></td><td>A–B와 B–A는 같은 쌍이라 두 번 센 것을 반으로</td></tr><tr><td><b>밀도</b></td><td>넓이 1에 든 새의 수. 무리가 s배 퍼지면 넓이는 s²배라 밀도는 1/s²</td></tr><tr><td><b>k</b></td><td>가장 가까운 이웃 수. 찌르레기 관찰값 약 6~7</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>300마리: 300 × 299 ÷ 2 = <b>44,850</b>쌍.  1만 마리: <b>49,995,000</b>쌍</li><li>7마리씩만 보면 300마리 2,100번, 1만 마리 <b>70,000</b>번</li><li>200마리를 퍼뜨리면 거리 1.5 안의 이웃 평균: 1배 12.0 → 2배 2.9 → 3배 <b>1.4</b>마리</li><li>3배 퍼졌을 때 무리 수: 거리 기준 <b>93</b>조각, 7마리 기준 <b>1</b>무리 그대로</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 악수할 때 둘이 한 번이면 되는 것처럼 쌍은 반으로 나누는 거군요. 7마리만 보면 그 수천만 번이 수만 번으로 줄고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="같은 새들을 3배 퍼뜨렸을 때, 왼쪽 거리 기준은 반경 안에 이웃이 없어 연결이 끊기고, 오른쪽 일곱 마리 기준은 각자 가장 가까운 새들과 이어져 한 그물로 남는 그림">
+<rect width="860" height="300" fill="#fff"/>
+<text x="40" y="30" font-size="15" fill="#1b2430">거리 R 안만 보기 (퍼진 무리)</text>
+<text x="470" y="30" font-size="15" fill="#1b2430">가장 가까운 k마리 보기 (같은 무리)</text>
+<g fill="#2f7fb8">
+<circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/>
+</g>
+<g fill="none" stroke="#c9d3dd" stroke-dasharray="3 4"><circle cx="80" cy="90" r="45"/><circle cx="230" cy="200" r="45"/><circle cx="330" cy="160" r="45"/></g>
+<text x="40" y="292" font-size="13" fill="#e2577f">반경 안에 아무도 없음 → 이웃 0, 무리가 끊어짐</text>
+<g transform="translate(430,0)">
+<g stroke="#9ec5e6" stroke-width="2"><line x1="80" y1="90" x2="170" y2="70"/><line x1="80" y1="90" x2="120" y2="180"/><line x1="170" y1="70" x2="260" y2="110"/><line x1="260" y1="110" x2="330" y2="160"/><line x1="120" y1="180" x2="230" y2="200"/><line x1="230" y1="200" x2="330" y2="160"/><line x1="230" y1="200" x2="300" y2="260"/><line x1="120" y1="180" x2="90" y2="260"/><line x1="260" y1="110" x2="230" y2="200"/><line x1="300" y1="260" x2="330" y2="160"/></g>
+<g fill="#2f7fb8"><circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/></g>
+<text x="40" y="292" font-size="13" fill="#2f8f63">거리와 상관없이 가장 가까운 새와 이어짐 → 한 무리</text>
+</g>
+</svg><figcaption>퍼진 무리에서 거리 기준은 끊어지고, 가장 가까운 k마리 기준은 이어져 있습니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>새 이백 마리를 천천히 퍼뜨려 보세요. 거리 기준과 일곱 마리 기준 중 어느 쪽이 먼저 끊어질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>모든 새끼리 다 재면 됩니다! 컴퓨터는 빠르니까 문제없습니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>1만 마리면 5천만 쌍이야. 1초에 30번이면? 그리고 퍼짐을 3배로 올려 봐.</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>거리 기준은 3배에서 아흔 조각이 넘는데, 일곱 마리 기준은 그대로 한 무리예요. 이어진 선도 훨씬 적고요.</div></div></div>
+  <div id="anim" data-hint="퍼짐 배율과 k(또는 거리 R)를 바꿔 보세요. 선은 이웃 관계, 아래 숫자는 무리 조각 수와 쌍의 수입니다." data-alt="거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?topo=1&k=7">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>공연이 끝나 사람들이 흩어질 때 &#x27;반경 10 m 안의 일행&#x27;을 찾으면 금세 놓치지만, &#x27;가장 가까운 일행 몇 명&#x27;만 계속 보면 무리가 유지됩니다.</p></div><div><h3>현장에서는</h3><p>이탈리아 연구진이 로마의 찌르레기 떼를 여러 카메라로 3D 촬영해, 새마다 거리와 상관없이 약 6~7마리와 상호작용한다는 것을 밝혔습니다. 지도 앱의 &#x27;가장 가까운 가게 k곳&#x27;, 추천 시스템의 k-최근접 이웃, 무선 센서망의 연결 설계도 같은 생각을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>&#x27;7마리&#x27;는 로마 찌르레기 몇 무리의 평균이고, 다른 새나 조건에서는 다를 수 있습니다. 또 가장 가까운 k마리를 정확히 찾는 데도 계산이 들어 큰 무리에서는 칸 나누기나 나무 구조(k-d 트리)를 함께 씁니다. 놀이터의 7마리 모드는 이해를 돕기 위해 모든 새와 거리를 잽니다.</p><p class="kicker" style="margin:6px 0 0">근거: Ballerini, M. et al. (2008) Interaction ruling animal collective behavior depends on topological rather than metric distance, PNAS 105(4)</p><p class="kicker" style="margin:10px 0 0">함께 보면 좋은 글: <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">거리로 가르는 분류 대회 — LDA·KNN·SVM·SVC</a> · <a href="https://adminmrobo.github.io/vector_db_lab/03_vector_store.html">벡터 DB 연구실 3장 · 벡터 창고 — 저장·색인·검색</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_topology.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>N*(N-1)//2</code></td><td>쌍의 수 ₙC₂</td></tr><tr><td><code>np.argsort(d2, axis=1)[:, :K]</code></td><td>새마다 가장 가까운 K마리 고르기</td></tr><tr><td><code>groups(adj)</code></td><td>이어진 새끼리 묶어 무리 조각 세기</td></tr></table>
+    <pre class="code"><code># 7장 일곱 이웃 — 거리 대신 &#x27;가장 가까운 7마리&#x27;를 보면 무리가 퍼져도 끊기지 않는다. 쌍의 수 N(N−1)/2
+# 실행: python ch07_topology.py  →  ch07_topology.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for N in (300, 10000):
+    print(f&quot;{N:,}마리가 서로를 모두 비교하면 쌍 {N*(N-1)//2:,}개, 7마리씩만 보면 {N*7:,}번&quot;)
+
+def groups(adj):
+    n = len(adj); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(adj[k])[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+
+rng = np.random.default_rng(7)
+base = rng.uniform(-5, 5, (200, 2))
+R, K = 1.5, 7
+rows = []
+for s in (1, 2, 3):
+    p = base * s
+    d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+    metric = d2 &lt; R * R
+    idx = np.argsort(d2, axis=1)[:, :K]; topo = np.zeros_like(metric); np.put_along_axis(topo, idx, True, axis=1)
+    topo = topo | topo.T; m2 = metric | metric.T
+    rows.append((s, metric.sum(1).mean(), groups(m2), groups(topo)))
+    print(f&quot;퍼진 배율 {s}: 거리 {R} 안의 이웃 평균 {metric.sum(1).mean():.1f}마리 · 무리 수 — 거리 기준 {groups(m2)}개, 7마리 기준 {groups(topo)}개&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+p = base * 3
+d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+for ax, title, mode in zip(axs, (f&quot;spread x3, metric radius {R}&quot;, f&quot;spread x3, {K} nearest&quot;), (&quot;m&quot;, &quot;t&quot;)):
+    if mode == &quot;m&quot;: A = d2 &lt; R * R
+    else:
+        A = np.zeros_like(d2, bool); np.put_along_axis(A, np.argsort(d2, axis=1)[:, :K], True, axis=1)
+    for i, j in zip(*np.where(np.triu(A | A.T))): ax.plot(*p[[i, j]].T, color=&quot;#9ec5e6&quot;, lw=0.6)
+    ax.scatter(p[:, 0], p[:, 1], s=8, c=&quot;#2f7fb8&quot;); ax.set_title(title); ax.set_aspect(&quot;equal&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_topology.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">300마리가 서로를 모두 비교하면 쌍 44,850개, 7마리씩만 보면 2,100번
+10,000마리가 서로를 모두 비교하면 쌍 49,995,000개, 7마리씩만 보면 70,000번
+퍼진 배율 1: 거리 1.5 안의 이웃 평균 12.0마리 · 무리 수 — 거리 기준 1개, 7마리 기준 1개
+퍼진 배율 2: 거리 1.5 안의 이웃 평균 2.9마리 · 무리 수 — 거리 기준 32개, 7마리 기준 1개
+퍼진 배율 3: 거리 1.5 안의 이웃 평균 1.4마리 · 무리 수 — 거리 기준 93개, 7마리 기준 1개</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch07_topology.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch07_topology.webp" alt="거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_topology.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;거리 이웃&#x27;과 &#x27;가장 가까운 k마리 이웃&#x27;을 비교하는 코드를 써 줘.
+- N = 300, 10000일 때 쌍의 수 N(N-1)/2와 7마리씩만 볼 때의 수 N × 7을 쉼표를 넣어 출력한다.
+- 시드 7로 200마리를 (-5~5) 정사각형에 흩는다. 자리를 1, 2, 3배로 퍼뜨리며:
+  거리 1.5 안의 이웃 평균 수, 거리 기준으로 이어진 무리 조각 수, 가장 가까운 7마리 기준(양쪽 어느 한쪽이라도 고르면 연결)으로 이어진 무리 조각 수를 출력한다.
+- 그림: 3배 퍼졌을 때 두 기준의 연결선을 나란히. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>쌍의 수를 2로 나누지 않는지 — 300마리에서 44,850이 아니라 89,700이 나오면 A–B와 B–A를 두 번 센 것입니다.</li><li>가장 가까운 k마리에 나 자신(거리 0)을 넣는지 — 대각선을 무한대로 두지 않으면 실제로는 6마리만 고르게 됩니다.</li><li>퍼뜨릴 때 거리 R도 함께 키우는지 — 그러면 거리 기준도 끊어지지 않아 비교가 무의미해집니다. R은 1.5로 고정해야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 300 × 299 ÷ 2 = 44,850. A–B와 B–A는 같은 쌍이라 반으로 나눕니다." data-wrong="한 마리가 나머지 299마리와 재니 300 × 299인데, 같은 쌍을 두 번 셌어요. 2로 나눠 보세요."><b>질문 1. 새 300마리가 서로 모두 거리를 재면 몇 쌍일까요?</b><div class="opts"><button class="opt" data-ok="0">90,000</button><button class="opt" data-ok="0">89,700</button><button class="opt" data-ok="1">44,850</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 넓이가 2² = 4배라 밀도가 1/4. 파이썬에서도 12.0 → 2.9마리였습니다." data-wrong="반지름이 두 배면 넓이는 몇 배인지 떠올려 보세요."><b>질문 2. 무리가 2배로 퍼지면, 평면에서 거리 R 안의 이웃 수는 대략?</b><div class="opts"><button class="opt" data-ok="0">1/2</button><button class="opt" data-ok="1">1/4</button><button class="opt" data-ok="0">그대로</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. Ballerini 등(2008)이 로마의 찌르레기 떼에서 약 6~7마리를 찾았습니다." data-wrong="이 장의 제목에 힌트가 있어요."><b>질문 3. 찌르레기 떼를 3D로 촬영한 연구가 찾은 상호작용 이웃 수는?</b><div class="opts"><button class="opt" data-ok="0">약 2마리</button><button class="opt" data-ok="1">약 6~7마리</button><button class="opt" data-ok="0">무리 전체</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>일곱 마리만 봐도 수천 마리가 한 몸처럼 납니다. 이제 실전 연습장에서 일곱 가지를 섞어 문제를 풀어 보세요.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 질서 지표</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>위상적 이웃</dt><dd>거리와 상관없이 가장 가까운 k마리. 찌르레기는 약 6~7마리</dd><dt>조합 ₙC₂</dt><dd>N개에서 2개를 고르는 경우의 수 N(N−1)/2. 모든 쌍 비교의 계산량</dd><dt>밀도</dt><dd>넓이당 개체 수. 무리가 s배 퍼지면 1/s²배</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="이웃들 자리의 평균(무게중심)을 구해 그쪽으로 다가갑니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 가운데로 — 모이기와 무게중심">
+<meta property="og:description" content="이웃들 자리의 평균(무게중심)을 구해 그쪽으로 다가갑니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "가운데로 — 모이기와 무게중심", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["모이기", "무게중심", "국소 규칙"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 이웃 찾기</a><a href="ch02.html">2 떨어지기</a><a href="ch03.html">3 맞추기</a><a href="ch04.html" class=on>4 모이기</a><a href="ch05.html">5 세 힘의 합</a><a href="ch06.html">6 질서 지표</a><a href="ch07.html">7 일곱 이웃</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">찌르레기 수학 연구실 · 4장</div>
+<h1>가운데로 — 모이기와 무게중심</h1>
+<figure class="hero"><img src="img/preview_wide.webp" alt="800마리가 노을 하늘에서 리본처럼 휘어지는 찌르레기 떼." width="1200" height="675"><figcaption>800마리가 노을 하늘에서 리본처럼 휘어지는 찌르레기 떼.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 이웃들 자리의 평균(무게중심)을 구해 그쪽으로 다가갑니다.</li><li><b>왜 중요한가:</b> 떨어지기와 맞추기만으로는 무리 가장자리가 조금씩 흩어집니다. 모이기가 있어야 무리가 덩어리로 남습니다.</li><li><b>현장에서는:</b> 드론이 목표 지점 둘레에 모이기, 지도에서 여러 가게의 가운데 찾기, 무리 짓기(군집 분석)의 중심 계산에 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 이웃 찾기</span><i>→</i><span class="">2 떨어지기</span><i>→</i><span class="">3 맞추기</span><i>→</i><span class="on">4 모이기</span><i>→</i><span class="">5 세 힘의 합</span><i>→</i><span class="">6 질서 지표</span><i>→</i><span class="">7 일곱 이웃</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 친구 셋이 (2, 1), (4, 3), (3, −1)에 서 있어요. 셋 모두에게 가장 공평한 만남 장소는 어디일까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>가로는 2, 4, 3의 평균 3, 세로는 1, 3, −1의 평균 1… (3, 1)이요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 자리가 무게중심이에요. 새는 이웃의 무게중심 쪽으로 조금씩 다가갑니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 무리 가장자리의 새는 한쪽에만 이웃이 있어서, 떨어지기 힘에 밀려 바깥으로 빠져나가기 쉽습니다.</p>
+      <p><b>앞 방법의 한계</b> — 무리 전체의 한가운데로 모두 모이게 하면, 한 무리가 둘로 갈라져야 할 때도 억지로 하나로 뭉칩니다. 또 새는 수천 마리 전체의 가운데를 알 수 없습니다.</p>
+      <p><b>해법</b> — 내가 볼 수 있는 이웃들 자리의 평균(무게중심)만 구해, (무게중심 − 내 자리) 쪽으로 다가갑니다. 나 자신은 평균에 넣지 않습니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 소풍에서 친구들 무리를 놓치면, 보이는 친구들의 한가운데로 걸어가면 다시 무리에 섞입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 평균만 구하면 되는데, 왜 무게중심이라고 불러요?</div></div>
+      <p class="school">학교 수학으로 보면: 좌표의 평균, 삼각형의 무게중심, 벡터의 뺄셈</p>
+      <div class="formula">무게중심 c = (p₁ + p₂ + … + pₙ) ÷ n<br>모이기 C = c − 내 자리</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>pᵢ</b></td><td>i번째 이웃의 자리 (가로, 세로)</td></tr><tr><td><b>c</b></td><td>이웃 자리의 평균. 같은 무게의 점들을 판에 붙였을 때 균형이 잡히는 곳</td></tr><tr><td><b>c − 내 자리</b></td><td>나에게서 무게중심으로 가는 화살표</td></tr><tr><td><b>나는 빼기</b></td><td>나까지 평균에 넣으면 c가 나 쪽으로 끌려와 힘이 약해짐</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>이웃 (2, 1), (4, 3), (3, −1) → c = (9 ÷ 3, 3 ÷ 3) = <b>(3, 1)</b></li><li>나는 (0, 0) → 모이기 C = (3, 1) − (0, 0) = <b>(3, 1)</b>, 거리 √10 = 3.162</li><li>나까지 넣어 넷으로 평균하면 (2.25, 0.75) → 힘이 <b>3/4</b>로 약해짐</li><li>흩어진 60마리를 6초 모으면: 이웃(반경 3) 무게중심이면 <b>11</b>무리, 전체 무게중심이면 1무리</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 종이 삼각형을 손가락 하나로 받칠 수 있는 곳이 무게중심이죠. 새들이 그 점을 향해 가는 거네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="이웃 세 마리 (2,1), (4,3), (3,-1)이 이루는 삼각형의 무게중심 (3,1)과, 원점의 나에서 그쪽으로 가는 모이기 화살표 그림">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#2f8f63"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<g stroke="#eef1f4"><line x1="100" y1="0" x2="100" y2="280"/><line x1="0" y1="190" x2="860" y2="190"/></g>
+<polygon points="220,130 340,10 280,250" fill="#d8ecf8" stroke="#2f7fb8" stroke-dasharray="4 4"/>
+<circle cx="220" cy="130" r="8" fill="#2f7fb8"/><text x="150" y="122" font-size="13" fill="#2f7fb8">(2, 1)</text>
+<circle cx="340" cy="10" r="8" fill="#2f7fb8"/><text x="352" y="22" font-size="13" fill="#2f7fb8">(4, 3)</text>
+<circle cx="280" cy="250" r="8" fill="#2f7fb8"/><text x="292" y="262" font-size="13" fill="#2f7fb8">(3, −1)</text>
+<path d="M272 122 L288 138 M288 122 L272 138" stroke="#e2577f" stroke-width="3"/><text x="296" y="124" font-size="14" fill="#e2577f">무게중심 (3, 1)</text>
+<circle cx="100" cy="190" r="9" fill="#e0952f"/><text x="60" y="216" font-size="14" fill="#1b2430">나 (0, 0)</text>
+<line x1="100" y1="190" x2="270" y2="133" stroke="#2f8f63" stroke-width="3" marker-end="url(#m4)"/><text x="130" y="168" font-size="13" fill="#2f8f63">모이기 (3, 1)</text>
+<text x="520" y="110" font-size="15" fill="#1b2430">c = (2+4+3, 1+3−1) ÷ 3</text><text x="520" y="140" font-size="15" fill="#1b2430">  = (3, 1)</text><text x="520" y="180" font-size="14" fill="#5b6878">나는 평균에 넣지 않아요</text>
+</svg><figcaption>이웃 자리를 평균한 무게중심을 향하는 화살표가 모이기 힘입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>흩어진 새 예순 마리입니다. 모이기를 켜면 몇 무리가 될까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>무조건 전체 한가운데로 모으면 됩니다! 그게 가장 확실합니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>&#x27;전체 무게중심 쓰기&#x27;를 켜 봐. 진짜 새가 수천 마리의 한가운데를 알 수 있을까?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>전체로 하면 다 한 점으로 빨려 들어가요. 이웃만 보면 작은 무리 여럿이 생기고 저마다 덩어리로 남아요.</div></div></div>
+  <div id="anim" data-hint="모이기 세기와 이웃 거리를 바꿔 보세요. 분홍 ×가 새마다 보는 무게중심(몇 마리만 표시)입니다. 캔버스를 누르면 새를 다시 흩뜨립니다." data-alt="가운데로 — 모이기와 무게중심 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wCoh=1.0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>공연장에서 친구 무리를 찾을 때, 무대 한가운데가 아니라 &#x27;보이는 친구들의 가운데&#x27;로 가면 됩니다.</p></div><div><h3>현장에서는</h3><p>드론 무리가 목표 둘레로 모이는 제어, 지도에서 여러 지점의 가운데(배송 거점) 찾기, 데이터를 무리 짓는 k-평균 군집 분석의 &#x27;중심 다시 구하기&#x27;가 같은 평균 계산입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>모이기만 세면 새들이 한 점으로 뭉쳐 버립니다. 그래서 떨어지기와 함께 써야 하고, 둘의 무게를 맞추는 일이 다음 장의 주제입니다. 실제 무리는 가장자리 새가 더 강하게 안쪽으로 향한다는 관찰도 있는데, 여기서는 모두 같은 세기로 봤습니다.</p><p class="kicker" style="margin:10px 0 0">함께 보면 좋은 글: <a href="https://adminmrobo.github.io/python_machine_learning_lab/weeks/w12_unsupervised_kmeans_pca.html">정답 없이 무리 찾기 — K-Means 군집</a> · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/02_grouping.html">비지도학습 물고기 연구실 2장 · 묶기 — 군집화</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_cohesion.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>c = nb.mean(0)</code></td><td>이웃 자리의 평균 = 무게중심</td></tr><tr><td><code>c - me</code></td><td>모이기 힘 = 무게중심 − 내 자리</td></tr><tr><td><code>nb = d2 &lt; 9.0</code></td><td>반경 3 안의 새만 이웃 (전체가 아니라)</td></tr></table>
+    <pre class="code"><code># 4장 모이기 — 이웃 자리의 평균(무게중심)을 향해 간다
+# 실행: python ch04_cohesion.py  →  ch04_cohesion.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (가로, 세로) 보기 좋게
+
+me = np.array([0.0, 0.0])
+nb = np.array([[2.0, 1.0], [4.0, 3.0], [3.0, -1.0]])
+c = nb.mean(0)
+print(f&quot;이웃 자리 {&#x27;, &#x27;.join(T2(p) for p in nb)} → 무게중심 {T2(c)}&quot;)
+print(f&quot;모이기 힘 = 무게중심 − 내 자리 = {T2(c - me)}, 거리 {np.linalg.norm(c - me):.3f}&quot;)
+wrong = np.vstack([nb, me]).mean(0)
+print(f&quot;나까지 넣어 평균하면 ({wrong[0]:.2f}, {wrong[1]:.2f}) → 힘이 3/4로 약해짐&quot;)
+
+# 흩어진 60마리: 이웃(반경 3) 무게중심으로 모이기 + 떨어지기 → 작은 무리 여럿
+rng = np.random.default_rng(4)
+P0 = rng.uniform(-10, 10, (60, 2))
+def run(local=True, T=6.0, dt=0.05):
+    p = P0.copy()
+    for _ in range(int(T / dt)):
+        d = p[:, None, :] - p[None, :, :]; d2 = (d ** 2).sum(2) + np.eye(len(p)) * 1e9
+        nb = d2 &lt; 9.0 if local else np.ones_like(d2, bool) &amp; (d2 &lt; 1e8)
+        cnt = nb.sum(1, keepdims=True)
+        cen = np.where(cnt &gt; 0, (nb.astype(float) @ p) / np.maximum(cnt, 1), p)
+        coh = cen - p
+        sep = ((d / d2[..., None]) * (d2 &lt; 0.81)[..., None]).sum(1)
+        p += (0.8 * coh + 1.5 * sep) * dt
+    return p
+def groups(p, link=1.6):
+    n = len(p); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(np.hypot(*(p - p[k]).T) &lt; link)[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+pl, pg = run(True), run(False)
+print(f&quot;6초 뒤 무리 수: 이웃 무게중심 {groups(pl)}개, 전체 무게중심 {groups(pg)}개&quot;)
+
+fig, axs = plt.subplots(1, 3, figsize=(12, 4), dpi=110)
+for ax, p, t in zip(axs, (P0, pl, pg), (&quot;start (60 birds)&quot;, &quot;local centers (radius 3)&quot;, &quot;one global center&quot;)):
+    ax.scatter(p[:, 0], p[:, 1], s=14, c=&quot;#2f7fb8&quot;); ax.set_title(t); ax.set_aspect(&quot;equal&quot;); ax.set_xlim(-11, 11); ax.set_ylim(-11, 11)
+plt.tight_layout(); plt.savefig(&quot;ch04_cohesion.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">이웃 자리 (2, 1), (4, 3), (3, -1) → 무게중심 (3, 1)
+모이기 힘 = 무게중심 − 내 자리 = (3, 1), 거리 3.162
+나까지 넣어 평균하면 (2.25, 0.75) → 힘이 3/4로 약해짐
+6초 뒤 무리 수: 이웃 무게중심 11개, 전체 무게중심 1개</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch04_cohesion.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch04_cohesion.webp" alt="가운데로 — 모이기와 무게중심 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_cohesion.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 보이드의 &#x27;모이기&#x27;를 계산하는 코드를 써 줘.
+- 나 (0, 0), 이웃 (2, 1), (4, 3), (3, -1)의 무게중심과 모이기 힘(무게중심 − 내 자리), 그 거리를 출력한다.
+- 나까지 넣어 평균했을 때의 값도 출력해 비교한다.
+- 시드 4로 60마리를 (-10~10) 정사각형에 흩는다. dt = 0.05로 6초 동안 &#x27;0.8 × 모이기 + 1.5 × 떨어지기(거리 0.9 안, (나 − 이웃) ÷ d²)&#x27;로 움직인다.
+  (1) 이웃 = 반경 3 안의 새, (2) 이웃 = 나를 뺀 전체 새 — 두 경우를 같은 처음 자리에서 돌린다.
+- 6초 뒤, 거리 1.6 이내로 이어진 새들을 한 무리로 쳐서 무리 수를 각각 출력한다.
+- 그림: 처음, (1), (2) 세 칸. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>나 자신을 평균에 넣는지 — 무게중심이 (3, 1)이 아니라 (2.25, 0.75)로 나오면 내가 섞인 것입니다.</li><li>이웃이 아니라 전체 무리의 가운데를 쓰는지 — 무리 수가 11이 아니라 1만 나오면 의심하세요.</li><li>이웃이 한 마리도 없을 때 0으로 나누지 않는지(nan) 확인하세요. 이웃이 없으면 모이기 힘은 0이어야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 가로 (2 + 4 + 3) ÷ 3 = 3, 세로 (1 + 3 − 1) ÷ 3 = 1입니다." data-wrong="합 (9, 3)을 이웃 수 3으로 나눠야 해요. (2.25, 0.75)는 나까지 넣어 넷으로 나눈 값입니다."><b>질문 1. 이웃이 (2, 1), (4, 3), (3, −1)에 있을 때 무게중심은?</b><div class="opts"><button class="opt" data-ok="0">(9, 3)</button><button class="opt" data-ok="1">(3, 1)</button><button class="opt" data-ok="0">(2.25, 0.75)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 이웃 셋일 때 (3, 1)이 (2.25, 0.75)가 되어 힘이 3/4로 줄어듭니다." data-wrong="평균에 (0, 0)이 하나 더 들어가면 평균이 어떻게 바뀔까요?"><b>질문 2. 모이기 힘을 계산할 때 나 자신을 평균에 넣으면?</b><div class="opts"><button class="opt" data-ok="0">힘이 더 세진다</button><button class="opt" data-ok="1">무게중심이 나 쪽으로 끌려와 힘이 약해진다</button><button class="opt" data-ok="0">결과가 같다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파이썬 결과도 1무리였습니다. 이웃만 보면 11무리로 저마다 덩어리를 이뤘습니다." data-wrong="모두가 같은 한 점을 향해 가면 어떻게 될지 생각해 보세요."><b>질문 3. 모든 새가 전체 무리의 무게중심만 따르면?</b><div class="opts"><button class="opt" data-ok="0">작은 무리 여럿으로 나뉜다</button><button class="opt" data-ok="1">모두 한 덩어리로 뭉친다</button><button class="opt" data-ok="0">모두 흩어진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>떨어지기, 맞추기, 모이기 — 세 규칙이 모였습니다. 다음 장에서는 셋을 하나의 힘으로 더하고, 너무 세거나 느려지지 않게 잘라 줍니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 맞추기</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 세 힘의 합</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>모이기</dt><dd>이웃 자리의 평균(무게중심) − 내 자리. 무리 가운데로 다가감</dd><dt>무게중심</dt><dd>점들의 좌표 평균. 같은 무게를 붙인 판이 균형을 이루는 점</dd><dt>국소 규칙</dt><dd>전체가 아니라 주변 이웃만 보고 정하는 규칙. 무리가 저절로 여러 덩어리로 나뉠 수 있음</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

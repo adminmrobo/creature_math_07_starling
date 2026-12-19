@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="떨어지기·맞추기·모이기 화살표에 무게를 곱해 더하고, 너무 크면 잘라 하나의 힘으로 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 세 힘을 하나로 — 벡터의 합과 크기 제한">
+<meta property="og:description" content="떨어지기·맞추기·모이기 화살표에 무게를 곱해 더하고, 너무 크면 잘라 하나의 힘으로 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "세 힘을 하나로 — 벡터의 합과 크기 제한", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["벡터 합", "크기 제한", "조향 행동"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 이웃 찾기</a><a href="ch02.html">2 떨어지기</a><a href="ch03.html">3 맞추기</a><a href="ch04.html">4 모이기</a><a href="ch05.html" class=on>5 세 힘의 합</a><a href="ch06.html">6 질서 지표</a><a href="ch07.html">7 일곱 이웃</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">찌르레기 수학 연구실 · 5장</div>
+<h1>세 힘을 하나로 — 벡터의 합과 크기 제한</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 속 찌르레기 떼. 노을 하늘에 글자로 된 새 수백 마리가 한 덩어리로 휘어지며 난다." width="1200" height="675"><figcaption>3D 놀이터 속 찌르레기 떼. 노을 하늘에 글자로 된 새 수백 마리가 한 덩어리로 휘어지며 난다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 떨어지기·맞추기·모이기 화살표에 무게를 곱해 더하고, 너무 크면 잘라 하나의 힘으로 만듭니다.</li><li><b>왜 중요한가:</b> 세 규칙의 비율이 무리의 성격을 정합니다. 그리고 크기 제한이 없으면 무리가 폭주하거나 멈춰 버립니다.</li><li><b>현장에서는:</b> 로봇 팔·드론 제어에서 여러 목표를 한 명령으로 합치는 일, 게임 AI의 &#x27;조향 행동&#x27;, 물리 엔진의 힘 합치기가 모두 벡터 합입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 이웃 찾기</span><i>→</i><span class="">2 떨어지기</span><i>→</i><span class="">3 맞추기</span><i>→</i><span class="">4 모이기</span><i>→</i><span class="on">5 세 힘의 합</span><i>→</i><span class="">6 질서 지표</span><i>→</i><span class="">7 일곱 이웃</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 떨어지기는 왼쪽 아래, 맞추기는 왼쪽 위, 모이기는 오른쪽을 가리켜요. 새는 어디로 가야 할까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>셋 다 할 수는 없으니까… 다 더한 쪽? 그런데 어떤 걸 더 중요하게 쳐야 할지 모르겠어요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그래서 무게를 곱해 더합니다. 그리고 더한 힘이 너무 크면 잘라 줍니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 새마다 매 순간 세 가지 바람(떨어지기·맞추기·모이기)이 있고, 날개는 하나라 한 방향으로만 힘을 낼 수 있습니다.</p>
+      <p><b>앞 방법의 한계</b> — 하나만 고르면(예: 가장 큰 힘만) 무리가 덜컥거리고, 그냥 더하기만 하면 가까운 새가 갑자기 나타났을 때 1/d가 폭발해 새가 순간 이동하듯 튕겨 나갑니다.</p>
+      <p><b>해법</b> — a = 1.5·S + 1.0·A + 1.0·C 처럼 무게를 곱해 벡터로 더합니다. 그 크기가 최대 힘보다 크면 방향은 그대로 두고 크기만 자르고, 속도에 더한 뒤 속력도 최소~최대 범위에 둡니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 세 친구가 각자 다른 쪽으로 내 팔을 끌 때, 나는 셋의 힘을 합친 쪽으로 걷되 넘어지지 않을 만큼만 움직이는 것과 같습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 크기를 자른다는 게 무슨 뜻이에요? 방향이 바뀌지는 않아요?</div></div>
+      <p class="school">학교 수학으로 보면: 벡터의 실수배와 덧셈, 벡터의 크기(피타고라스), 단위벡터</p>
+      <div class="formula">a = w_S·S + w_A·A + w_C·C<br>|a| &gt; 최대 힘 이면  a ← a × (최대 힘 ÷ |a|)<br>v ← v + a·Δt,   속력 |v|를 [최소, 최대] 안으로</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>w_S, w_A, w_C</b></td><td>세 규칙의 무게. 놀이터 기본 1.5, 1.0, 1.0</td></tr><tr><td><b>|a|</b></td><td>화살표 a의 길이 = √(가로² + 세로²)</td></tr><tr><td><b>a × (최대 ÷ |a|)</b></td><td>같은 방향, 길이만 &#x27;최대&#x27;로. 방향은 그대로</td></tr><tr><td><b>Δt</b></td><td>한 걸음의 시간. 놀이터는 1/30초</td></tr><tr><td><b>속력 범위</b></td><td>너무 느리면 떨어지고(새는 멈춰서 날 수 없음), 너무 빠르면 부딪힘. 기본 2.5~5</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>S = (−1, −0.5), A = (−1, 2), C = (3, 1) (2·3·4장 결과)</li><li>a = 1.5 × (−1, −0.5) + (−1, 2) + (3, 1) = (−1.5 − 1 + 3, −0.75 + 2 + 1) = <b>(0.5, 2.25)</b></li><li>|a| = √(0.25 + 5.0625) = <b>2.305</b> → 최대 힘 1로 자르면 (0.5, 2.25) ÷ 2.305 = <b>(0.217, 0.976)</b></li><li>v = (2, −1) + (0.217, 0.976) × 0.5 = (2.108, −0.512), 속력 2.170 → 최소 2.5로 올리면 <b>(2.429, −0.590)</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 자르기는 화살표를 줄자처럼 줄이는 거라 가리키는 쪽은 그대로네요. 그래서 새가 엉뚱한 데로 꺾이지 않고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="세 힘 화살표(분홍 떨어지기 1.5배, 파랑 맞추기, 초록 모이기)를 꼬리에 머리를 이어 더하면 주황 합 화살표가 되고, 길이 1인 원 밖으로 나간 부분을 잘라 내는 그림">
+<defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<rect width="860" height="290" fill="#fff"/>
+<g transform="translate(260,240)">
+<circle r="50" fill="none" stroke="#c9d3dd" stroke-dasharray="4 4"/><text x="-90" y="40" font-size="12" fill="#5b6878">최대 힘 1</text>
+<line x1="0" y1="0" x2="-75" y2="37.5" stroke="#e2577f" stroke-width="3" marker-end="url(#m5)"/><text x="-150" y="54" font-size="13" fill="#e2577f">1.5 × 떨어지기</text>
+<line x1="-75" y1="37.5" x2="-125" y2="-62.5" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m5)"/><text x="-210" y="-30" font-size="13" fill="#2f7fb8">맞추기</text>
+<line x1="-125" y1="-62.5" x2="25" y2="-112.5" stroke="#2f8f63" stroke-width="3" marker-end="url(#m5)"/><text x="-80" y="-110" font-size="13" fill="#2f8f63">모이기</text>
+<line x1="0" y1="0" x2="25" y2="-112.5" stroke="#e0952f" stroke-width="2" stroke-dasharray="5 4"/><text x="32" y="-112" font-size="13" fill="#e0952f">합 (0.5, 2.25), 길이 2.305</text>
+<line x1="0" y1="0" x2="10.8" y2="-48.8" stroke="#e0952f" stroke-width="5" marker-end="url(#m5)"/><text x="18" y="-36" font-size="13" fill="#e0952f">자른 힘 (0.217, 0.976)</text>
+</g>
+<text x="520" y="90" font-size="15" fill="#1b2430">① 무게를 곱해 이어 붙이기</text><text x="520" y="122" font-size="15" fill="#1b2430">② 길이가 1을 넘으면</text><text x="540" y="146" font-size="15" fill="#1b2430">같은 방향으로 길이만 1</text><text x="520" y="178" font-size="15" fill="#1b2430">③ 속도에 더하고 속력 2.5~5</text>
+</svg><figcaption>세 화살표를 이어 붙이면 합이 되고, 너무 길면 방향은 그대로 두고 길이만 줄입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>이번엔 세 힘을 모두 켭니다. 무게 셋을 바꾸면 무리의 성격이 어떻게 달라질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>제한은 필요 없습니다! 힘은 클수록 반응이 빠르니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>&#x27;크기·속력 제한 끄기&#x27;를 켜 봐. 10초쯤 기다려.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>제한을 끄니까 새들이 점점 느려져서 거의 멈춰요. 서로 맞추고 모이다 보니 속력이 깎여 나간 거예요. 파이썬에서도 평균 속력 2.68이 0.59까지 떨어졌어요.</div></div></div>
+  <div id="anim" data-hint="세 무게를 바꿔 보세요. 주황 새 한 마리의 힘을 분홍·파랑·초록 화살표와 그 합(주황)으로 보여 줍니다." data-alt="세 힘을 하나로 — 벡터의 합과 크기 제한 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wSep=1.5&wAli=1&wCoh=1">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>자전거로 달릴 때 &#x27;앞차와 거리 두기&#x27;, &#x27;흐름 따라가기&#x27;, &#x27;일행 곁에 있기&#x27;를 동시에 생각하며 핸들을 조금씩 틉니다. 핸들을 한 번에 크게 꺾지 않는 것이 크기 제한입니다.</p></div><div><h3>현장에서는</h3><p>게임 AI의 조향 행동(steering behaviors)은 쫓기·피하기·따라가기 힘을 무게로 더해 자르고, 드론·로봇은 모터가 낼 수 있는 최대 추력 안으로 명령을 자릅니다. 물리 엔진은 한 물체에 걸린 힘을 모두 벡터로 더합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>무게 1.5, 1.0, 1.0은 보기 좋게 나는 값을 골랐을 뿐 실제 새에게서 잰 값이 아닙니다. 진짜 새는 날개를 퍼덕이고 활공하며 위아래 높이도 바꿉니다. 또 힘을 매 1/30초 단순히 더하는 방법(오일러 방법)은 걸음이 크면 오차가 쌓입니다.</p><p class="kicker" style="margin:10px 0 0">함께 보면 좋은 글: <a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">수리 도감 03장 · 벡터 연산 — 더하기·내적·길이·각도</a> · <a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">좌표축 위의 그릇 ③ 화살표 밭 편 — 공간에서 읽는 ∇</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_steer.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>a = wS * S + wA * A + wC * C</code></td><td>무게를 곱한 벡터 합</td></tr><tr><td><code>v * (mx / L) if L &gt; mx else v</code></td><td>크기 자르기: 방향은 그대로</td></tr><tr><td><code>min(hi, max(lo, L)) / L</code></td><td>속력을 [최소, 최대] 안으로</td></tr></table>
+    <pre class="code"><code># 5장 세 힘의 합 — 무게를 곱해 더하고(벡터 합), 크기를 자르고, 속력을 범위 안에 둔다
+# 실행: python ch05_steer.py  →  ch05_steer.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (가로, 세로) 보기 좋게
+
+def limit(v, mx):
+    L = np.linalg.norm(v); return v * (mx / L) if L &gt; mx else v
+def clamp_speed(v, lo, hi):
+    L = np.linalg.norm(v); return v * (min(hi, max(lo, L)) / L)
+
+S, A, C = np.array([-1.0, -0.5]), np.array([-1.0, 2.0]), np.array([3.0, 1.0])   # 2·3·4장의 결과
+wS, wA, wC = 1.5, 1.0, 1.0
+a = wS * S + wA * A + wC * C
+print(f&quot;a = {wS}×{T2(S)} + {wA}×{T2(A)} + {wC}×{T2(C)} = {T2(a)}&quot;)
+print(f&quot;크기 |a| = √({a[0]}² + {a[1]}²) = {np.linalg.norm(a):.3f}&quot;)
+al = limit(a, 1.0)
+print(f&quot;최대 힘 1로 자르면 ({al[0]:.3f}, {al[1]:.3f})  방향은 그대로, 크기만 1&quot;)
+v = np.array([2.0, -1.0]); dt = 0.5
+v2 = v + al * dt
+print(f&quot;새 속도 = {T2(v)} + a × {dt} = ({v2[0]:.3f}, {v2[1]:.3f}), 속력 {np.linalg.norm(v2):.3f}&quot;)
+v3 = clamp_speed(v2, 2.5, 5.0)
+print(f&quot;속력을 2.5~5 범위로 → ({v3[0]:.3f}, {v3[1]:.3f}), 속력 {np.linalg.norm(v3):.3f}&quot;)
+
+# 120마리 보이드 10초: 속력 제한이 있을 때와 없을 때 평균 속력
+rng = np.random.default_rng(5)
+def boids(limit_on=True, N=120, L=30.0, T=10.0, dt=0.05):
+    p = rng.uniform(0, L, (N, 2)); th = rng.uniform(-np.pi, np.pi, N); v = 3.5 * np.c_[np.cos(th), np.sin(th)]
+    speeds = []
+    for _ in range(int(T / dt)):
+        d = p[:, None, :] - p[None, :, :]; d -= L * np.round(d / L)
+        d2 = (d ** 2).sum(2) + np.eye(N) * 1e9; nb = d2 &lt; 2.4 ** 2; cnt = np.maximum(nb.sum(1, keepdims=True), 1)
+        sep = ((d / d2[..., None]) * (d2 &lt; 0.81)[..., None]).sum(1)
+        ali = (nb.astype(float) @ v) / cnt - v * (nb.sum(1, keepdims=True) &gt; 0)
+        coh = -(d * nb[..., None]).sum(1) / cnt
+        acc = 1.5 * sep + 1.0 * ali + 1.0 * coh
+        if limit_on:
+            n = np.linalg.norm(acc, axis=1, keepdims=True); acc = np.where(n &gt; 6, acc * 6 / np.maximum(n, 1e-9), acc)
+        v = v + acc * dt
+        if limit_on:
+            s = np.linalg.norm(v, axis=1, keepdims=True); v = v * np.clip(s, 2.5, 5.0) / np.maximum(s, 1e-9)
+        p = (p + v * dt) % L
+        speeds.append(np.linalg.norm(v, axis=1).mean())
+    return np.array(speeds)
+s1 = boids(True); rng = np.random.default_rng(5); s2 = boids(False)
+print(f&quot;10초 뒤 평균 속력: 제한 있음 {s1[-1]:.2f}, 제한 없음 {s2[-1]:.2f}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.2), dpi=110)
+ax = axs[0]
+for vec, col, lab in [(wS * S, &quot;#e2577f&quot;, &quot;1.5 x separation&quot;), (wA * A, &quot;#2f7fb8&quot;, &quot;alignment&quot;), (wC * C, &quot;#2f8f63&quot;, &quot;cohesion&quot;)]:
+    ax.arrow(0, 0, *vec, width=0.04, color=col, length_includes_head=True, label=lab)
+ax.arrow(0, 0, *a, width=0.07, color=&quot;#e0952f&quot;, length_includes_head=True, label=&quot;sum a&quot;)
+ax.set_xlim(-3, 3.5); ax.set_ylim(-1.5, 3); ax.set_aspect(&quot;equal&quot;); ax.legend(loc=&quot;lower right&quot;); ax.set_title(&quot;Weighted vector sum&quot;)
+axs[1].plot(np.arange(len(s1)) * 0.05, s1, label=&quot;with limits&quot;, color=&quot;#2f7fb8&quot;); axs[1].plot(np.arange(len(s2)) * 0.05, s2, label=&quot;no limits&quot;, color=&quot;#e2577f&quot;)
+axs[1].set_xlabel(&quot;time (s)&quot;); axs[1].set_ylabel(&quot;mean speed&quot;); axs[1].legend(); axs[1].set_title(&quot;Speed with and without limits&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_steer.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">a = 1.5×(-1, -0.5) + 1.0×(-1, 2) + 1.0×(3, 1) = (0.5, 2.25)
+크기 |a| = √(0.5² + 2.25²) = 2.305
+최대 힘 1로 자르면 (0.217, 0.976)  방향은 그대로, 크기만 1
+새 속도 = (2, -1) + a × 0.5 = (2.108, -0.512), 속력 2.170
+속력을 2.5~5 범위로 → (2.429, -0.590), 속력 2.500
+10초 뒤 평균 속력: 제한 있음 2.68, 제한 없음 0.59</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch05_steer.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_steer.webp" alt="세 힘을 하나로 — 벡터의 합과 크기 제한 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_steer.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 보이드의 &#x27;세 힘 합치기&#x27;를 계산하는 코드를 써 줘.
+- S = (-1, -0.5), A = (-1, 2), C = (3, 1), 무게 1.5, 1.0, 1.0일 때 합 a와 그 크기를 출력한다.
+- a의 크기를 최대 1로 자른 값(방향 그대로)을 소수 셋째 자리까지 출력한다.
+- 속도 (2, -1)에 자른 a × 0.5를 더한 새 속도와 속력, 그리고 속력을 2.5~5 범위로 맞춘 속도를 출력한다.
+- 시드 5로 120마리를 한 변 30인 이어진 공간에 두고, 이웃 반경 2.4, 떨어지기 거리 0.9, a = 1.5S + A + C, dt = 0.05로 10초 돌린다.
+  (1) 힘 최대 6·속력 2.5~5 제한, (2) 제한 없음 — 같은 시드로 두 번 돌려 10초 뒤 평균 속력을 각각 출력한다.
+- 그림: 왼쪽 세 힘과 합 화살표, 오른쪽 시간에 따른 평균 속력 두 줄. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>크기를 자를 때 성분마다 따로 자르는지(np.clip) — 그러면 방향이 바뀝니다. (0.217, 0.976)이 아니라 (0.5, 1)이 나오면 의심하세요.</li><li>무게를 곱하지 않고 그냥 더하는지 — 합이 (0.5, 2.25)가 아니라 (1, 2.5)로 나옵니다.</li><li>속력 하한(최소 속력)을 빼먹는지 — 제한이 있는데도 평균 속력이 2.5 아래로 떨어지면 하한이 없는 것입니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. a ÷ |a| = (0.5, 2.25) ÷ 2.305 = (0.217, 0.976). 방향은 그대로, 길이만 1입니다." data-wrong="성분마다 1로 자르면 방향이 바뀌어요. 길이 2.305로 나눠 같은 방향의 길이 1 화살표를 만드세요."><b>질문 1. 합 a = (0.5, 2.25)의 크기를 최대 1로 자르면?</b><div class="opts"><button class="opt" data-ok="0">(0.5, 1)</button><button class="opt" data-ok="1">(0.217, 0.976)</button><button class="opt" data-ok="0">(1, 1)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (0.5, 2.25)를 성분마다 1로 자르면 (0.5, 1)이 되어 방향이 오른쪽으로 꺾입니다." data-wrong="(0.5, 2.25)와 (0.5, 1)이 같은 방향인지 비교해 보세요."><b>질문 2. 크기 제한을 성분마다 따로 하면(np.clip) 무엇이 문제일까요?</b><div class="opts"><button class="opt" data-ok="1">방향이 바뀐다</button><button class="opt" data-ok="0">계산이 느려진다</button><button class="opt" data-ok="0">아무 문제 없다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 제한이 없으면 맞추기·모이기가 속력을 깎아 평균 0.59까지 느려졌습니다." data-wrong="제한을 끈 실험에서 새들의 속력이 어떻게 됐는지 떠올려 보세요."><b>질문 3. 속력에 최솟값(2.5)을 두는 까닭은?</b><div class="opts"><button class="opt" data-ok="1">새는 멈춰서는 날 수 없어서</button><button class="opt" data-ok="0">화면이 느려져서</button><button class="opt" data-ok="0">질서 지표를 높이려고</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>세 규칙이 한 힘이 되어 무리가 날기 시작했습니다. 그런데 &#x27;잘 모여 난다&#x27;는 걸 어떻게 숫자 하나로 잴까요? 다음 장에서 질서를 재 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 모이기</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 질서 지표</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>벡터 합</dt><dd>화살표를 꼬리에 머리를 이어 붙인 결과. 가로끼리·세로끼리 더함</dd><dt>크기 제한</dt><dd>방향은 그대로 두고 길이만 최대값으로 줄이기</dd><dt>조향 행동</dt><dd>여러 목표 힘을 무게로 더해 움직임을 정하는 게임·로봇 기법</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

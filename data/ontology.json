@@ -1,0 +1,381 @@
+{
+ "series": "찌르레기 수학 연구실 (creature_math_07_starling)",
+ "author": "안상선",
+ "url": "https://adminmrobo.github.io/creature_math_07_starling/",
+ "language": "ko",
+ "nodes": [
+  {
+   "id": "ch01",
+   "type": "Chapter",
+   "label": "1장 누가 내 이웃일까 — 거리와 시야각",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch01.html"
+  },
+  {
+   "id": "이웃",
+   "type": "Concept",
+   "label": "이웃",
+   "definition": "거리 R 안에 있고 시야각 안에 보이는 다른 새"
+  },
+  {
+   "id": "시야각",
+   "type": "Concept",
+   "label": "시야각",
+   "definition": "앞쪽을 가운데로 볼 수 있는 각도. 찌르레기는 약 300°, 놀이터 기본 270°"
+  },
+  {
+   "id": "내적",
+   "type": "Concept",
+   "label": "내적",
+   "definition": "두 벡터의 가로끼리·세로끼리 곱을 더한 값. ÷ 길이들 = cos θ"
+  },
+  {
+   "id": "ch02",
+   "type": "Chapter",
+   "label": "2장 부딪히지 않게 — 떨어지기와 1/d",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch02.html"
+  },
+  {
+   "id": "떨어지기",
+   "type": "Concept",
+   "label": "떨어지기",
+   "definition": "가까운 이웃마다 (나 − 이웃) ÷ d²을 더해 멀어지는 힘"
+  },
+  {
+   "id": "반비례",
+   "type": "Concept",
+   "label": "반비례",
+   "definition": "한쪽이 2배가 되면 다른 쪽은 1/2배. 떨어지기 세기 1/d"
+  },
+  {
+   "id": "벡터 뺄셈",
+   "type": "Concept",
+   "label": "벡터 뺄셈",
+   "definition": "끝 − 시작 = 시작에서 끝으로 가는 화살표"
+  },
+  {
+   "id": "ch03",
+   "type": "Chapter",
+   "label": "3장 같은 쪽으로 — 맞추기와 벡터 평균",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch03.html"
+  },
+  {
+   "id": "맞추기",
+   "type": "Concept",
+   "label": "맞추기",
+   "definition": "이웃 속도의 평균 − 내 속도. 방향을 이웃과 같게 틂"
+  },
+  {
+   "id": "벡터 평균",
+   "type": "Concept",
+   "label": "벡터 평균",
+   "definition": "화살표를 가로·세로끼리 더해 개수로 나눔. 각도 평균의 360° 문제가 없음"
+  },
+  {
+   "id": "원형 평균",
+   "type": "Concept",
+   "label": "원형 평균",
+   "definition": "각도를 (cos, sin)으로 바꿔 평균한 뒤 다시 각도로 되돌리는 방법"
+  },
+  {
+   "id": "ch04",
+   "type": "Chapter",
+   "label": "4장 가운데로 — 모이기와 무게중심",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch04.html"
+  },
+  {
+   "id": "모이기",
+   "type": "Concept",
+   "label": "모이기",
+   "definition": "이웃 자리의 평균(무게중심) − 내 자리. 무리 가운데로 다가감"
+  },
+  {
+   "id": "무게중심",
+   "type": "Concept",
+   "label": "무게중심",
+   "definition": "점들의 좌표 평균. 같은 무게를 붙인 판이 균형을 이루는 점"
+  },
+  {
+   "id": "국소 규칙",
+   "type": "Concept",
+   "label": "국소 규칙",
+   "definition": "전체가 아니라 주변 이웃만 보고 정하는 규칙. 무리가 저절로 여러 덩어리로 나뉠 수 있음"
+  },
+  {
+   "id": "ch05",
+   "type": "Chapter",
+   "label": "5장 세 힘을 하나로 — 벡터의 합과 크기 제한",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch05.html"
+  },
+  {
+   "id": "벡터 합",
+   "type": "Concept",
+   "label": "벡터 합",
+   "definition": "화살표를 꼬리에 머리를 이어 붙인 결과. 가로끼리·세로끼리 더함"
+  },
+  {
+   "id": "크기 제한",
+   "type": "Concept",
+   "label": "크기 제한",
+   "definition": "방향은 그대로 두고 길이만 최대값으로 줄이기"
+  },
+  {
+   "id": "조향 행동",
+   "type": "Concept",
+   "label": "조향 행동",
+   "definition": "여러 목표 힘을 무게로 더해 움직임을 정하는 게임·로봇 기법"
+  },
+  {
+   "id": "ch06",
+   "type": "Chapter",
+   "label": "6장 얼마나 질서 있게 나나 — 질서 지표와 흔들림",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch06.html"
+  },
+  {
+   "id": "질서 지표",
+   "type": "Concept",
+   "label": "질서 지표",
+   "definition": "단위 속도를 모두 더한 길이 ÷ 마리 수. 1이면 모두 같은 쪽"
+  },
+  {
+   "id": "상전이",
+   "type": "Concept",
+   "label": "상전이",
+   "definition": "조건을 조금 바꿨을 때 전체 상태가 갑자기 바뀌는 현상. 물이 어는 것, 질서가 무너지는 것"
+  },
+  {
+   "id": "빅섹 모형",
+   "type": "Concept",
+   "label": "빅섹 모형",
+   "definition": "이웃 평균 방향 + 흔들림만으로 만든 가장 단순한 무리 모형(1995)"
+  },
+  {
+   "id": "ch07",
+   "type": "Chapter",
+   "label": "7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수",
+   "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html"
+  },
+  {
+   "id": "위상적 이웃",
+   "type": "Concept",
+   "label": "위상적 이웃",
+   "definition": "거리와 상관없이 가장 가까운 k마리. 찌르레기는 약 6~7마리"
+  },
+  {
+   "id": "조합 ₙC₂",
+   "type": "Concept",
+   "label": "조합 ₙC₂",
+   "definition": "N개에서 2개를 고르는 경우의 수 N(N−1)/2. 모든 쌍 비교의 계산량"
+  },
+  {
+   "id": "밀도",
+   "type": "Concept",
+   "label": "밀도",
+   "definition": "넓이당 개체 수. 무리가 s배 퍼지면 1/s²배"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ch01",
+   "to": "이웃",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "시야각",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "내적",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "떨어지기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "반비례",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "벡터 뺄셈",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "ch02",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch03",
+   "to": "맞추기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "벡터 평균",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "원형 평균",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "ch03",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch04",
+   "to": "모이기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "무게중심",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "국소 규칙",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "ch04",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch05",
+   "to": "벡터 합",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "크기 제한",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "조향 행동",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "ch05",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch06",
+   "to": "질서 지표",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "상전이",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "빅섹 모형",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "ch06",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch07",
+   "to": "위상적 이웃",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "조합 ₙC₂",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "밀도",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "ch07",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "이웃",
+   "to": "떨어지기",
+   "rel": "feeds"
+  },
+  {
+   "from": "이웃",
+   "to": "맞추기",
+   "rel": "feeds"
+  },
+  {
+   "from": "이웃",
+   "to": "모이기",
+   "rel": "feeds"
+  },
+  {
+   "from": "내적",
+   "to": "시야각",
+   "rel": "tests"
+  },
+  {
+   "from": "벡터 평균",
+   "to": "맞추기",
+   "rel": "computes"
+  },
+  {
+   "from": "무게중심",
+   "to": "모이기",
+   "rel": "computes"
+  },
+  {
+   "from": "벡터 합",
+   "to": "조향 행동",
+   "rel": "combines"
+  },
+  {
+   "from": "질서 지표",
+   "to": "상전이",
+   "rel": "measures"
+  },
+  {
+   "from": "위상적 이웃",
+   "to": "이웃",
+   "rel": "alternativeTo"
+  },
+  {
+   "from": "조합 ₙC₂",
+   "to": "위상적 이웃",
+   "rel": "motivates"
+  }
+ ],
+ "bibliography": [
+  {
+   "title": "Flocks, Herds, and Schools: A Distributed Behavioral Model",
+   "note": "Reynolds, C. W. (1987), SIGGRAPH Computer Graphics 21(4), 25–34 — 보이드 세 규칙"
+  },
+  {
+   "title": "Novel Type of Phase Transition in a System of Self-Driven Particles",
+   "note": "Vicsek, T. et al. (1995), Physical Review Letters 75(6), 1226–1229 — 질서 지표와 흔들림"
+  },
+  {
+   "title": "Interaction ruling animal collective behavior depends on topological rather than metric distance",
+   "note": "Ballerini, M. et al. (2008), PNAS 105(4), 1232–1237 — 찌르레기 약 6~7마리"
+  },
+  {
+   "title": "Three.js UnrealBloomPass",
+   "note": "빛 번짐 구현, MIT License"
+  }
+ ]
+}

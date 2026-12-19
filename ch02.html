@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="너무 가까운 이웃에게서 멀어지는 힘을 계산합니다. 가까울수록 세게 밉니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2장 부딪히지 않게 — 떨어지기와 1/d">
+<meta property="og:description" content="너무 가까운 이웃에게서 멀어지는 힘을 계산합니다. 가까울수록 세게 밉니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "부딪히지 않게 — 떨어지기와 1/d", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["떨어지기", "반비례", "벡터 뺄셈"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch02.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 이웃 찾기</a><a href="ch02.html" class=on>2 떨어지기</a><a href="ch03.html">3 맞추기</a><a href="ch04.html">4 모이기</a><a href="ch05.html">5 세 힘의 합</a><a href="ch06.html">6 질서 지표</a><a href="ch07.html">7 일곱 이웃</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">찌르레기 수학 연구실 · 2장</div>
+<h1>부딪히지 않게 — 떨어지기와 1/d</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="찌르레기 떼를 가까이 본 모습. 새 한 마리는 몸(숫자 = 지금 보는 이웃 수, 9 이상은 9), 머리(모음), 날개 끝 둘(자음 ㅅ)로 되어 있다." width="1200" height="675"><figcaption>찌르레기 떼를 가까이 본 모습. 새 한 마리는 몸(숫자 = 지금 보는 이웃 수, 9 이상은 9), 머리(모음), 날개 끝 둘(자음 ㅅ)로 되어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 너무 가까운 이웃에게서 멀어지는 힘을 계산합니다. 가까울수록 세게 밉니다.</li><li><b>왜 중요한가:</b> 1초에 수십 번 방향을 바꾸는 수천 마리가 부딪히지 않는 첫 번째 비결입니다.</li><li><b>현장에서는:</b> 로봇 청소기와 드론의 충돌 피하기, 지하철 승강장의 사람 흐름 시뮬레이션, 게임 속 캐릭터가 겹치지 않게 하는 데 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 이웃 찾기</span><i>→</i><span class="on">2 떨어지기</span><i>→</i><span class="">3 맞추기</span><i>→</i><span class="">4 모이기</span><i>→</i><span class="">5 세 힘의 합</span><i>→</i><span class="">6 질서 지표</span><i>→</i><span class="">7 일곱 이웃</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 바로 옆 새가 1만큼, 위쪽 새가 2만큼 떨어져 있어요. 어느 쪽을 더 피해야 할까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>당연히 가까운 쪽이요! 그런데 얼마나 더요? 두 배?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>좋은 질문입니다. 오늘은 그 &#x27;얼마나&#x27;를 식으로 씁니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 새가 이웃과 너무 가까워지면 부딪힙니다. 하지만 멀리 있는 새까지 밀어내면 무리가 흩어집니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;가까운 이웃이 있으면 무조건 반대로 1만큼&#x27;처럼 세기를 똑같이 하면, 아슬아슬하게 붙은 새와 넉넉히 떨어진 새를 구별하지 못해 덜컥거립니다.</p>
+      <p><b>해법</b> — 이웃마다 (나 − 이웃) 화살표를 d²로 나눠 더합니다. 화살표 길이가 d이니 d²로 나누면 길이가 1/d — 가까울수록 세고, 방향은 이웃에게서 멀어지는 쪽입니다. sepR 안의 이웃에게만 적용합니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 만원 버스에서 바짝 붙은 사람에게서는 크게, 조금 떨어진 사람에게서는 살짝 몸을 비키는 것과 같습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> (나 − 이웃)을 d²로 나눠요? d로 나누는 거랑 뭐가 달라요?</div></div>
+      <p class="school">학교 수학으로 보면: 벡터의 뺄셈, 단위벡터, 반비례</p>
+      <div class="formula">떨어지기 S = Σ (나 − 이웃) ÷ d²      (d &lt; sepR 인 이웃만)<br>화살표 하나의 길이 = d ÷ d² = 1/d</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>나 − 이웃</b></td><td>이웃에게서 나에게로 가는 화살표 = 멀어지는 방향, 길이 d</td></tr><tr><td><b>÷ d²</b></td><td>길이를 1/d로 바꿈. d로만 나누면 길이가 1이 되어 거리와 상관없이 같은 세기</td></tr><tr><td><b>Σ</b></td><td>가까운 이웃들의 화살표를 모두 더하기</td></tr><tr><td><b>sepR</b></td><td>이 거리 안의 이웃만 밀어냄. 놀이터 기본 1.2</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>나는 (0, 0). 이웃 (1, 0): 나 − 이웃 = (−1, 0), d = 1 → (−1, 0) ÷ 1 = <b>(−1, 0)</b>, 세기 1</li><li>이웃 (0, 2): 나 − 이웃 = (0, −2), d = 2 → (0, −2) ÷ 4 = <b>(0, −0.5)</b>, 세기 0.5</li><li>합 S = (−1, −0.5), 크기 √(1 + 0.25) = <b>1.118</b> → 왼쪽 아래로, 가까운 오른쪽 새를 주로 피함</li><li>부호를 거꾸로(이웃 − 나) 쓰면 (1, 0.5) → 오히려 이웃 쪽으로 당겨져, 3초 뒤 두 마리 사이가 <b>0.009</b>까지 붙음</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 두 배 가까우면 두 배 세게 미는 거네요. 거리가 반비례로 들어가서요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="나를 가운데 두고, 거리 1인 오른쪽 이웃이 길이 1 화살표로, 거리 2인 위쪽 이웃이 길이 0.5 화살표로 밀어내고 두 화살표의 합이 왼쪽 아래를 향하는 그림">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e2577f"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e0952f"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<circle cx="300" cy="170" r="90" fill="none" stroke="#c9d3dd" stroke-dasharray="4 5"/><text x="385" y="255" font-size="12" fill="#5b6878">sepR</text>
+<circle cx="300" cy="170" r="9" fill="#e0952f"/><text x="270" y="200" font-size="14" fill="#1b2430">나 (0, 0)</text>
+<circle cx="370" cy="170" r="8" fill="#2f7fb8"/><text x="380" y="175" font-size="13" fill="#2f7fb8">이웃 (1, 0), d = 1</text>
+<circle cx="300" cy="30" r="8" fill="#2f7fb8"/><text x="312" y="34" font-size="13" fill="#2f7fb8">이웃 (0, 2), d = 2</text>
+<line x1="300" y1="170" x2="230" y2="170" stroke="#e2577f" stroke-width="3" marker-end="url(#m2)"/><text x="196" y="160" font-size="13" fill="#e2577f">(−1, 0)</text>
+<line x1="300" y1="170" x2="300" y2="205" stroke="#e2577f" stroke-width="3" marker-end="url(#m2)"/><text x="306" y="226" font-size="13" fill="#e2577f">(0, −0.5)</text>
+<line x1="300" y1="170" x2="230" y2="205" stroke="#e0952f" stroke-width="4" marker-end="url(#m2b)"/><text x="150" y="226" font-size="14" fill="#e0952f">합 (−1, −0.5)</text>
+<text x="560" y="110" font-size="15" fill="#1b2430">세기 = 1/d</text><text x="560" y="140" font-size="14" fill="#5b6878">d = 1 → 1</text><text x="560" y="165" font-size="14" fill="#5b6878">d = 2 → 0.5</text><text x="560" y="190" font-size="14" fill="#5b6878">d = 0.5 → 2</text>
+</svg><figcaption>가까운 이웃일수록 긴 화살표로 밀어냅니다. 화살표를 더한 방향으로 비켜납니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>새 서른 마리를 한곳에 몰아 두었습니다. 떨어지기만 켜면 어떻게 퍼질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>부호는 상관없습니다! 어차피 크기만 중요하니까요.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;부호 뒤집기&#x27;를 켜 봐. 이웃 − 나로 바꾸는 거야.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>새들이 한 점으로 빨려 들어가요! 부호 하나로 피하기가 끌어당기기가 됐어요.</div></div></div>
+  <div id="anim" data-hint="떨어지기 세기와 거리를 바꿔 보세요. 분홍 화살표가 새마다 받는 떨어지기 힘입니다. 캔버스를 누르면 새들을 그 자리로 다시 모읍니다." data-alt="부딪히지 않게 — 떨어지기와 1/d 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wSep=1.5&sepR=1.2">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>엘리베이터에 사람이 하나씩 탈 때마다 모두가 조금씩 자리를 옮겨 간격을 맞춥니다. 가장 가까운 사람에게서 가장 많이 비킵니다.</p></div><div><h3>현장에서는</h3><p>로봇 청소기·물류 로봇의 &#x27;가상의 밀어내는 힘(포텐셜 필드)&#x27; 충돌 회피, 경기장 출입구의 군중 시뮬레이션(사회적 힘 모형), 게임에서 캐릭터끼리 겹치지 않게 하는 처리에 같은 방법을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>1/d는 d가 0에 가까우면 끝없이 커집니다. 두 새가 거의 같은 자리에 있으면 힘이 폭발하므로, 다음 장들에서 힘의 최대 크기를 잘라 둡니다(5장). 또 실제 새는 날개 길이만큼의 개인 공간을 지키는데, 그 거리가 무리 밀도에 따라 달라진다는 관찰도 있습니다.</p><p class="kicker" style="margin:10px 0 0">함께 보면 좋은 글: <a href="https://adminmrobo.github.io/vector_analysis_lab/">벡터 분석 랩 — 네 개의 자로 읽는 화살표</a> · <a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">좌표축 위의 그릇 ③ 화살표 밭 편 — 공간에서 읽는 ∇</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch02_separation.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>d = me - o</code></td><td>이웃에게서 나에게로 가는 화살표 (멀어지는 방향)</td></tr><tr><td><code>s += d / d2</code></td><td>길이 d인 화살표를 d²로 나눠 길이 1/d로</td></tr><tr><td><code>if 1e-12 &lt; d2 &lt; sepR * sepR</code></td><td>sepR 안의 이웃만, 같은 자리(0)는 건너뜀</td></tr></table>
+    <pre class="code"><code># 2장 떨어지기 — 가까운 이웃마다 (나 − 이웃) ÷ d² 를 더한다. 방향은 멀어지는 쪽, 세기는 1/d
+# 실행: python ch02_separation.py  →  ch02_separation.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (가로, 세로) 보기 좋게
+
+def separation(me, others, sepR=1.5):
+    s = np.zeros(2)
+    for o in others:
+        d = me - o; d2 = d @ d
+        if 1e-12 &lt; d2 &lt; sepR * sepR:
+            s += d / d2
+    return s
+
+me = np.array([0.0, 0.0])
+nb = [np.array([1.0, 0.0]), np.array([0.0, 2.0])]
+for o in nb:
+    d = me - o; print(f&quot;이웃 {T2(o)}: (나 − 이웃) = {T2(d)}, d = {np.linalg.norm(d):.1f} → 밀어내는 힘 {T2(d / (d @ d))}, 세기 {1/np.linalg.norm(d):.2f}&quot;)
+S = separation(me, nb, sepR=2.5)
+print(f&quot;합 = ({S[0]:.3f}, {S[1]:.3f}), 크기 {np.linalg.norm(S):.3f}&quot;)
+print(f&quot;부호를 뒤집으면(이웃 − 나) = ({-S[0]:.3f}, {-S[1]:.3f}) → 오히려 이웃 쪽으로 당겨짐&quot;)
+
+# 1차원 줄 세우기: 20마리를 한 점 근처에 몰아 두고 떨어지기만 3초
+rng = np.random.default_rng(2)
+def run(sign=1, power=2, T=3.0, dt=0.02):
+    x = rng.uniform(-0.5, 0.5, size=(20, 2)) if sign else None
+    p = x.copy()
+    for _ in range(int(T / dt)):
+        f = np.zeros_like(p)
+        for i in range(len(p)):
+            d = p[i] - p; d2 = (d ** 2).sum(1); m = (d2 &gt; 1e-12) &amp; (d2 &lt; 1.0)
+            f[i] = sign * (d[m] / d2[m, None] ** (power / 2)).sum(0)
+        p += np.clip(f, -3, 3) * dt
+    dd = np.hypot(*(p[:, None, :] - p[None, :, :]).transpose(2, 0, 1)) + np.eye(len(p)) * 9
+    return p, dd.min()
+p1, m1 = run(1)
+rng = np.random.default_rng(2); p2, m2 = run(-1)
+print(f&quot;3초 뒤 가장 가까운 두 마리 사이: 떨어지기 {m1:.3f}, 부호 뒤집기 {m2:.3f}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+for ax, p, t in zip(axs, (p1, p2), (&quot;separation (me - other) / d^2&quot;, &quot;sign flipped (other - me): clumps&quot;)):
+    ax.scatter(p[:, 0], p[:, 1], c=&quot;#2f7fb8&quot;, s=30); ax.set_title(t); ax.set_aspect(&quot;equal&quot;); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.5, 1.5)
+plt.tight_layout(); plt.savefig(&quot;ch02_separation.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">이웃 (1, 0): (나 − 이웃) = (-1, 0), d = 1.0 → 밀어내는 힘 (-1, 0), 세기 1.00
+이웃 (0, 2): (나 − 이웃) = (0, -2), d = 2.0 → 밀어내는 힘 (0, -0.5), 세기 0.50
+합 = (-1.000, -0.500), 크기 1.118
+부호를 뒤집으면(이웃 − 나) = (1.000, 0.500) → 오히려 이웃 쪽으로 당겨짐
+3초 뒤 가장 가까운 두 마리 사이: 떨어지기 1.003, 부호 뒤집기 0.009</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch02_separation.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch02_separation.webp" alt="부딪히지 않게 — 떨어지기와 1/d 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_separation.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 보이드의 &#x27;떨어지기&#x27; 힘을 계산하는 코드를 써 줘.
+- 떨어지기 S = Σ (나 − 이웃) ÷ d²  (거리 d가 sepR보다 작은 이웃만).
+- 나 (0, 0), 이웃 (1, 0), (0, 2), sepR = 2.5일 때 이웃마다 힘과 세기(1/d), 합과 그 크기를 소수 셋째 자리까지 출력한다.
+- 부호를 뒤집은 (이웃 − 나)의 합도 출력한다.
+- 시드 2로 20마리를 (-0.5~0.5) 정사각형에 두고, sepR = 1, dt = 0.02로 3초 동안 떨어지기만 적용한다(힘은 성분마다 ±3으로 자름).
+  같은 처음 자리에서 부호를 뒤집은 경우도 돌려, 3초 뒤 가장 가까운 두 마리 사이 거리를 각각 출력한다.
+- 그림: 두 경우의 마지막 자리를 나란히. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>(이웃 − 나)로 써서 부호가 뒤집혔는지 — 합이 (−1, −0.5)가 아니라 (1, 0.5)이면 새가 서로 끌어당깁니다.</li><li>d²가 아니라 d로 나눴는지 — 그러면 두 이웃 모두 세기 1이 되어 합이 (−1, −1)로 나옵니다.</li><li>같은 자리(d = 0)인 새를 건너뛰지 않아 0으로 나누기 경고나 nan이 나오는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 0.5 = 2. 거리 1일 때보다 두 배 세게 밉니다." data-wrong="세기는 1/d예요. 4는 1/d²을 계산한 값입니다. 화살표 길이 d를 d²로 나눴다는 점을 떠올려 보세요."><b>질문 1. 이웃이 거리 0.5에 있습니다. 떨어지기 힘의 세기(1/d)는?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">2</button><button class="opt" data-ok="0">4</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 화살표가 이웃 쪽을 가리켜 끌어당기는 힘이 됩니다. 파이썬에서도 3초 뒤 두 마리 사이가 0.009까지 붙었습니다." data-wrong="(이웃 − 나)는 나에게서 이웃으로 가는 화살표예요."><b>질문 2. 떨어지기 힘을 (이웃 − 나) ÷ d²로 잘못 쓰면?</b><div class="opts"><button class="opt" data-ok="0">새들이 더 빨리 흩어진다</button><button class="opt" data-ok="1">새들이 서로 끌려가 한 점에 뭉친다</button><button class="opt" data-ok="0">아무 변화가 없다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 길이 d인 화살표를 d로 나누면 길이 1. 가까운 새와 먼 새를 똑같이 밉니다." data-wrong="길이 d인 화살표를 d로 나누면 길이가 얼마일까요?"><b>질문 3. d로만 나누면(÷ d) 화살표 하나의 세기는?</b><div class="opts"><button class="opt" data-ok="0">1/d</button><button class="opt" data-ok="1">거리와 상관없이 1</button><button class="opt" data-ok="0">d</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>부딪히지는 않게 되었습니다. 하지만 떨어지기만 하면 새들은 제각각 흩어질 뿐이에요. 다음 장은 &#x27;같은 쪽으로 날기&#x27;입니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 이웃 찾기</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 맞추기</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>떨어지기</dt><dd>가까운 이웃마다 (나 − 이웃) ÷ d²을 더해 멀어지는 힘</dd><dt>반비례</dt><dd>한쪽이 2배가 되면 다른 쪽은 1/2배. 떨어지기 세기 1/d</dd><dt>벡터 뺄셈</dt><dd>끝 − 시작 = 시작에서 끝으로 가는 화살표</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

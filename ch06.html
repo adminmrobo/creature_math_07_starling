@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 얼마나 질서 있게 나나 — 질서 지표와 흔들림 · 찌르레기 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="모든 새의 방향 화살표(길이 1)를 더한 길이를 마리 수로 나눠, 무리가 얼마나 한 방향인지 0~1로 잽니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 얼마나 질서 있게 나나 — 질서 지표와 흔들림">
+<meta property="og:description" content="모든 새의 방향 화살표(길이 1)를 더한 길이를 마리 수로 나눠, 무리가 얼마나 한 방향인지 0~1로 잽니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "얼마나 질서 있게 나나 — 질서 지표와 흔들림", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["질서 지표", "상전이", "빅섹 모형"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 이웃 찾기</a><a href="ch02.html">2 떨어지기</a><a href="ch03.html">3 맞추기</a><a href="ch04.html">4 모이기</a><a href="ch05.html">5 세 힘의 합</a><a href="ch06.html" class=on>6 질서 지표</a><a href="ch07.html">7 일곱 이웃</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">찌르레기 수학 연구실 · 6장</div>
+<h1>얼마나 질서 있게 나나 — 질서 지표와 흔들림</h1>
+<figure class="hero"><img src="img/preview_noisy.webp" alt="흔들림을 크게 올려 질서가 무너진 무리. 새들이 제각각 흩어진다." width="1200" height="675"><figcaption>흔들림을 크게 올려 질서가 무너진 무리. 새들이 제각각 흩어진다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 모든 새의 방향 화살표(길이 1)를 더한 길이를 마리 수로 나눠, 무리가 얼마나 한 방향인지 0~1로 잽니다.</li><li><b>왜 중요한가:</b> 흔들림(노이즈)을 조금씩 올리면 어느 지점에서 질서가 갑자기 무너집니다. 물이 얼고 녹는 것과 닮은 &#x27;상전이&#x27;입니다.</li><li><b>현장에서는:</b> 물리학의 자석 모형, 교통 흐름, 박수 소리가 맞춰지는 현상, 세포 무리의 이동 연구에서 같은 지표를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 이웃 찾기</span><i>→</i><span class="">2 떨어지기</span><i>→</i><span class="">3 맞추기</span><i>→</i><span class="">4 모이기</span><i>→</i><span class="">5 세 힘의 합</span><i>→</i><span class="on">6 질서 지표</span><i>→</i><span class="">7 일곱 이웃</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 무리가 &#x27;잘 맞춰 난다&#x27;는 걸 사진 한 장으로 어떻게 점수 매길 수 있을까요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>모두 같은 쪽이면 100점, 제각각이면 0점… 그런데 그걸 어떻게 계산하죠?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>길이 1짜리 화살표를 모두 이어 붙여 보면 알 수 있어요. 같은 쪽이면 길게, 제각각이면 제자리로 돌아오죠.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 무리가 잘 날고 있는지, 값을 바꿨을 때 더 좋아졌는지를 눈대중 말고 숫자로 비교하고 싶습니다.</p>
+      <p><b>앞 방법의 한계</b> — 평균 속력은 방향을 보지 않아 제각각 빠르게 나는 무리도 높게 나옵니다. 방향 각도의 평균은 3장에서 본 360° 문제가 있습니다.</p>
+      <p><b>해법</b> — 새마다 속도를 길이 1로 만든(단위벡터) 뒤 모두 더하고, 그 길이를 마리 수로 나눕니다. 모두 같은 쪽이면 1, 제각각이면 0 가까이(대략 1/√N) 나옵니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 한 사람씩 &#x27;내가 가는 쪽으로 한 걸음&#x27;을 차례로 걷습니다. 모두 같은 쪽이면 멀리 가고, 제각각이면 거의 제자리입니다. 걸은 거리 ÷ 사람 수가 질서 지표입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 왜 꼭 길이 1로 만들어서 더해요? 그냥 속도를 더하면 안 돼요?</div></div>
+      <p class="school">학교 수학으로 보면: 단위벡터, 벡터 합의 크기, 확률(제멋대로일 때 1/√N)</p>
+      <div class="formula">φ = | v̂₁ + v̂₂ + … + v̂ₙ | ÷ N      (v̂ = v ÷ |v|, 길이 1)<br>φ = 1 : 모두 같은 쪽,   φ ≈ 1/√N : 제멋대로</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>v̂ (브이 햇)</b></td><td>속도를 자기 길이로 나눈 화살표. 방향만 남고 길이는 1</td></tr><tr><td><b>| … |</b></td><td>더한 화살표의 길이</td></tr><tr><td><b>÷ N</b></td><td>마리 수로 나눠 0~1 사이로</td></tr><tr><td><b>η (에타)</b></td><td>매 걸음 방향을 흔드는 크기. 놀이터에서는 noise</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>0°, 10°, 20° 세 마리 → 화살표 합의 길이 2.970 ÷ 3 = <b>0.990</b></li><li>0°, 180° 두 마리 → 서로 지워져 <b>0</b>.  0°, 90°, 180°, 270° 네 마리도 <b>0</b></li><li>제멋대로 400마리 → <b>0.054</b> (대략 1/√400 = 0.05)</li><li>300마리 빅섹 모형: 흔들림 η = 0.5 → φ <b>0.99</b>, 2.5 → 0.72, 3.5 → 0.50, 4.5 → <b>0.16</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 길이 1로 맞춰야 빠른 새 한 마리가 점수를 독차지하지 않는군요. 방향만 공평하게 세는 거예요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="왼쪽은 거의 같은 쪽 화살표 다섯 개를 이으면 길게 뻗어 질서 지표가 1에 가깝고, 오른쪽은 제각각인 화살표 다섯 개를 이으면 제자리 근처로 돌아와 0에 가까운 그림">
+<defs><marker id="m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<g stroke="#2f7fb8" stroke-width="3" fill="none">
+<line x1="40" y1="170" x2="99" y2="160" marker-end="url(#m6)"/><line x1="99" y1="160" x2="158" y2="168" marker-end="url(#m6)"/><line x1="158" y1="168" x2="216" y2="152" marker-end="url(#m6)"/><line x1="216" y1="152" x2="276" y2="158" marker-end="url(#m6)"/><line x1="276" y1="158" x2="334" y2="146" marker-end="url(#m6)"/>
+</g>
+<line x1="40" y1="170" x2="334" y2="146" stroke="#e0952f" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="40" y="215" font-size="15" fill="#1b2430">거의 같은 쪽: 길이 ≈ 4.95 → φ ≈ 0.99</text>
+<g stroke="#2f7fb8" stroke-width="3" fill="none" transform="translate(600,150)">
+<line x1="0" y1="0" x2="60" y2="0" marker-end="url(#m6)"/><line x1="60" y1="0" x2="40" y2="-57" marker-end="url(#m6)"/><line x1="40" y1="-57" x2="-18" y2="-42" marker-end="url(#m6)"/><line x1="-18" y1="-42" x2="-40" y2="14" marker-end="url(#m6)"/><line x1="-40" y1="14" x2="18" y2="30" marker-end="url(#m6)"/>
+</g>
+<line x1="600" y1="150" x2="618" y2="180" stroke="#e0952f" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="500" y="230" font-size="15" fill="#1b2430">제각각: 길이 ≈ 0.6 → φ ≈ 0.12</text>
+<text x="40" y="60" font-size="14" fill="#5b6878">길이 1 화살표를 꼬리에 머리를 이어 붙이고, 처음과 끝 사이 길이(주황)를 마리 수로 나눕니다</text>
+</svg><figcaption>같은 쪽 화살표는 멀리 뻗고, 제각각인 화살표는 제자리로 돌아옵니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>흔들림을 0에서 조금씩 올려 보세요. 질서 지표가 천천히 줄까요, 어느 순간 뚝 떨어질까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>흔들림에 비례해서 천천히 줄어듭니다! 그래프는 곧은 선일 겁니다.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래프를 잘 봐. η가 2.5에서 3.5 사이쯤이야.</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>한동안 버티다가 3~4 사이에서 확 무너져요. 곧은 선이 아니라 절벽 같아요.</div></div></div>
+  <div id="anim" data-hint="흔들림과 이웃 거리를 바꿔 보세요. 아래 그래프는 시간에 따른 질서 지표입니다. 새 색은 방향을 나타냅니다." data-alt="얼마나 질서 있게 나나 — 질서 지표와 흔들림 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?noise=0.05">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>공연장에서 박수가 처음엔 제각각이다가 어느 순간 &#x27;짝, 짝&#x27; 한 박자로 맞춰집니다. 소란(흔들림)이 크면 끝내 맞춰지지 않습니다.</p></div><div><h3>현장에서는</h3><p>자석 속 작은 자석들의 방향(이징 모형), 고속도로 차량 흐름의 정체 전이, 상처를 메우러 함께 움직이는 세포 무리, 메뚜기 떼가 갑자기 한 방향으로 행진하는 현상을 같은 질서 지표로 연구합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>빅섹 모형은 &#x27;이웃 방향 평균 + 흔들림&#x27;만 남긴 가장 단순한 무리입니다. 떨어지기·모이기가 없어 실제 새 무리와 모양은 다릅니다. 또 질서 지표가 얼마나 급하게 떨어지는지는 마리 수와 밀도에 따라 달라, 300마리 결과를 그대로 수천 마리에 쓸 수는 없습니다.</p><p class="kicker" style="margin:6px 0 0">이 모형의 원조: Vicsek, T. et al. (1995) Novel Type of Phase Transition in a System of Self-Driven Particles, Physical Review Letters 75(6)</p><p class="kicker" style="margin:10px 0 0">함께 보면 좋은 글: <a href="https://adminmrobo.github.io/vector_analysis_lab/">벡터 분석 랩 — 네 개의 자로 읽는 화살표</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_order.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>math.hypot(np.cos(a).sum(), np.sin(a).sum()) / len(a)</code></td><td>단위벡터 합의 길이 ÷ N = φ</td></tr><tr><td><code>th = np.arctan2(s, c) + eta * (g.random(N) - 0.5)</code></td><td>이웃 평균 방향 + 흔들림 η</td></tr><tr><td><code>np.mean(out)</code></td><td>마지막 100걸음의 φ를 평균</td></tr></table>
+    <pre class="code"><code># 6장 질서 지표 — φ = |Σ 단위 속도| ÷ N. 흔들림(노이즈)이 커지면 질서가 무너진다
+# 실행: python ch06_order.py  →  ch06_order.png   (빅섹 모형, 1995)
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def phi(angles_deg):
+    a = np.radians(angles_deg); return math.hypot(np.cos(a).sum(), np.sin(a).sum()) / len(a)
+print(f&quot;0°, 10°, 20° 세 마리 → φ = {phi([0, 10, 20]):.3f}&quot;)
+print(f&quot;0°, 180° 두 마리 → φ = {phi([0, 180]):.3f}&quot;)
+print(f&quot;0°, 90°, 180°, 270° 네 마리 → φ = {phi([0, 90, 180, 270]):.3f}&quot;)
+rng = np.random.default_rng(6)
+print(f&quot;제멋대로 400마리 → φ ≈ {phi(rng.uniform(0, 360, 400)):.3f}  (대략 1/√400 = {1/20:.3f})&quot;)
+
+def vicsek(eta, N=300, L=7.0, r=1.0, v0=0.1, steps=400, seed=1):
+    g = np.random.default_rng(seed)
+    p = g.uniform(0, L, (N, 2)); th = g.uniform(-np.pi, np.pi, N); out = []
+    for t in range(steps):
+        d = p[:, None, :] - p[None, :, :]; d -= L * np.round(d / L)
+        nb = (d ** 2).sum(2) &lt; r * r
+        s = nb.astype(float) @ np.sin(th); c = nb.astype(float) @ np.cos(th)
+        th = np.arctan2(s, c) + eta * (g.random(N) - 0.5)
+        p = (p + v0 * np.c_[np.cos(th), np.sin(th)]) % L
+        if t &gt;= steps - 100: out.append(math.hypot(np.cos(th).sum(), np.sin(th).sum()) / N)
+    return float(np.mean(out))
+etas = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+res = [vicsek(e) for e in etas]
+for e, f in zip(etas, res): print(f&quot;흔들림 η = {e:.1f} → φ = {f:.2f}&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 3.8), dpi=110)
+ax.plot(etas, res, &quot;o-&quot;, color=&quot;#2f7fb8&quot;, lw=2); ax.set_ylim(0, 1.05)
+ax.set_xlabel(&quot;noise eta (radians)&quot;); ax.set_ylabel(&quot;order phi&quot;); ax.set_title(&quot;Vicsek model, 300 birds: more noise, less order&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_order.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">0°, 10°, 20° 세 마리 → φ = 0.990
+0°, 180° 두 마리 → φ = 0.000
+0°, 90°, 180°, 270° 네 마리 → φ = 0.000
+제멋대로 400마리 → φ ≈ 0.054  (대략 1/√400 = 0.050)
+흔들림 η = 0.5 → φ = 0.99
+흔들림 η = 1.5 → φ = 0.90
+흔들림 η = 2.5 → φ = 0.72
+흔들림 η = 3.5 → φ = 0.50
+흔들림 η = 4.5 → φ = 0.16
+흔들림 η = 5.5 → φ = 0.06</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch06_order.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch06_order.webp" alt="얼마나 질서 있게 나나 — 질서 지표와 흔들림 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_order.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 무리의 &#x27;질서 지표&#x27;를 계산하고 빅섹 모형을 돌리는 코드를 써 줘.
+- φ = |단위 속도의 합| ÷ N. 각도 [0, 10, 20], [0, 180], [0, 90, 180, 270]일 때 φ를 소수 셋째 자리까지 출력한다.
+- 시드 6으로 각도 400개를 0~360에서 고르게 뽑아 φ를 출력하고 1/√400과 비교한다.
+- 빅섹 모형: 300마리, 한 변 7인 이어진 공간, 반경 1, 속력 0.1, 시드 1. 매 걸음 각 새의 방향 = 반경 안 이웃(자기 포함)의 평균 방향(sin, cos 합의 arctan2) + η × (0~1 난수 − 0.5).
+- η = 0.5, 1.5, 2.5, 3.5, 4.5, 5.5마다 400걸음 돌리고, 마지막 100걸음의 φ 평균을 소수 둘째 자리까지 출력한다.
+- 그림: η에 따른 φ 꺾은선. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>속도를 길이 1로 만들지 않고 그대로 더하는지 — 속력이 제각각이면 φ가 1을 넘거나 엉뚱하게 나옵니다.</li><li>N으로 나누는 것을 빼먹는지 — 0°, 10°, 20°에서 0.990이 아니라 2.970이 나옵니다.</li><li>이웃 평균 방향을 각도 숫자로 평균하는지 — 3장의 350°·10° 문제 때문에 η가 작아도 φ가 1까지 오르지 않습니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 길이 1 화살표 두 개가 정반대라 서로 지워져 합의 길이가 0입니다." data-wrong="화살표를 이어 붙여 보세요. 오른쪽으로 1 갔다가 왼쪽으로 1 오면 제자리예요."><b>질문 1. 새 두 마리가 0°와 180°로 날고 있습니다. 질서 지표 φ는?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 길이 1 화살표 N개가 모두 같은 쪽이면 합의 길이가 N, ÷ N = 1입니다." data-wrong="φ는 방향만 봅니다. 속력이나 자리는 보지 않아요."><b>질문 2. 질서 지표 φ가 1이라는 것은?</b><div class="opts"><button class="opt" data-ok="1">모두 같은 쪽으로 난다</button><button class="opt" data-ok="0">모두 같은 속력이다</button><button class="opt" data-ok="0">모두 한 점에 모였다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.99, 0.90, 0.72, 0.50, 0.16, 0.06 — 가운데에서 급하게 무너지는 상전이입니다." data-wrong="η = 2.5와 4.5의 φ를 비교해 보세요."><b>질문 3. 흔들림 η를 0.5에서 5.5로 올릴 때 φ는 어떻게 바뀌나요? (300마리)</b><div class="opts"><button class="opt" data-ok="0">곧은 선으로 천천히 줄어든다</button><button class="opt" data-ok="1">한동안 높다가 3~4 근처에서 크게 떨어진다</button><button class="opt" data-ok="0">변하지 않는다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>질서를 숫자 하나로 잴 수 있게 되었습니다. 마지막 장에서는 진짜 찌르레기가 쓰는 비밀, &#x27;거리 말고 일곱 마리&#x27;를 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 세 힘의 합</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 일곱 이웃</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>질서 지표</dt><dd>단위 속도를 모두 더한 길이 ÷ 마리 수. 1이면 모두 같은 쪽</dd><dt>상전이</dt><dd>조건을 조금 바꿨을 때 전체 상태가 갑자기 바뀌는 현상. 물이 어는 것, 질서가 무너지는 것</dd><dt>빅섹 모형</dt><dd>이웃 평균 방향 + 흔들림만으로 만든 가장 단순한 무리 모형(1995)</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
