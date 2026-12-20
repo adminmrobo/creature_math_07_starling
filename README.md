@@ -63,7 +63,7 @@ python3 -m http.server 8000
 
 표지와 장면 그림 4장은 GPT 이미지 생성(치비 스타일)으로 만듭니다. 요청 목록은 `img/jobs/gpt_jobs_r1.jsonl`이며, 그림이 오기 전에는 첫 화면이 놀이터 화면으로 대신합니다. 연구실 공통 수위 기준을 따릅니다.
 
-## 함께 보면 좋은 글
+## 참고 학습 — 함께 읽으면 좋은 글
 
 - [수리 도감 03장 · 벡터 연산](https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html) — 1·3·5장
 - [벡터 분석 랩](https://adminmrobo.github.io/vector_analysis_lab/) — 2~5장
@@ -72,7 +72,8 @@ python3 -m http.server 8000
 - [비지도학습 물고기 연구실 2장 · 묶기](https://adminmrobo.github.io/unsupervised_fish_lab/02_grouping.html) — 4·7장
 - [거리로 가르는 분류 대회 — LDA·KNN·SVM·SVC](https://adminmrobo.github.io/knn_svc_svm_lab/) — 7장
 - [벡터 DB 연구실 3장 · 벡터 창고](https://adminmrobo.github.io/vector_db_lab/03_vector_store.html) — 7장
-- [ahnboat.xyz · Article & Study](https://ahnboat.xyz/articlestudy/) — 연구실 글 전체 목록
+
+더 보기: [adminmrobo.github.io 전체 해설](https://adminmrobo.github.io/) · [ahnboat.xyz 글 모음](https://ahnboat.xyz/articlestudy/)
 
 ## 참고
 

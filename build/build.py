@@ -24,7 +24,6 @@ REFS = [
     ("비지도학습 물고기 연구실 2장 · 묶기 — 군집화", "https://adminmrobo.github.io/unsupervised_fish_lab/02_grouping.html", "4·7장: 가까운 것끼리 묶어 무리 세기"),
     ("거리로 가르는 분류 대회 — LDA·KNN·SVM·SVC", "https://adminmrobo.github.io/knn_svc_svm_lab/", "7장: 가장 가까운 k개(KNN)"),
     ("벡터 DB 연구실 3장 · 벡터 창고 — 저장·색인·검색", "https://adminmrobo.github.io/vector_db_lab/03_vector_store.html", "7장: 수백만 개 중 가까운 것을 빨리 찾는 색인"),
-    ("ahnboat.xyz · Article & Study", "https://ahnboat.xyz/articlestudy/", "연구실 글 전체 목록"),
 ]
 SERIES_LINKS = ('<a href="https://adminmrobo.github.io/creature_math_01_jellyfish/">1편 해파리</a> · <a href="https://github.com/adminmrobo/creature_math_02_slime">2편 슬라임</a> · '
                 '<a href="https://github.com/adminmrobo/creature_math_03_amoeba">3편 아메바</a> · <a href="https://github.com/adminmrobo/creature_math_04_virus">4편 바이러스</a> · '
@@ -338,7 +337,7 @@ def index_page():
   </div>"""
     if exists("video/shorts/short_ch1.mp4"):
         vid += '\n  <p style="font-size:14px;margin-top:12px">장별 15초 쇼츠: ' + " · ".join(f'<a href="video/shorts/short_ch{k}.mp4">{k}장</a>' for k in range(1, 8)) + ' (각 장 페이지 실험 아래에도 있습니다)</p>'
-    refs = "".join(f'<li><a href="{u}">{E(t)}</a> <span>— {E(w)}</span></li>' for t, u, w in REFS)
+    refs = "".join(f'<tr><td>{E(w.split(": ",1)[0])}</td><td><a href="{u}">{E(t)}</a></td><td>{E(w.split(": ",1)[1])}</td></tr>' for t, u, w in REFS)
     return head + f"""</style>
 </head>
 <body>
@@ -378,9 +377,11 @@ def index_page():
     <div class="more"><b>수업 자료</b><span>인쇄용 활동지 {ws} · <a href="https://github.com/{REPO}/tree/main/python/notebooks">Colab 노트북</a> · <a href="python/check_ai.py">AI 코드 검사기</a></span></div>
   </div>
 
-  <h2 id="refs">함께 보면 좋은 글 — adminmrobo.github.io · ahnboat.xyz</h2>
-  <p class="toc-lead">이 연구실에서 쓰는 수학을 더 자세히 다룬 연구실 글입니다. 장을 읽다 막히면 여기서 한 걸음 앞의 내용을 보고 오세요.</p>
-  <ul class="refs">{refs}</ul>
+  <h2 id="more">참고 학습 — 함께 읽으면 좋은 글</h2>
+  <p style="font-size:14px;color:var(--sub);margin:0 0 8px">같은 연구실의 다른 해설 가운데, 이 편의 장과 이어지는 글을 골랐습니다(목록 기준 2026-12-19).</p>
+  <table class="parts"><tr><th>장</th><th>글</th><th>이어지는 점</th></tr>{refs}</table>
+  <p style="font-size:14px;margin-top:10px"><b>생물 수학 시리즈</b>: {SERIES_LINKS}</p>
+  <p style="font-size:14px;margin-top:4px"><b>더 보기</b>: <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 모음 (Article &amp; Study)</a></p>
   {vid}
 
   {gal}
@@ -410,7 +411,6 @@ def index_page():
     <p style="font-size:14px">장·개념·관계(이웃 → 세 규칙, 내적 → 시야각, 무게중심 → 모이기, 질서 지표 → 상전이 등)와 참고 문헌을 JSON 하나로 묶었습니다. <a href="data/ontology.json" download>ontology.json 받기</a></p>
   </section>
 
-  <p style="font-size:14px;margin-top:28px">생물 수학 시리즈: {SERIES_LINKS}</p>
 
   <footer>
     글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br>
