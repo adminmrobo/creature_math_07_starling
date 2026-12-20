@@ -6,7 +6,7 @@
 
 생물 수학 시리즈 7편 · 1편 [해파리](https://github.com/adminmrobo/creature_math_01_jellyfish) · 3편 [아메바](https://github.com/adminmrobo/creature_math_03_amoeba)
 
-![찌르레기 떼 3D 놀이터](img/preview_wide.webp)
+![연구실 식구 표지](img/cover_starling.webp)
 
 ## 들어 있는 것
 
@@ -61,7 +61,9 @@ python3 -m http.server 8000
 
 ## 그림
 
-표지와 장면 그림 4장은 GPT 이미지 생성(치비 스타일)으로 만듭니다. 요청 목록은 `img/jobs/gpt_jobs_r1.jsonl`이며, 그림이 오기 전에는 첫 화면이 놀이터 화면으로 대신합니다. 연구실 공통 수위 기준을 따릅니다.
+`img/`의 표지와 장면 그림 4장은 GPT 이미지 생성(치비 스타일)으로 만들었습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`, 찌르레기 봇 설정 시트 `img/refs/ref_starlingbot_sheet.webp`). 연구실 공통 수위 기준을 따랐습니다.
+
+![모아가 매 모양 연을 날리자 찌르레기 봇 무리가 연 둘레에 둥근 구멍을 내며 흐르는 장면](img/scene_03_moa_hawk.webp)
 
 ## 참고 학습 — 함께 읽으면 좋은 글
 

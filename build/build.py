@@ -310,13 +310,13 @@ def exists(p): return os.path.exists(os.path.join(ROOT, p))
 
 def index_page():
     head = open(os.path.join(ROOT, "build", "index_head.html"), encoding="utf-8").read()
-    cover = ("img/cover_starling.webp", "연구실 식구 픽셀 표지(꼬마 캐릭터): 노을 진 연구실 옥상 위로 찌르레기 봇 수천 마리가 리본처럼 휘어지는 한 덩어리로 난다. 하루는 가리키고, 시아는 쌍안경으로 보고, 모아는 찻잔을 들고 웃고, 박사가 설명하고, 주판봇은 올려다보고, 초파리는 무리 가장자리에 휩쓸려 버둥거린다") \
+    cover = ("img/cover_starling.webp", "연구실 식구 픽셀 표지(꼬마 캐릭터): 노을 진 연구실 옥상 위로 찌르레기 봇 수천 마리가 리본처럼 휘어지는 한 덩어리로 난다. 하루는 가리키고, 시아는 쌍안경으로 보고, 모아는 찻잔을 들고 웃고, 박사는 하늘을 가리키고, 주판봇은 주판알을 튕기며 웃고, 초파리는 무리 가장자리에 휩쓸려 버둥거린다") \
         if exists("img/cover_starling.webp") else PREVIEWS["wide"]
     toc = toc_cards()
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
     kg = "\n".join(f'<dt>{E(a)}</dt><dd>{E(b)} <a href="{c["slug"]}.html">({c["num"]}장)</a></dd>' for c in CHAPTERS for a, b in c["kg"])
     gallery = [("sia", "1장 이웃 찾기", "시아의 쌍안경 속, 가운데 새 둘레 빛 거품 안의 새들만 빛납니다. 꼬리 바로 뒤 좁은 쐐기는 보이지 않는 자리입니다."),
-               ("haru", "2~5장 세 규칙", "일곱 마리가 같은 쪽을 보며(맞추기) 서로 조금씩 간격을 두고(떨어지기) 가운데로 기웁니다(모이기)."),
+               ("haru", "2~5장 세 규칙", "일곱 마리가 같은 쪽을 보며(맞추기) 비슷한 간격을 지키며(떨어지기) 한 줄에서 벗어나지 않습니다(모이기)."),
                ("moa", "6장 질서와 흔들림", "매 모양 연을 비켜 무리에 둥근 구멍이 나고, 도는 물결이 이웃에서 이웃으로 무리 전체에 퍼집니다."),
                ("threads", "7장 일곱 이웃", "모든 새를 다 이으려던 초파리는 줄에 엉켰고, 가장 가까운 몇 마리와만 이은 쪽은 깔끔한 그물로 남았습니다.")]
     gal = ""
