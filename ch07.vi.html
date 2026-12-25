@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 7 Không phải khoảng cách mà là bảy con — láng giềng tôpô và số cặp · Phòng thí nghiệm toán chim sáo</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Xem 'láng giềng' là 'bảy con gần nhất', không phải 'trong bán kính R'. Và đếm số cặp cần so sánh.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 7 Không dùng khoảng cách mà bảy con — láng giềng tôpô và số cặp">
+<meta property="og:description" content="Xem 'láng giềng' là 'bảy con gần nhất', không phải 'trong bán kính R'. Và đếm số cặp cần so sánh.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["위상적 이웃", "조합 ₙC₂", "밀도"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 7 Không phải khoảng cách mà là bảy con — láng giềng tôpô và số cặp · Phòng thí nghiệm toán chim sáo">
+<meta name="dc.title" content="Chương 7 Không phải khoảng cách mà là bảy con — láng giềng tôpô và số cặp · Phòng thí nghiệm toán chim sáo">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán chim sáo · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Tìm láng giềng</a><a href="ch02.html">2 Giãn cách</a><a href="ch03.html">3 Căn chỉnh</a><a href="ch04.html">4 Tụ lại</a><a href="ch05.html">5 Tổng ba lực</a><a href="ch06.html">6 Chỉ số trật tự</a><a href="ch07.html" class=on>7 Bảy láng giềng</a><a href="practice/">Phòng luyện tập cuối</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán chim sáo · Chương 7</div>
+<h1>Không phải khoảng cách mà là bảy con — láng giềng tôpô và số cặp</h1>
+<figure class="hero"><img src="img/scene_04_seven_threads.webp" alt="Trong phòng thí nghiệm trắng, khoảng bốn mươi con robot chim sáo lơ lửng. Bên trái, Ruồi giấm đang lạc trong mạng dây rối khi cố nối mọi con với nhau, còn Bàn tính bot bị vùi trong đống hạt bàn tính. Bên phải là mạng lưới gọn gàng: mỗi con chỉ nối với vài con gần nhất bằng sợi ánh sáng, và Tiến sĩ đang chỉ về phía đó." width="1200" height="675"><figcaption>Trong phòng thí nghiệm trắng, khoảng bốn mươi con robot chim sáo lơ lửng. Bên trái, Ruồi giấm đang lạc trong mạng dây rối khi cố nối mọi con với nhau, còn Bàn tính bot bị vùi trong đống hạt bàn tính. Bên phải là mạng lưới gọn gàng: mỗi con chỉ nối với vài con gần nhất bằng sợi ánh sáng, và Tiến sĩ đang chỉ về phía đó.</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> Xem 'láng giềng' là 'bảy con gần nhất', không phải 'trong bán kính R'. Và đếm số cặp cần so sánh.</li><li><b>Vì sao quan trọng:</b> Đây là bí quyết để đàn không đứt khi nở ra hay co lại, và là lối tắt giúp tính được hàng nghìn con.</li><li><b>Ngoài thực tế:</b> Một nghiên cứu quay 3D đàn chim sáo thật đã tìm thấy 'khoảng bảy con'. Ý tưởng này cũng dùng trong 'tìm k cửa hàng gần nhất' của bản đồ điện thoại, hệ thống gợi ý, và thiết kế mạng cảm biến.</li></ol>
+  <p class="note">Bạn không cần biết code hay công thức. Code Python nằm trong hộp gấp ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ tổng"><span class="">1 Tìm láng giềng</span><i>→</i><span class="">2 Giãn cách</span><i>→</i><span class="">3 Căn chỉnh</span><i>→</i><span class="">4 Tụ lại</span><i>→</i><span class="">5 Tổng ba lực</span><i>→</i><span class="">6 Chỉ số trật tự</span><i>→</i><span class="on">7 Bảy láng giềng</span></div>
+</div>
+<nav class="jump" aria-label="Lối tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Sia à, khi diều hâu xuất hiện, đàn tản ra rồi lại tụ lại. Lúc tản ra, các láng giềng trong bán kính R sẽ ra sao?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Khoảng cách rộng ra nên có con không còn ai trong bán kính R. Con đó tách riêng ra ạ.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Vì vậy chim sáo thật có vẻ dùng cách khác. Không quan tâm khoảng cách, chúng nhìn 'vài con gần nhất'.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Mật độ đàn luôn thay đổi. Khi tránh diều hâu thì tản ra, trên chỗ nghỉ thì dày đặc.</p>
+      <p><b>Hạn chế của cách trước</b> — Nếu chỉ nhìn trong bán kính R, khi đàn nở gấp đôi, số láng giềng trên mặt phẳng giảm còn 1/4 và đàn vỡ thành mảnh. Còn nếu mọi con đo khoảng cách với mọi con, số cặp tăng thành N(N−1)/2, với 1 vạn con là 5 mười triệu lần.</p>
+      <p><b>Giải pháp</b> — Mỗi con chỉ xem k con gần nhất (chim sáo khoảng 6~7 con) làm láng giềng. Dù mật độ đổi, số láng giềng luôn là 7 nên đàn vẫn liền, và chia không gian thành ô để chỉ tìm ô gần cũng giảm tính toán.</p>
+      <div class="easy"><b>Nói đơn giản</b> Nếu thay vì 'người trong bán kính 10 m', bạn nắm tay 'bảy người gần nhất', thì dù mọi người tản ra, dây nối vẫn không đứt.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý, người không thích công thức, sẽ hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> N(N−1)/2 từ đâu ra vậy ạ? Sao lại chia cho 2?</div></div>
+      <p class="school">Theo toán ở trường: số tổ hợp (ₙC₂), diện tích và mật độ (bán kính gấp đôi thì diện tích gấp bốn)</p>
+      <div class="formula">Số cặp = N(N − 1) ÷ 2 = ₙC₂<br>Số láng giềng trong bán kính R ≈ mật độ × πR²  (nở s lần → 1/s² lần)<br>Số láng giềng tôpô = k  (không phụ thuộc việc nở)</div>
+      <table class="parts"><tr><th>Mảnh</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>N − 1</b></td><td>Số con để một con so sánh (không kể chính nó)</td></tr><tr><td><b>÷ 2</b></td><td>A–B và B–A là cùng một cặp nên chia đôi để không đếm hai lần</td></tr><tr><td><b>Mật độ</b></td><td>Số con trên diện tích 1. Nếu đàn nở s lần, diện tích thành s² lần nên mật độ là 1/s²</td></tr><tr><td><b>k</b></td><td>Số láng giềng gần nhất. Giá trị quan sát ở chim sáo khoảng 6~7</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>300 con: 300 × 299 ÷ 2 = <b>44.850</b> cặp.  1 vạn con: <b>49.995.000</b> cặp</li><li>Nếu chỉ xét 7 con mỗi con: 300 con là 2.100 lần, 1 vạn con là <b>70.000</b> lần</li><li>Đẩy 200 con ra: trung bình láng giềng trong khoảng cách 1,5 — 1 lần 12,0 → 2 lần 2,9 → 3 lần <b>1,4</b> con</li><li>Số nhóm khi đàn giãn ra gấp 3 lần: theo khoảng cách có <b>93</b> mảnh, theo 7 con gần nhất vẫn là <b>1</b> nhóm</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Giống như bắt tay, hai người chỉ bắt một lần nên cặp phải chia đôi. Chỉ cần xét 7 con thì hàng chục triệu lần giảm còn vài vạn lần.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bạn có thể dừng lại ở đây cũng được. Phép tính trên sẽ xuất hiện lại với đúng các giá trị đó trong bảng thí nghiệm và code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Cùng bầy chim đó khi nở ra 3 lần: bên trái theo khoảng cách không có láng giềng trong bán kính nên bị đứt; bên phải theo bảy con gần nhất, mỗi con nối với những con gần nhất của mình và vẫn là một mạng lưới">
+<rect width="860" height="300" fill="#fff"/>
+<text x="40" y="30" font-size="15" fill="#1b2430">Chỉ xét khoảng cách R (đàn đã nở)</text>
+<text x="470" y="30" font-size="15" fill="#1b2430">Xét k con gần nhất (cùng một đàn)</text>
+<g fill="#2f7fb8">
+<circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/>
+</g>
+<g fill="none" stroke="#c9d3dd" stroke-dasharray="3 4"><circle cx="80" cy="90" r="45"/><circle cx="230" cy="200" r="45"/><circle cx="330" cy="160" r="45"/></g>
+<text x="40" y="292" font-size="13" fill="#e2577f">Không có ai trong bán kính → 0 láng giềng, đàn đứt</text>
+<g transform="translate(430,0)">
+<g stroke="#9ec5e6" stroke-width="2"><line x1="80" y1="90" x2="170" y2="70"/><line x1="80" y1="90" x2="120" y2="180"/><line x1="170" y1="70" x2="260" y2="110"/><line x1="260" y1="110" x2="330" y2="160"/><line x1="120" y1="180" x2="230" y2="200"/><line x1="230" y1="200" x2="330" y2="160"/><line x1="230" y1="200" x2="300" y2="260"/><line x1="120" y1="180" x2="90" y2="260"/><line x1="260" y1="110" x2="230" y2="200"/><line x1="300" y1="260" x2="330" y2="160"/></g>
+<g fill="#2f7fb8"><circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/></g>
+<text x="40" y="292" font-size="13" fill="#2f8f63">Nối với con gần nhất không phụ thuộc khoảng cách → một đàn</text>
+</g>
+</svg><figcaption>Khi đàn tản ra, cách theo khoảng cách bị đứt, còn cách theo k con gần nhất vẫn liền.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thử thay đổi</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Thử cho hai trăm con chim lan ra từ từ. Theo khoảng cách hay theo bảy con, cái nào đứt đàn trước?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">Bàn tính bot</span>Cứ so sánh tất cả các cặp là được! Máy tính nhanh nên không sao đâu.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>1 vạn con thì 5 mười triệu cặp đấy. Mỗi giây 30 lần thì sao? Rồi thử tăng nở lên 3 lần xem.</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Theo khoảng cách, ở mức 3 lần có hơn chín mươi mảnh, còn theo bảy con thì vẫn là một đàn. Số đường nối cũng ít hơn nhiều.</div></div></div>
+  <div id="anim" data-hint="퍼짐 배율과 k(또는 거리 R)를 바꿔 보세요. 선은 이웃 관계, 아래 숫자는 무리 조각 수와 쌍의 수입니다." data-alt="거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?topo=1&k=7">Thử đổi giá trị này trên sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn chương 7 15 giây: câu hỏi, màn hình thí nghiệm, ba phụ đề số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Khi buổi biểu diễn kết thúc và người tản ra, nếu tìm 'nhóm đi cùng trong bán kính 10 m' thì dễ lạc mất, còn nếu chỉ theo dõi 'vài người gần nhất' thì nhóm vẫn được giữ.</p></div><div><h3>Ngoài thực tế</h3><p>Nhóm nghiên cứu Italy đã quay 3D đàn chim sáo ở Roma bằng nhiều camera, và phát hiện mỗi con tương tác với khoảng 6~7 con bất kể khoảng cách. Ý tưởng 'k cửa hàng gần nhất' của ứng dụng bản đồ, k-láng giềng gần nhất của hệ thống gợi ý, và thiết kế kết nối mạng cảm biến không dây cũng dùng cùng một ý tưởng.</p></div></div>
+  <div class="limit"><h3>Giới hạn của phương pháp này — ở đây chúng ta xem đơn giản hóa</h3><p>'7 con' là trung bình của vài đàn chim sáo Roma, nên có thể khác với loài hoặc điều kiện khác. Ngoài ra, tìm chính xác k con gần nhất cũng cần tính toán, nên với đàn lớn người ta dùng chia ô hoặc cấu trúc cây (k-d tree). Chế độ 7 con trên sân chơi đo khoảng cách với mọi con để dễ hiểu.</p><p class="kicker" style="margin:6px 0 0">Nguồn: Ballerini, M. et al. (2008) Interaction ruling animal collective behavior depends on topological rather than metric distance, PNAS 105(4)</p><p class="kicker" style="margin:10px 0 0">Bài nên đọc kèm: <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">Cuộc thi phân loại theo khoảng cách — LDA·KNN·SVM·SVC</a> · <a href="https://adminmrobo.github.io/vector_db_lab/03_vector_store.html">Phòng thí nghiệm CSDL vector chương 3 · Kho vector — lưu trữ·lập chỉ mục·tìm kiếm</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép nguyên phép tính của chương này. Đã kèm theo kết quả và hình vẽ chạy thực tế.</p>
+  <details class="fold"><summary>Xem qua mã Python trong giáo án (không cần hiểu) <span class="sub">python/ch07_topology.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>N*(N-1)//2</code></td><td>Số cặp ₙC₂</td></tr><tr><td><code>np.argsort(d2, axis=1)[:, :K]</code></td><td>Mỗi con chọn K con gần nhất</td></tr><tr><td><code>groups(adj)</code></td><td>Đếm các mảnh đàn bằng cách gộp những con nối với nhau</td></tr></table>
+    <pre class="code"><code># Chương 7 Bảy láng giềng — nhìn 'bảy con gần nhất' thay vì khoảng cách thì đàn không đứt dù nở ra. Số cặp N(N−1)/2
+# Chạy: python ch07_topology.py  →  ch07_topology.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for N in (300, 10000):
+    print(f&quot;{N:,} con so sánh mọi cặp là {N*(N-1)//2:,} cặp, chỉ xét 7 con mỗi con là {N*7:,} lần&quot;)
+
+def groups(adj):
+    n = len(adj); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(adj[k])[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+
+rng = np.random.default_rng(7)
+base = rng.uniform(-5, 5, (200, 2))
+R, K = 1.5, 7
+rows = []
+for s in (1, 2, 3):
+    p = base * s
+    d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+    metric = d2 &lt; R * R
+    idx = np.argsort(d2, axis=1)[:, :K]; topo = np.zeros_like(metric); np.put_along_axis(topo, idx, True, axis=1)
+    topo = topo | topo.T; m2 = metric | metric.T
+    rows.append((s, metric.sum(1).mean(), groups(m2), groups(topo)))
+    print(f&quot;Hệ số nở {s}: láng giềng trung bình trong khoảng {R} là {metric.sum(1).mean():.1f} con · số đàn — theo khoảng cách {groups(m2)}, theo 7 con {groups(topo)}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+p = base * 3
+d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+for ax, title, mode in zip(axs, (f&quot;spread x3, metric radius {R}&quot;, f&quot;spread x3, {K} nearest&quot;), (&quot;m&quot;, &quot;t&quot;)):
+    if mode == &quot;m&quot;: A = d2 &lt; R * R
+    else:
+        A = np.zeros_like(d2, bool); np.put_along_axis(A, np.argsort(d2, axis=1)[:, :K], True, axis=1)
+    for i, j in zip(*np.where(np.triu(A | A.T))): ax.plot(*p[[i, j]].T, color=&quot;#9ec5e6&quot;, lw=0.6)
+    ax.scatter(p[:, 0], p[:, 1], s=8, c=&quot;#2f7fb8&quot;); ax.set_title(title); ax.set_aspect(&quot;equal&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_topology.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">300 con so sánh mọi cặp là 44.850 cặp, chỉ xét 7 con mỗi con là 2.100 lần
+10.000 con so sánh mọi cặp là 49.995.000 cặp, chỉ xét 7 con mỗi con là 70.000 lần
+Hệ số nở 1: láng giềng trung bình trong khoảng 1,5 là 12,0 con · số đàn — theo khoảng cách 1, theo 7 con 1
+Hệ số nở 2: láng giềng trung bình trong khoảng 1,5 là 2,9 con · số đàn — theo khoảng cách 32, theo 7 con 1
+Hệ số nở 3: láng giềng trung bình trong khoảng 1,5 là 1,4 con · số đàn — theo khoảng cách 93, theo 7 con 1</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch07_topology.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch07_topology.webp" alt="Bảy láng giềng — không phải khoảng cách mà là số cặp: đồ thị kết quả chạy Python" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch07_topology.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nếu muốn AI viết code này thì sao</h2>
+  <div class="prompt"><h3>Prompt để AI tạo code</h3><button class="btn copy">Sao chép prompt</button><pre>Viết mã Python (numpy, matplotlib) so sánh 'láng giềng theo khoảng cách' và 'k láng giềng gần nhất'.
+- N = 300, 10000: in số cặp N(N-1)/2 và số lần khi chỉ xét 7 con mỗi con N × 7, có dấu phẩy phân cách hàng nghìn.
+- Với seed 7, rải 200 con trong hình vuông (-5~5). Nở vị trí ra 1, 2, 3 lần; mỗi lần in: số láng giềng trung bình trong khoảng cách 1.5, số mảnh đàn nối theo khoảng cách, và số mảnh đàn nối theo 7 con gần nhất (nối nếu một trong hai bên chọn nhau).
+- Hình: khi nở 3 lần, vẽ hai cách nối cạnh nhau. Chữ trên đồ thị bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Góc phán đoán AI — hãy kiểm tra trước những điểm này trong code AI tạo ra</h3><ol><li>Có chia số cặp cho 2 không? — nếu 300 con ra 89.700 thay vì 44.850 thì bạn đã đếm A–B và B–A hai lần.</li><li>Có đưa chính con đó (khoảng cách 0) vào k con gần nhất không? — nếu không đặt đường chéo thành vô cùng thì thực tế chỉ còn 6 con.</li><li>Khi nở có tăng khoảng cách R không? — nếu tăng thì cách theo khoảng cách cũng không đứt và phép so sánh mất ý nghĩa. R phải cố định ở 1.5.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các lỗi thường gặp khi viết loại mã này. Để kiểm tra thật, lưu mã do AI viết vào <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 300 × 299 ÷ 2 = 44,850. A–B와 B–A는 같은 쌍이라 반으로 나눕니다." data-wrong="한 마리가 나머지 299마리와 재니 300 × 299인데, 같은 쌍을 두 번 셌어요. 2로 나눠 보세요."><b>Câu hỏi 1. Nếu 300 con đo khoảng cách với nhau, có bao nhiêu cặp?</b><div class="opts"><button class="opt" data-ok="0">90,000</button><button class="opt" data-ok="0">89,700</button><button class="opt" data-ok="1">44,850</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 넓이가 2² = 4배라 밀도가 1/4. 파이썬에서도 12.0 → 2.9마리였습니다." data-wrong="반지름이 두 배면 넓이는 몇 배인지 떠올려 보세요."><b>Câu hỏi 2. Khi đàn nở gấp đôi, số láng giềng trong khoảng R trên mặt phẳng xấp xỉ?</b><div class="opts"><button class="opt" data-ok="0">1/2</button><button class="opt" data-ok="1">1/4</button><button class="opt" data-ok="0">Giữ nguyên</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. Ballerini 등(2008)이 로마의 찌르레기 떼에서 약 6~7마리를 찾았습니다." data-wrong="이 장의 제목에 힌트가 있어요."><b>Câu hỏi 3. Số láng giềng tương tác mà nghiên cứu quay 3D đàn chim sáo tìm thấy là?</b><div class="opts"><button class="opt" data-ok="0">Khoảng 2 con</button><button class="opt" data-ok="1">Khoảng 6~7 con</button><button class="opt" data-ok="0">Cả đàn</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chỉ cần nhìn bảy con là hàng nghìn con có thể bay như một thân thể. Giờ hãy vào phòng luyện tập cuối và giải các bài kết hợp cả bảy kỹ thuật.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← Chương trước</small>Chương 6 Chỉ số trật tự</a><a class="next" href="practice/"><small>Phòng luyện tập cuối →</small>Phòng luyện tập cuối</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Láng giềng tôpô</dt><dd>Số con gần nhất k không phụ thuộc khoảng cách. Chim sáo khoảng 6~7 con</dd><dt>Tổ hợp ₙC₂</dt><dd>Số cách chọn 2 trong N con: N(N−1)/2. Khối lượng tính khi so sánh mọi cặp</dd><dt>Mật độ</dt><dd>Số con trên một đơn vị diện tích. Nếu đàn nở s lần thì bằng 1/s² lần</dd></dl>
+  <p class="kicker">Có thể tải toàn bộ khái niệm và quan hệ của mọi chương từ <a href="index.html#export">bộ tài liệu ở trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/array-axis", "type": "Concept", "label": {"ko": "축(axis)", "en": "Axis"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다."}}, {"id": "lab:concept/groups", "type": "Concept", "label": {"ko": "군", "en": "Groups"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/scale-factor", "type": "Concept", "label": {"ko": "배율(스케일 인자)", "en": "Scale factor"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ)."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch07", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/groups", "type": "Topic", "label": {"ko": "군", "en": "Groups"}, "page": "ch07", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/groups", "p": "lab:broader", "o": "lab:topic/groups", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/scale-factor", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/array-axis", "p": "lab:prerequisiteOf", "o": "lab:concept/mean", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/array-axis"},{"@id":"lab:concept/groups"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/array-axis","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"축(axis)","@language":"ko"},{"@value":"Axis","@language":"en"}],"skos:definition":[{"@value":"배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:prerequisiteOf":[{"@id":"lab:concept/mean"}]},{"@id":"lab:concept/groups","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/groups"}],"skos:broader":[{"@id":"lab:topic/groups"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/scale-factor","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배율(스케일 인자)","@language":"ko"},{"@value":"Scale factor","@language":"en"}],"skos:definition":[{"@value":"좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/groups","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 7 Không phải khoảng cách mà là bảy con — láng giềng tôpô và số cặp · Phòng thí nghiệm toán chim sáo", "number": "07", "series": "Phòng thí nghiệm toán chim sáo · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/array-axis", "lab:concept/groups", "lab:concept/mean", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["vi"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Biên soạn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Hình: GPT Image · Engine <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 Gathering toward the center — cohesion and the center of mass · Starling Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Each bird moves toward the average position (center of mass) of its neighbors.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch. 4 Toward the center — cohesion and the center of mass">
+<meta property="og:description" content="Each bird moves toward the average position (center of mass) of its neighbors.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "가운데로 — 모이기와 무게중심", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["모이기", "무게중심", "국소 규칙"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 4 Gathering toward the center — cohesion and the center of mass · Starling Math Lab">
+<meta name="dc.title" content="Chapter 4 Gathering toward the center — cohesion and the center of mass · Starling Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Starling Math Lab · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Finding neighbors</a><a href="ch02.html">2 Separation</a><a href="ch03.html">3 Alignment</a><a href="ch04.html" class=on>4 Cohesion</a><a href="ch05.html">5 Sum of three forces</a><a href="ch06.html">6 Order index</a><a href="ch07.html">7 Seven neighbors</a><a href="practice/">Final chapter practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Starling Math Lab · Chapter 4</div>
+<h1>Toward the middle — cohesion and the center of mass</h1>
+<figure class="hero"><img src="img/preview_wide.webp" alt="800 starlings bend across the evening sky like a ribbon." width="1200" height="675"><figcaption>800 starlings bend across the evening sky like a ribbon.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers — this chapter in three lines</h3>
+  <ol><li><b>What:</b> Each bird finds the average position (center of mass) of its neighbors and moves toward it.</li><li><b>Why it matters:</b> Separation and alignment alone let the edges of a flock drift apart. Cohesion keeps the flock together as a cluster.</li><li><b>In practice:</b> Drones gather around a target point, maps find the middle of several shops, and cluster analysis computes group centers.</li></ol>
+  <p class="note">You don't need to know code or equations. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Overall map"><span class="">1 Finding neighbors</span><i>→</i><span class="">2 Separation</span><i>→</i><span class="">3 Alignment</span><i>→</i><span class="on">4 Cohesion</span><i>→</i><span class="">5 Sum of three forces</span><i>→</i><span class="">6 Order index</span><i>→</i><span class="">7 Seven neighbors</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Questions</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Sia, three friends stand at (2, 1), (4, 3), and (3, −1). Where is the meeting point that is fairest to all three?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>The horizontal average of 2, 4, 3 is 3; the vertical average of 1, 3, −1 is 1… so (3, 1).</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>That is the center of mass. A bird moves a little toward the center of mass of its neighbors.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why use this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why use this method</h3>
+      <p><b>Problem:</b> A bird at the edge of a flock has neighbors on only one side, so separation pushes it outward and it easily escapes.</p>
+      <p><b>Limit of the earlier method:</b> If everyone heads to the center of the whole flock, a flock that should split into two is forced into one. Also, a bird cannot know the center of thousands of birds.</p>
+      <p><b>Solution:</b> Compute only the average position (center of mass) of the neighbors it can see, and move toward (center of mass − my position). Do not include yourself in the average.</p>
+      <div class="easy"><b>Simply put:</b> If you lose your friends on a school trip, walk toward the middle of the friends you can see and you will rejoin the group.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who finds equations hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia:</b> If it is just an average, why do you call it the center of mass?</div></div>
+      <p class="school">In school math: the average of coordinates, the centroid of a triangle, vector subtraction</p>
+      <div class="formula">Center of mass c = (p₁ + p₂ + … + pₙ) ÷ n<br>Cohesion C = c − my position</div>
+      <table class="parts"><tr><th>piece</th><th>How to read it and what it means</th></tr><tr><td><b>pᵢ</b></td><td>Position of the i-th neighbor (horizontal, vertical)</td></tr><tr><td><b>c</b></td><td>Average of neighbor positions. The point where a board with equal weights at each point balances</td></tr><tr><td><b>c − my position</b></td><td>The arrow from me to the center of mass</td></tr><tr><td><b>I subtract myself</b></td><td>If I include myself in the average, c is pulled toward me and the force weakens</td></tr></table>
+      <h3 style="margin-top:12px">Try the numbers once</h3>
+      <ul class="calc"><li>Neighbors (2, 1), (4, 3), (3, −1) → c = (9 ÷ 3, 3 ÷ 3) = <b>(3, 1)</b></li><li>I am (0, 0) → cohesion C = (3, 1) − (0, 0) = <b>(3, 1)</b>, distance √10 = 3.162</li><li>If I include myself and average over four, (2.25, 0.75) → force weakens to <b>3/4</b></li><li>Gathering 60 scattered birds over 6 seconds: local center (radius 3) gives <b>11</b> groups, global center gives 1 group</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia:</b> The center of mass is the point where a paper triangle balances on one finger. The birds head toward that point.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The numbers above show up again with the same values in the experiment panel and Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Seeing it in a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="Diagram: the triangle formed by three neighbors (2,1), (4,3), (3,−1), its center of mass (3,1), and the cohesion arrow from me at the origin toward it">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#2f8f63"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<g stroke="#eef1f4"><line x1="100" y1="0" x2="100" y2="280"/><line x1="0" y1="190" x2="860" y2="190"/></g>
+<polygon points="220,130 340,10 280,250" fill="#d8ecf8" stroke="#2f7fb8" stroke-dasharray="4 4"/>
+<circle cx="220" cy="130" r="8" fill="#2f7fb8"/><text x="150" y="122" font-size="13" fill="#2f7fb8">(2, 1)</text>
+<circle cx="340" cy="10" r="8" fill="#2f7fb8"/><text x="352" y="22" font-size="13" fill="#2f7fb8">(4, 3)</text>
+<circle cx="280" cy="250" r="8" fill="#2f7fb8"/><text x="292" y="262" font-size="13" fill="#2f7fb8">(3, −1)</text>
+<path d="M272 122 L288 138 M288 122 L272 138" stroke="#e2577f" stroke-width="3"/><text x="296" y="124" font-size="14" fill="#e2577f">Center of mass (3, 1)</text>
+<circle cx="100" cy="190" r="9" fill="#e0952f"/><text x="60" y="216" font-size="14" fill="#1b2430">Me (0, 0)</text>
+<line x1="100" y1="190" x2="270" y2="133" stroke="#2f8f63" stroke-width="3" marker-end="url(#m4)"/><text x="130" y="168" font-size="13" fill="#2f8f63">Cohesion (3, 1)</text>
+<text x="520" y="110" font-size="15" fill="#1b2430">c = (2+4+3, 1+3−1) ÷ 3</text><text x="520" y="140" font-size="15" fill="#1b2430">  = (3, 1)</text><text x="520" y="180" font-size="14" fill="#5b6878">I am not in the average</text>
+</svg><figcaption>The arrow toward the center of mass of the neighbors' positions is the cohesion force.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Here are sixty scattered birds. If cohesion is on, how many groups will form?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Just gather everyone toward the center of the whole flock! That is the surest way.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly Researcher</span>Turn on 'use the global center' and see. Can a real bird know the center of thousands?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>If everything uses the whole flock, all birds get sucked into one point. If they look only at neighbors, several small groups form and each stays as a cluster.</div></div></div>
+  <div id="anim" data-hint="모이기 세기와 이웃 거리를 바꿔 보세요. 분홍 ×가 새마다 보는 무게중심(몇 마리만 표시)입니다. 캔버스를 누르면 새를 다시 흩뜨립니다." data-alt="가운데로 — 모이기와 무게중심 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wCoh=1.0">Try changing this value in the 3D playground →</a>
+  <details class="fold"><summary>Watch the 15-second short again <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 4 15-second short: a question, the experiment screen, and three number captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>At a concert, when you look for your friends, do not walk to the center of the stage; walk to the middle of the friends you can see.</p></div><div><h3>On the shop floor</h3><p>Drone flocks gathering around a target, finding the middle of several locations (a distribution hub) on a map, and k-means clustering's 'recompute the center' all use the same averaging.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>Cohesion alone would pull all birds into one point, so it must be used together with separation, and balancing their weights is the topic of the next chapter. Observations show edge birds turn inward more strongly in real flocks, but here all birds are treated with the same strength.</p><p class="kicker" style="margin:10px 0 0">Related reading: <a href="https://adminmrobo.github.io/python_machine_learning_lab/weeks/w12_unsupervised_kmeans_pca.html">Finding groups without answers — K-Means clustering</a> · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/02_grouping.html">Unsupervised fish lab Chapter 2 · Grouping — clustering</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values with Python</h2>
+  <p>The code below copies this chapter's calculations as they are. The output and picture from an actual run are included.</p>
+  <details class="fold"><summary>Looking at the Python code from the lesson (you do not need to know it) <span class="sub">python/ch04_cohesion.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Code line</th><th>Meaning</th></tr><tr><td><code>c = nb.mean(0)</code></td><td>Average of neighbor positions = center of mass</td></tr><tr><td><code>c - me</code></td><td>Cohesion force = center of mass − my position</td></tr><tr><td><code>nb = d2 &lt; 9.0</code></td><td>Only birds within radius 3 are neighbors (not the whole flock)</td></tr></table>
+    <pre class="code"><code># Chapter 4 cohesion — move toward the average position (center of mass) of neighbors
+# Run: python ch04_cohesion.py  →  ch04_cohesion.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # format (x, y) nicely
+
+me = np.array([0.0, 0.0])
+nb = np.array([[2.0, 1.0], [4.0, 3.0], [3.0, -1.0]])
+c = nb.mean(0)
+print(f&quot;Neighbor positions {&#x27;, &#x27;.join(T2(p) for p in nb)} → center of mass {T2(c)}&quot;)
+print(f&quot;Cohesion = center of mass − my position = {T2(c - me)}, distance {np.linalg.norm(c - me):.3f}&quot;)
+wrong = np.vstack([nb, me]).mean(0)
+print(f&quot;If I include myself in the average, ({wrong[0]:.2f}, {wrong[1]:.2f}) → force weakens to 3/4&quot;)
+
+# 60 scattered birds: cohesion toward neighbors' center (radius 3) + separation → several small groups
+rng = np.random.default_rng(4)
+P0 = rng.uniform(-10, 10, (60, 2))
+def run(local=True, T=6.0, dt=0.05):
+    p = P0.copy()
+    for _ in range(int(T / dt)):
+        d = p[:, None, :] - p[None, :, :]; d2 = (d ** 2).sum(2) + np.eye(len(p)) * 1e9
+        nb = d2 &lt; 9.0 if local else np.ones_like(d2, bool) &amp; (d2 &lt; 1e8)
+        cnt = nb.sum(1, keepdims=True)
+        cen = np.where(cnt &gt; 0, (nb.astype(float) @ p) / np.maximum(cnt, 1), p)
+        coh = cen - p
+        sep = ((d / d2[..., None]) * (d2 &lt; 0.81)[..., None]).sum(1)
+        p += (0.8 * coh + 1.5 * sep) * dt
+    return p
+def groups(p, link=1.6):
+    n = len(p); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(np.hypot(*(p - p[k]).T) &lt; link)[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+pl, pg = run(True), run(False)
+print(f&quot;Groups after 6 s: local-center cohesion {groups(pl)}, global-center cohesion {groups(pg)}&quot;)
+
+fig, axs = plt.subplots(1, 3, figsize=(12, 4), dpi=110)
+for ax, p, t in zip(axs, (P0, pl, pg), (&quot;start (60 birds)&quot;, &quot;local centers (radius 3)&quot;, &quot;one global center&quot;)):
+    ax.scatter(p[:, 0], p[:, 1], s=14, c=&quot;#2f7fb8&quot;); ax.set_title(t); ax.set_aspect(&quot;equal&quot;); ax.set_xlim(-11, 11); ax.set_ylim(-11, 11)
+plt.tight_layout(); plt.savefig(&quot;ch04_cohesion.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">Neighbor positions (2, 1), (4, 3), (3, -1) → center of mass (3, 1)
+Cohesion = center of mass − my position = (3, 1), distance 3.162
+If I include myself in the average, (2.25, 0.75) → force weakens to 3/4
+Groups after 6 s: local-center cohesion 11, global-center cohesion 1</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch04_cohesion.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch04_cohesion.webp" alt="Toward the middle — cohesion and the center of mass: Python result graph" loading="lazy"><figcaption class="kicker">Output of python/ch04_cohesion.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ To have AI write this code</h2>
+  <div class="prompt"><h3>Prompt to create the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python code (numpy, matplotlib) that computes boid 'cohesion'.
+- Print the center of mass of me (0, 0) and neighbors (2, 1), (4, 3), (3, −1), the cohesion force (center of mass − my position), and its distance.
+- Also print the value when I am included in the average, for comparison.
+- Scatter 60 birds in a square (−10 to 10) with seed 4. Over 6 seconds at dt = 0.05, move by '0.8 × cohesion + 1.5 × separation (within distance 0.9, (me − neighbor) ÷ d²)'.
+  (1) neighbors = birds within radius 3, (2) neighbors = all birds except me — run both from the same starting positions.
+- After 6 seconds, count groups by joining birds linked within distance 1.6 and print the number of groups for each case.
+- Figure: three panels — start, (1), (2). Use English for the graph text.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check this first in AI-written code</h3><ol><li>Whether I am included in the average — if the center of mass comes out as (2.25, 0.75) instead of (3, 1), I was included.</li><li>Check whether it uses the center of the whole flock rather than the neighbors' — if the flock count shows 1 instead of 11, be suspicious.</li><li>Check that dividing by zero (nan) does not happen when there are no neighbors. With no neighbors, the cohesion force should be 0.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows common mistakes in such code. To check, save the AI-written code as <code>ai.py</code> and compare it with reference values using <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 가로 (2 + 4 + 3) ÷ 3 = 3, 세로 (1 + 3 − 1) ÷ 3 = 1입니다." data-wrong="합 (9, 3)을 이웃 수 3으로 나눠야 해요. (2.25, 0.75)는 나까지 넣어 넷으로 나눈 값입니다."><b>Question 1. With neighbors at (2, 1), (4, 3), (3, −1), what is the center of mass?</b><div class="opts"><button class="opt" data-ok="0">(9, 3)</button><button class="opt" data-ok="1">(3, 1)</button><button class="opt" data-ok="0">(2.25, 0.75)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 이웃 셋일 때 (3, 1)이 (2.25, 0.75)가 되어 힘이 3/4로 줄어듭니다." data-wrong="평균에 (0, 0)이 하나 더 들어가면 평균이 어떻게 바뀔까요?"><b>Question 2. When computing the cohesion force, what if I include myself in the average?</b><div class="opts"><button class="opt" data-ok="0">The force becomes stronger</button><button class="opt" data-ok="1">The center of mass is pulled toward me, so the force weakens</button><button class="opt" data-ok="0">The result stays the same</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파이썬 결과도 1무리였습니다. 이웃만 보면 11무리로 저마다 덩어리를 이뤘습니다." data-wrong="모두가 같은 한 점을 향해 가면 어떻게 될지 생각해 보세요."><b>Question 3. If every bird follows only the center of the whole flock?</b><div class="opts"><button class="opt" data-ok="0">It splits into several small groups</button><button class="opt" data-ok="1">Everything clumps into one mass</button><button class="opt" data-ok="0">Everything scatters</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">Printable worksheet (3 questions · experiment record sheet · AI result check · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Separation, alignment, and cohesion have all come together. In the next chapter we add the three into one force and cut it so it is neither too strong nor too slow.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← Previous</small>Chapter 3 Alignment</a><a class="next" href="ch05.html"><small>Next →</small>Chapter 5 Sum of three forces</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Cohesion</dt><dd>Average position of neighbors (center of mass) − my position. Moves toward the middle of the group</dd><dt>Center of mass</dt><dd>The coordinate average of points. The point where a board with equal weights at each point balances</dd><dt>Local rule</dt><dd>A rule that looks only at nearby neighbors, not the whole group. Groups can split into several clusters on their own</dd></dl>
+  <p class="kicker">Concepts and relationships from every chapter can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/groups", "type": "Concept", "label": {"ko": "군", "en": "Groups"}, "page": "ch04", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch04", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/groups", "type": "Topic", "label": {"ko": "군", "en": "Groups"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/groups", "p": "lab:broader", "o": "lab:topic/groups", "anchor": "#python", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/centroid"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/groups"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/groups","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/groups"}],"skos:broader":[{"@id":"lab:topic/groups"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/groups","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 4 Gathering toward the center — cohesion and the center of mass · Starling Math Lab", "number": "04", "series": "Starling Math Lab · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/centroid", "lab:concept/mean", "lab:concept/prompt", "lab:term/judgment", "lab:concept/groups"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["en"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

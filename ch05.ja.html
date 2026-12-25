@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第5章 3つの力を一つに — ベクトルの和と大きさの制限 · ムクドリ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="離れる・そろえる・集まる の矢印に重さを掛けて足し、大きすぎれば切って一つの力にします。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5章 3つの力を一つに — ベクトルの和と速さの制限">
+<meta property="og:description" content="離れる・そろえる・集まる の矢印に重さを掛けて足し、大きすぎれば切って一つの力にします。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "세 힘을 하나로 — 벡터의 합과 크기 제한", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["벡터 합", "크기 제한", "조향 행동"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第5章 3つの力を一つに — ベクトルの和と大きさの制限 · ムクドリ数学研究室">
+<meta name="dc.title" content="第5章 3つの力を一つに — ベクトルの和と大きさの制限 · ムクドリ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ムクドリ数学研究室 · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめ</a><a href="ch01.html">1 近所さがし</a><a href="ch02.html">2 離れる</a><a href="ch03.html">3 そろえる</a><a href="ch04.html">4 集まる</a><a href="ch05.html" class=on>5 3つの力の合成</a><a href="ch06.html">6 秩序の指標</a><a href="ch07.html">7 近所7羽</a><a href="practice/">最後の章 練習帳</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">ムクドリ数学研究室・第5章</div>
+<h1>3つの力を一つに — ベクトルの和と大きさの制限</h1>
+<figure class="hero"><img src="img/scene_02_haru_three_rules.webp" alt="ハルが草むらのシートに寝転んで指さす空に、ムクドリ型ボットが7羽、みな同じ向きを見て、少し曲がった列を組んで飛んでいる。ぶつからないほど離れ、向きはそろえ、列からはずれない。" width="1200" height="675"><figcaption>ハルが草むらのシートに寝転んで指さす空に、ムクドリ型ボットが7羽、みな同じ向きを見て、少し曲がった列を組んで飛んでいる。ぶつからないほど離れ、向きはそろえ、列からはずれない。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 離れる・そろえる・集まる の矢印に重さを掛けて足し、大きすぎれば切って一つの力にします。</li><li><b>なぜ大事か:</b> 3つのルールの比率が群れの性格を決めます。そして大きさの制限がないと、群れが暴走したり止まったりしてしまいます。</li><li><b>現場では:</b> ロボットアームやドローンの制御で、複数の目標を一つの命令にまとめること、ゲームAIの「操舵行動」、物理エンジンの力の合成がすべてベクトルの和です。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみ欄にあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 近所さがし</span><i>→</i><span class="">2 離れる</span><i>→</i><span class="">3 そろえる</span><i>→</i><span class="">4 集まる</span><i>→</i><span class="on">5 3つの力の合成</span><i>→</i><span class="">6 秩序の指標</span><i>→</i><span class="">7 近所7羽</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ハルさん、離れるは左下、そろえるは左上、集まるは右を指しています。鳥はどこへ向かうべきでしょう？</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>3つ全部はできないから…全部足した方向？でも、どれを重要視すればいいか分かりません。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>だから重さを掛けて足すんです。そして足した力が大きすぎれば切ってやります。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 鳥は毎瞬間、3つの風（離れる・そろえる・集まる）を受けていて、翼は一つなので一つの方向にしか力を出せません。</p>
+      <p><b>前の方法の限界</b> — 一つだけ選ぶ（例：一番大きい力だけ）と群れがガタつき、単に足すだけだと、近くの鳥が急に現れたときに 1/d が爆発して、鳥が瞬間移動のように跳ね飛ばされます。</p>
+      <p><b>解決策</b> — a = 1.5·S + 1.0·A + 1.0·C のように重さを掛けてベクトルで足します。その大きさが最大の力より大きければ、向きはそのままで大きさだけ切り、速度に足したあと、速さも最小〜最大の範囲に収めます。</p>
+      <div class="easy"><b>やさしく言うと</b> 3人の友だちがそれぞれ違う方向から自分の腕を引くとき、3人の力を合わせた方向へ歩きつつ、転ばない程度にだけ動くのと同じです。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 大きさを切るって、どういうことですか？ 向きは変わらないんですか？</div></div>
+      <p class="school">学校の数学で見ると：ベクトルの実数倍と和、ベクトルの大きさ（三平方の定理）、単位ベクトル</p>
+      <div class="formula">a = w_S·S + w_A·A + w_C·C<br>|a| &gt; 最大の力 なら  a ← a × (最大の力 ÷ |a|)<br>v ← v + a·Δt、速さ |v| を [最小, 最大] の中に</div>
+      <table class="parts"><tr><th>部分</th><th>読み方と意味</th></tr><tr><td><b>w_S, w_A, w_C</b></td><td>3つのルールの重さ。プレイグラウンドの初期値 1.5、1.0、1.0</td></tr><tr><td><b>|a|</b></td><td>矢印 a の長さ = √(横² + 縦²)</td></tr><tr><td><b>a × (最大 ÷ |a|)</b></td><td>同じ向きのまま、長さだけ「最大」にする。向きはそのまま</td></tr><tr><td><b>Δt</b></td><td>一歩の時間。プレイグラウンドは 1/30秒</td></tr><tr><td><b>速さの範囲</b></td><td>遅すぎると落ちる（鳥は止まって飛べない）、速すぎるとぶつかる。初期値 2.5〜5</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>S = (−1, −0.5)、A = (−1, 2)、C = (3, 1)（第2・3・4章の結果）</li><li>a = 1.5 × (−1, −0.5) + (−1, 2) + (3, 1) = (−1.5 − 1 + 3, −0.75 + 2 + 1) = <b>(0.5, 2.25)</b></li><li>|a| = √(0.25 + 5.0625) = <b>2.305</b> → 最大の力 1 で切ると (0.5, 2.25) ÷ 2.305 = <b>(0.217, 0.976)</b></li><li>v = (2, −1) + (0.217, 0.976) × 0.5 = (2.108, −0.512)、速さ 2.170 → 最小 2.5 に上げると <b>(2.429, −0.590)</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 切るのは、矢印を物差しで縮めるようなものなので、指す向きはそのままなんですね。だから鳥が変な方向へ曲がらないんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードでも同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="3つの力の矢印（ピンク＝離れる1.5倍、青＝そろえる、緑＝集まる）を、しっぽに頭をつないで足すと、オレンジの合成矢印になり、長さ1の円の外へ出た部分を切り落とす図">
+<defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<rect width="860" height="290" fill="#fff"/>
+<g transform="translate(260,240)">
+<circle r="50" fill="none" stroke="#c9d3dd" stroke-dasharray="4 4"/><text x="-90" y="40" font-size="12" fill="#5b6878">最大の力 1</text>
+<line x1="0" y1="0" x2="-75" y2="37.5" stroke="#e2577f" stroke-width="3" marker-end="url(#m5)"/><text x="-150" y="54" font-size="13" fill="#e2577f">1.5 × 離れる</text>
+<line x1="-75" y1="37.5" x2="-125" y2="-62.5" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m5)"/><text x="-210" y="-30" font-size="13" fill="#2f7fb8">合わせる</text>
+<line x1="-125" y1="-62.5" x2="25" y2="-112.5" stroke="#2f8f63" stroke-width="3" marker-end="url(#m5)"/><text x="-80" y="-110" font-size="13" fill="#2f8f63">集まる</text>
+<line x1="0" y1="0" x2="25" y2="-112.5" stroke="#e0952f" stroke-width="2" stroke-dasharray="5 4"/><text x="32" y="-112" font-size="13" fill="#e0952f">合計 (0.5, 2.25)、長さ 2.305</text>
+<line x1="0" y1="0" x2="10.8" y2="-48.8" stroke="#e0952f" stroke-width="5" marker-end="url(#m5)"/><text x="18" y="-36" font-size="13" fill="#e0952f">切った後の力 (0.217, 0.976)</text>
+</g>
+<text x="520" y="90" font-size="15" fill="#1b2430">① 重さを掛けてつなげる</text><text x="520" y="122" font-size="15" fill="#1b2430">② 長さが1を超えたら</text><text x="540" y="146" font-size="15" fill="#1b2430">同じ向きで長さだけ1に</text><text x="520" y="178" font-size="15" fill="#1b2430">③ 速度に足し、速さ 2.5〜5</text>
+</svg><figcaption>3つの矢印をつなげると合計になり、長すぎれば向きはそのままで長さだけ縮めます。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>今度は3つの力をすべてオンにします。重さの3つを変えると、群れの性格はどう変わるでしょう？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盤ボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>制限は不要です！力は大きいほど反応が速いですから。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>「大きさ・速さの制限をオフ」をオンにしてみて。10秒ほど待って。</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>制限をオフにすると、鳥たちがだんだん遅くなって、ほとんど止まっちゃいます。そろえたり集まったりしているうちに、速さが削られていったんですね。Pythonでも平均の速さが2.68から0.59まで落ちました。</div></div></div>
+  <div id="anim" data-hint="세 무게를 바꿔 보세요. 주황 새 한 마리의 힘을 분홍·파랑·초록 화살표와 그 합(주황)으로 보여 줍니다." data-alt="세 힘을 하나로 — 벡터의 합과 크기 제한 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wSep=1.5&wAli=1&wCoh=1">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見る <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第5章 15秒ショート：質問、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>自転車で走るとき、「前の車との距離」「流れに合わせる」「仲間のそばにいる」を同時に考えながら、ハンドルを少しずつ切ります。ハンドルを一度に大きく切らないのが、大きさの制限です。</p></div><div><h3>現場では</h3><p>ゲームAIの操舵行動（steering behaviors）は、追う・避ける・ついていく力を重さで足して切り、ドローンやロボットは、モーターが出せる最大の推力の中へ命令を切ります。物理エンジンは、一つの物体に掛かる力をすべてベクトルで足します。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純に見ました</h3><p>重さ 1.5、1.0、1.0 は見栄えのよい値を選んだだけで、本物の鳥から測った値ではありません。本物の鳥は羽ばたいたり滑空したりし、上下の高さも変えます。また、力を毎1/30秒そのまま足す方法（オイラー法）は、一歩が大きいと誤差が積み重なります。</p><p class="kicker" style="margin:10px 0 0">あわせて読むとよい記事：<a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">数学図鑑 第3章 · ベクトル演算 — 足し算・内積・長さ・角度</a> · <a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">谷の器 ③ 矢印の畑編 — 空間で読む ∇</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードはこの章の計算をそのまま写したものです。実際に実行した出力と図もあわせて載せています。</p>
+  <details class="fold"><summary>授業のPythonコードで見ると（分からなくても大丈夫です） <span class="sub">python/ch05_steer.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コード1行</th><th>意味</th></tr><tr><td><code>a = wS * S + wA * A + wC * C</code></td><td>重さを掛けたベクトルの和</td></tr><tr><td><code>v * (mx / L) if L &gt; mx else v</code></td><td>大きさを切る：向きはそのまま</td></tr><tr><td><code>min(hi, max(lo, L)) / L</code></td><td>速さを [最小, 最大] の中に</td></tr></table>
+    <pre class="code"><code># 第5章 3つの力の和 — 重みをかけて足し（ベクトル和）、大きさを切り、速さを範囲内に収める
+# 実行: python ch05_steer.py  →  ch05_steer.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (横, 縦) 見やすく
+
+def limit(v, mx):
+    L = np.linalg.norm(v); return v * (mx / L) if L &gt; mx else v
+def clamp_speed(v, lo, hi):
+    L = np.linalg.norm(v); return v * (min(hi, max(lo, L)) / L)
+
+S, A, C = np.array([-1.0, -0.5]), np.array([-1.0, 2.0]), np.array([3.0, 1.0])   # 2・3・4章の結果
+wS, wA, wC = 1.5, 1.0, 1.0
+a = wS * S + wA * A + wC * C
+print(f&quot;a = {wS}×{T2(S)} + {wA}×{T2(A)} + {wC}×{T2(C)} = {T2(a)}&quot;)
+print(f&quot;大きさ |a| = √({a[0]}² + {a[1]}²) = {np.linalg.norm(a):.3f}&quot;)
+al = limit(a, 1.0)
+print(f&quot;最大の力 1 で切ると ({al[0]:.3f}, {al[1]:.3f})  方向はそのまま、大きさだけ 1&quot;)
+v = np.array([2.0, -1.0]); dt = 0.5
+v2 = v + al * dt
+print(f&quot;新しい速度 = {T2(v)} + a × {dt} = ({v2[0]:.3f}, {v2[1]:.3f}), 速さ {np.linalg.norm(v2):.3f}&quot;)
+v3 = clamp_speed(v2, 2.5, 5.0)
+print(f&quot;速さを 2.5~5 の範囲に → ({v3[0]:.3f}, {v3[1]:.3f}), 速さ {np.linalg.norm(v3):.3f}&quot;)
+
+# 120羽のボイド 10秒: 速さ制限あり/なしの平均速さ
+rng = np.random.default_rng(5)
+def boids(limit_on=True, N=120, L=30.0, T=10.0, dt=0.05):
+    p = rng.uniform(0, L, (N, 2)); th = rng.uniform(-np.pi, np.pi, N); v = 3.5 * np.c_[np.cos(th), np.sin(th)]
+    speeds = []
+    for _ in range(int(T / dt)):
+        d = p[:, None, :] - p[None, :, :]; d -= L * np.round(d / L)
+        d2 = (d ** 2).sum(2) + np.eye(N) * 1e9; nb = d2 &lt; 2.4 ** 2; cnt = np.maximum(nb.sum(1, keepdims=True), 1)
+        sep = ((d / d2[..., None]) * (d2 &lt; 0.81)[..., None]).sum(1)
+        ali = (nb.astype(float) @ v) / cnt - v * (nb.sum(1, keepdims=True) &gt; 0)
+        coh = -(d * nb[..., None]).sum(1) / cnt
+        acc = 1.5 * sep + 1.0 * ali + 1.0 * coh
+        if limit_on:
+            n = np.linalg.norm(acc, axis=1, keepdims=True); acc = np.where(n &gt; 6, acc * 6 / np.maximum(n, 1e-9), acc)
+        v = v + acc * dt
+        if limit_on:
+            s = np.linalg.norm(v, axis=1, keepdims=True); v = v * np.clip(s, 2.5, 5.0) / np.maximum(s, 1e-9)
+        p = (p + v * dt) % L
+        speeds.append(np.linalg.norm(v, axis=1).mean())
+    return np.array(speeds)
+s1 = boids(True); rng = np.random.default_rng(5); s2 = boids(False)
+print(f&quot;10秒後の平均速さ: 制限あり {s1[-1]:.2f}, 制限なし {s2[-1]:.2f}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.2), dpi=110)
+ax = axs[0]
+for vec, col, lab in [(wS * S, &quot;#e2577f&quot;, &quot;1.5 x separation&quot;), (wA * A, &quot;#2f7fb8&quot;, &quot;alignment&quot;), (wC * C, &quot;#2f8f63&quot;, &quot;cohesion&quot;)]:
+    ax.arrow(0, 0, *vec, width=0.04, color=col, length_includes_head=True, label=lab)
+ax.arrow(0, 0, *a, width=0.07, color=&quot;#e0952f&quot;, length_includes_head=True, label=&quot;sum a&quot;)
+ax.set_xlim(-3, 3.5); ax.set_ylim(-1.5, 3); ax.set_aspect(&quot;equal&quot;); ax.legend(loc=&quot;lower right&quot;); ax.set_title(&quot;Weighted vector sum&quot;)
+axs[1].plot(np.arange(len(s1)) * 0.05, s1, label=&quot;with limits&quot;, color=&quot;#2f7fb8&quot;); axs[1].plot(np.arange(len(s2)) * 0.05, s2, label=&quot;no limits&quot;, color=&quot;#e2577f&quot;)
+axs[1].set_xlabel(&quot;time (s)&quot;); axs[1].set_ylabel(&quot;mean speed&quot;); axs[1].legend(); axs[1].set_title(&quot;Speed with and without limits&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_steer.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">a = 1.5×(-1, -0.5) + 1.0×(-1, 2) + 1.0×(3, 1) = (0.5, 2.25)
+大きさ |a| = √(0.5² + 2.25²) = 2.305
+最大の力 1 で切ると (0.217, 0.976)  方向はそのまま、大きさだけ 1
+新しい速度 = (2, -1) + a × 0.5 = (2.108, -0.512), 速さ 2.170
+速さを 2.5~5 の範囲に → (2.429, -0.590), 速さ 2.500
+10秒後の平均速さ: 制限あり 2.68, 制限なし 0.59</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch05_steer.ipynb">Colabですぐ実行する（インストール不要）→</a></p>
+  <figure class="result"><img src="img/py/ch05_steer.webp" alt="3つの力を一つに — ベクトルの和と大きさの制限 Python実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch05_steer.py 実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で、ボイドの「3つの力を合わせる」を計算するコードを書いてください。
+- S = (-1, -0.5), A = (-1, 2), C = (3, 1)、重み 1.5, 1.0, 1.0 のときの合計 a とその大きさを出力する。
+- a の大きさを最大 1 に切った値（方向はそのまま）を小数第3位まで出力する。
+- 速度 (2, -1) に、切った a × 0.5 を足した新しい速度と速さ、さらに速さを 2.5~5 の範囲に収めた速度を出力する。
+- シード 5 で 120 羽を一辺 30 の周期的な空間に置き、近傍半径 2.4、離れる距離 0.9、a = 1.5S + A + C、dt = 0.05 で 10 秒動かす。
+  (1) 力の最大 6・速さ 2.5~5 の制限あり、(2) 制限なし — 同じシードで2回動かし、10秒後の平均速さをそれぞれ出力する。
+- グラフ：左に3つの力と合計の矢印、右に時間に対する平均速さの2本の線。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー — AIが出したコードでまずこれを確認してください</h3><ol><li>大きさを切るときに成分ごとに切っていないか（np.clip）— そうすると方向が変わります。(0.217, 0.976) ではなく (0.5, 1) になったら疑ってください。</li><li>重みをかけずに単純に足していないか — 合計が (0.5, 2.25) ではなく (1, 2.5) になります。</li><li>速さの下限（最低速さ）を書き忘れていないか — 制限があるのに平均速さが 2.5 を下回るなら、下限がありません。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、このようなコードを作るときによくある間違いの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください： <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. a ÷ |a| = (0.5, 2.25) ÷ 2.305 = (0.217, 0.976). 방향은 그대로, 길이만 1입니다." data-wrong="성분마다 1로 자르면 방향이 바뀌어요. 길이 2.305로 나눠 같은 방향의 길이 1 화살표를 만드세요."><b>質問 1. 合計 a = (0.5, 2.25) の大きさを最大 1 に切ると？</b><div class="opts"><button class="opt" data-ok="0">(0.5, 1)</button><button class="opt" data-ok="1">(0.217, 0.976)</button><button class="opt" data-ok="0">(1, 1)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (0.5, 2.25)를 성분마다 1로 자르면 (0.5, 1)이 되어 방향이 오른쪽으로 꺾입니다." data-wrong="(0.5, 2.25)와 (0.5, 1)이 같은 방향인지 비교해 보세요."><b>質問 2. 大きさの制限を成分ごとに（np.clip）やると、何が問題になるでしょう？</b><div class="opts"><button class="opt" data-ok="1">方向が変わる</button><button class="opt" data-ok="0">計算が遅くなる</button><button class="opt" data-ok="0">問題ない</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 제한이 없으면 맞추기·모이기가 속력을 깎아 평균 0.59까지 느려졌습니다." data-wrong="제한을 끈 실험에서 새들의 속력이 어떻게 됐는지 떠올려 보세요."><b>質問 3. 速さに最小値（2.5）を設けるのはなぜ？</b><div class="opts"><button class="opt" data-ok="1">鳥は止まったまま飛べないから</button><button class="opt" data-ok="0">画面が遅くなるから</button><button class="opt" data-ok="0">秩序指標を上げるため</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">印刷用ワークシート（質問3つ・実験記録表・AI結果確認表・教師用の答え）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>三つのルールが一つの力になり、群れが飛び始めました。でも「うまくまとまって飛んでいる」を、どうやって一つの数字で測るのでしょう？ 次の章で秩序を測ってみましょう。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 前の章</small>4章 集まる</a><a class="next" href="ch06.html"><small>次の章 →</small>6章 秩序指標</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>ベクトルの和</dt><dd>矢印を尾から頭へつなげた結果。横どうし・縦どうしを足す</dd><dt>大きさの制限</dt><dd>方向はそのままに、長さだけを最大値まで縮めること</dd><dt>操舵行動</dt><dd>複数の目標の力を重みで足し、動きを決めるゲーム・ロボットの手法</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">トップページのパック</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch05", "anchor": "#experiment", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch05", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/limit", "type": "Concept", "label": {"ko": "극한", "en": "Limit"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "fin", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다."}}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#python", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#experiment", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/limit", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/limit", "p": "lab:prerequisiteOf", "o": "lab:term/judgment", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/vector"},{"@id":"lab:concept/norm"},{"@id":"lab:method/s09-01"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#experiment","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/limit","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"극한","@language":"ko"},{"@value":"Limit","@language":"en"}],"skos:definition":[{"@value":"x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:prerequisiteOf":[{"@id":"lab:term/judgment"}]},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第5章 3つの力を一つに — ベクトルの和と大きさの制限 · ムクドリ数学研究室", "number": "05", "series": "ムクドリ数学研究室 · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector", "lab:concept/norm", "lab:method/s09-01", "lab:concept/mean", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["ja"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · 株式会社M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

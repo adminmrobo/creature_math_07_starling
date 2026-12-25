@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 7 Not distance but seven birds — topological neighbors and the number of pairs · Starling Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Instead of &quot;within distance R,&quot; we take &quot;the seven nearest birds&quot; as neighbors. Then we count how many pairs must be compared.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Ch. 7 Not distance, seven birds — topological neighbors and the number of pairs">
+<meta property="og:description" content="Instead of &quot;within distance R,&quot; we take &quot;the seven nearest birds&quot; as neighbors. Then we count how many pairs must be compared.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["위상적 이웃", "조합 ₙC₂", "밀도"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Ch 7 Not distance but seven birds — topological neighbors and the number of pairs · Starling Math Lab">
+<meta name="dc.title" content="Ch 7 Not distance but seven birds — topological neighbors and the number of pairs · Starling Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Starling Math Lab · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Finding neighbors</a><a href="ch02.html">2 Keeping apart</a><a href="ch03.html">3 Aligning</a><a href="ch04.html">4 Cohesion</a><a href="ch05.html">5 Sum of three forces</a><a href="ch06.html">6 Order parameter</a><a href="ch07.html" class=on>7 Seven neighbors</a><a href="practice/">Final practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Starling Math Lab · Ch 7</div>
+<h1>Not distance but seven birds — topological neighbors and the number of pairs</h1>
+<figure class="hero"><img src="img/scene_04_seven_threads.webp" alt="In a white lab, about forty starling bots float in the air. On the left, the fruit fly is dizzy, tangled in lines it tried to draw between every pair of birds, and AbaBot is buried under a heap of abacus beads. On the right, each bird is joined only to its few nearest birds by a clean net of light threads, and the Doctor is pointing toward it." width="1200" height="675"><figcaption>In a white lab, about forty starling bots float in the air. On the left, the fruit fly is dizzy, tangled in lines it tried to draw between every pair of birds, and AbaBot is buried under a heap of abacus beads. On the right, each bird is joined only to its few nearest birds by a clean net of light threads, and the Doctor is pointing toward it.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers — this chapter in three lines</h3>
+  <ol><li><b>What:</b> Instead of "within distance R," we take "the seven nearest birds" as neighbors. Then we count how many pairs must be compared.</li><li><b>Why it matters:</b> This is the secret that keeps the flock connected when it spreads out and contracts, and it is the shortcut that lets us compute thousands of birds.</li><li><b>In the field:</b> A study that filmed real starling flocks in 3D found "about seven birds," and the same idea appears in map apps and recommendation systems' "find the k nearest" and in communication network design.</li></ol>
+  <p class="note">You don't need to know code or equations. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Overall map"><span class="">1 Finding neighbors</span><i>→</i><span class="">2 Keeping apart</span><i>→</i><span class="">3 Aligning</span><i>→</i><span class="">4 Cohesion</span><i>→</i><span class="">5 Sum of three forces</span><i>→</i><span class="">6 Order parameter</span><i>→</i><span class="on">7 Seven neighbors</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Questions</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Sia, when a hawk appears the flock bursts apart and then gathers again. In that moment of spreading out, what happens to the neighbors within distance R?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Since the gaps get wider, some birds will have no one within R. Those birds end up drifting away alone.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>So real starlings seem to use another method. They look at "the few nearest birds," regardless of distance.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why use this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why use this method</h3>
+      <p><b>Problem</b> — The density of a flock keeps changing. It spreads out when dodging a hawk and packs tight over a roost.</p>
+      <p><b>Limits of the earlier method</b> — If you only look within distance R, then when the flock doubles its spread, the number of neighbors in a plane drops to 1/4 and the flock breaks into pieces. And if every bird measures distance to every other bird, the number of pairs grows to N(N−1)/2, which for 10,000 birds is 50 million.</p>
+      <p><b>The solution</b> — Each bird looks only at its k nearest birds (starlings have about 6–7). Even when density changes, the number of neighbors stays at 7, so the flock stays connected, and dividing space into cells and searching only nearby cells cuts the computation too.</p>
+      <div class="easy"><b>Put simply:</b> Instead of "people within 10 m," hold hands with "the seven nearest people." Even when the crowd spreads out, the chain doesn't break.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who finds equations hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Where does N(N−1)/2 come from? Why divide by 2?</div></div>
+      <p class="school">In school math: combinations (ₙC₂), and area and density (double the radius, four times the area).</p>
+      <div class="formula">Number of pairs = N(N − 1) ÷ 2 = ₙC₂<br>Neighbors within distance R ≈ density × πR²  (spread s times → 1/s² times)<br>Topological neighbors = k  (independent of spread)</div>
+      <table class="parts"><tr><th>piece</th><th>How to read it and what it means</th></tr><tr><td><b>N − 1</b></td><td>How many partners one bird compares with (excluding itself)</td></tr><tr><td><b>÷ 2</b></td><td>A–B and B–A are the same pair, so we halve the double count</td></tr><tr><td><b>Density</b></td><td>Number of birds in unit area. If the flock spreads s times, the area is s² times larger, so density is 1/s²</td></tr><tr><td><b>k</b></td><td>Number of nearest neighbors. Observed value for starlings about 6–7</td></tr></table>
+      <h3 style="margin-top:12px">Try the numbers once</h3>
+      <ul class="calc"><li>300 birds: 300 × 299 ÷ 2 = <b>44,850</b> pairs.  10,000 birds: <b>49,995,000</b> pairs</li><li>If we look only at 7 birds each, 300 birds give 2,100 checks and 10,000 birds give <b>70,000</b> checks</li><li>Spreading 200 birds, average neighbors within distance 1.5: 1× → 12.0, 2× → 2.9, 3× → <b>1.4</b> birds</li><li>Flock count when spread out 3×: <b>93</b> pieces by distance, still <b>1</b> flock by 7 nearest</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Like a handshake where two people shake once, pairs are halved. If we look only at seven birds, those tens of millions of checks shrink to tens of thousands.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The numbers above show up again with the same values in the experiment panel and Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Seeing it in a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="The same birds spread 3 times: on the left, the distance-based rule leaves no neighbors within the radius, so the links break. On the right, the seven-bird rule keeps each bird connected to its nearest birds, forming one net.">
+<rect width="860" height="300" fill="#fff"/>
+<text x="40" y="30" font-size="15" fill="#1b2430">Looking within distance R only (spread flock)</text>
+<text x="470" y="30" font-size="15" fill="#1b2430">Looking at the k nearest birds (same flock)</text>
+<g fill="#2f7fb8">
+<circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/>
+</g>
+<g fill="none" stroke="#c9d3dd" stroke-dasharray="3 4"><circle cx="80" cy="90" r="45"/><circle cx="230" cy="200" r="45"/><circle cx="330" cy="160" r="45"/></g>
+<text x="40" y="292" font-size="13" fill="#e2577f">No one within the radius → 0 neighbors, flock breaks apart</text>
+<g transform="translate(430,0)">
+<g stroke="#9ec5e6" stroke-width="2"><line x1="80" y1="90" x2="170" y2="70"/><line x1="80" y1="90" x2="120" y2="180"/><line x1="170" y1="70" x2="260" y2="110"/><line x1="260" y1="110" x2="330" y2="160"/><line x1="120" y1="180" x2="230" y2="200"/><line x1="230" y1="200" x2="330" y2="160"/><line x1="230" y1="200" x2="300" y2="260"/><line x1="120" y1="180" x2="90" y2="260"/><line x1="260" y1="110" x2="230" y2="200"/><line x1="300" y1="260" x2="330" y2="160"/></g>
+<g fill="#2f7fb8"><circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/></g>
+<text x="40" y="292" font-size="13" fill="#2f8f63">Linked to the nearest birds regardless of distance → one flock</text>
+</g>
+</svg><figcaption>In a spread-out flock, the distance rule breaks apart, while the k-nearest rule stays connected.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Try spreading two hundred birds slowly. Which breaks first, the distance rule or the seven-bird rule?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Just measure every bird against every other bird! Computers are fast, so no problem.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly</span>With 10,000 birds that's 50 million pairs. At 30 times a second? And now triple the spread.</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>With distance, at 3× it's over ninety pieces, but with seven birds it stays one flock. And there are far fewer lines too.</div></div></div>
+  <div id="anim" data-hint="퍼짐 배율과 k(또는 거리 R)를 바꿔 보세요. 선은 이웃 관계, 아래 숫자는 무리 조각 수와 쌍의 수입니다." data-alt="거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?topo=1&k=7">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch again as a 15-second short <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Ch 7 15-second short: a question, an experiment screen, and three number captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>When a show ends and people scatter, if you look for "companions within 10 m," you lose them quickly, but if you keep track of "the few nearest companions," the group stays together.</p></div><div><h3>On the shop floor</h3><p>Researchers in Italy filmed starling flocks in Rome with several cameras in 3D and found that each bird interacts with about 6–7 others regardless of distance. Map apps' "k nearest shops," recommendation systems' k-nearest neighbors, and wireless sensor network design use the same idea.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>"7 birds" is the average across several Rome starling flocks, and other species or conditions may differ. Also, finding exactly the k nearest takes computation, so large flocks use cell subdivision or tree structures (k-d trees). The playground's 7-bird mode measures distance to every bird to make the idea easier to see.</p><p class="kicker" style="margin:6px 0 0">Source: Ballerini, M. et al. (2008) Interaction ruling animal collective behavior depends on topological rather than metric distance, PNAS 105(4)</p><p class="kicker" style="margin:10px 0 0">Further reading: <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">Classification by distance — LDA, KNN, SVM, SVC</a> · <a href="https://adminmrobo.github.io/vector_db_lab/03_vector_store.html">Vector DB Lab Ch 3 · Vector storage — storing, indexing, searching</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values with Python</h2>
+  <p>The code below copies this chapter's calculations as they are. The output and picture from an actual run are included.</p>
+  <details class="fold"><summary>In the course's Python code (you don't need to understand it) <span class="sub">python/ch07_topology.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Code line</th><th>Meaning</th></tr><tr><td><code>N*(N-1)//2</code></td><td>Number of pairs ₙC₂</td></tr><tr><td><code>np.argsort(d2, axis=1)[:, :K]</code></td><td>Choose the K nearest birds for each bird</td></tr><tr><td><code>groups(adj)</code></td><td>Count flock pieces by grouping connected birds</td></tr></table>
+    <pre class="code"><code># Ch 7 Seven neighbors — even when the flock spreads, looking at the nearest 7 birds keeps it from breaking. Number of pairs N(N−1)/2
+# Run: python ch07_topology.py  →  ch07_topology.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for N in (300, 10000):
+    print(f&quot;{N:,} birds comparing every pair gives {N*(N-1)//2:,} pairs; checking 7 each gives {N*7:,}&quot;)
+
+def groups(adj):
+    n = len(adj); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(adj[k])[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+
+rng = np.random.default_rng(7)
+base = rng.uniform(-5, 5, (200, 2))
+R, K = 1.5, 7
+rows = []
+for s in (1, 2, 3):
+    p = base * s
+    d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+    metric = d2 &lt; R * R
+    idx = np.argsort(d2, axis=1)[:, :K]; topo = np.zeros_like(metric); np.put_along_axis(topo, idx, True, axis=1)
+    topo = topo | topo.T; m2 = metric | metric.T
+    rows.append((s, metric.sum(1).mean(), groups(m2), groups(topo)))
+    print(f&quot;Spread factor {s}: mean neighbors within distance {R} = {metric.sum(1).mean():.1f} · flock pieces — by distance {groups(m2)}, by 7 birds {groups(topo)}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+p = base * 3
+d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+for ax, title, mode in zip(axs, (f&quot;spread x3, metric radius {R}&quot;, f&quot;spread x3, {K} nearest&quot;), (&quot;m&quot;, &quot;t&quot;)):
+    if mode == &quot;m&quot;: A = d2 &lt; R * R
+    else:
+        A = np.zeros_like(d2, bool); np.put_along_axis(A, np.argsort(d2, axis=1)[:, :K], True, axis=1)
+    for i, j in zip(*np.where(np.triu(A | A.T))): ax.plot(*p[[i, j]].T, color=&quot;#9ec5e6&quot;, lw=0.6)
+    ax.scatter(p[:, 0], p[:, 1], s=8, c=&quot;#2f7fb8&quot;); ax.set_title(title); ax.set_aspect(&quot;equal&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_topology.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">300 birds comparing every pair gives 44,850 pairs; checking 7 each gives 2,100
+10,000 birds comparing every pair gives 49,995,000 pairs; checking 7 each gives 70,000
+Spread factor 1: mean neighbors within distance 1.5 = 12.0 · flock pieces — by distance 1, by 7 birds 1
+Spread factor 2: mean neighbors within distance 1.5 = 2.9 · flock pieces — by distance 32, by 7 birds 1
+Spread factor 3: mean neighbors within distance 1.5 = 1.4 · flock pieces — by distance 93, by 7 birds 1</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch07_topology.ipynb">Run directly in Colab (no install needed) →</a></p>
+  <figure class="result"><img src="img/py/ch07_topology.webp" alt="Ch 7 Not distance but seven birds — topological neighbors and the number of pairs: Python output graph" loading="lazy"><figcaption class="kicker">Output of python/ch07_topology.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ To have AI write this code</h2>
+  <div class="prompt"><h3>Prompt to create the code</h3><button class="btn copy">Copy prompt</button><pre>Use Python (numpy, matplotlib) to compare "distance neighbors" with "k nearest neighbors" in code.
+- For N = 300 and 10000, print the number of pairs N(N−1)/2 and the count when looking at 7 each, N × 7, with thousands separators.
+- With seed 7, scatter 200 birds in a (−5 to 5) square. Spread them by 1×, 2×, 3× and print: the mean number of neighbors within distance 1.5, the number of flock pieces connected by distance, and the number of flock pieces connected by the 7 nearest birds (connected if either bird is among the other's 7 nearest).
+- Plot: at 3× spread, draw the connecting lines of both rules side by side. Use English for graph labels.</pre></div>
+  <div class="aicheck"><h3>AI judgment corner — check this first in AI-written code</h3><ol><li>Does it halve the number of pairs? For 300 birds, if you get 89,700 instead of 44,850, it counted A–B and B–A twice.</li><li>Does it include the bird itself (distance 0) among the k nearest? If you don't set the diagonal to infinity, you end up choosing only 6 birds.</li><li>Does it increase distance R along with the spread? Then the distance rule won't break either, and the comparison becomes meaningless. R must stay fixed at 1.5.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above is typical of mistakes made when writing this kind of code. To check it yourself, save the AI's code as <code>ai.py</code> and compare it with the reference values using <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 300 × 299 ÷ 2 = 44,850. A–B와 B–A는 같은 쌍이라 반으로 나눕니다." data-wrong="한 마리가 나머지 299마리와 재니 300 × 299인데, 같은 쌍을 두 번 셌어요. 2로 나눠 보세요."><b>Question 1. If 300 birds each measure distance to all others, how many pairs are there?</b><div class="opts"><button class="opt" data-ok="0">90,000</button><button class="opt" data-ok="0">89,700</button><button class="opt" data-ok="1">44,850</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 넓이가 2² = 4배라 밀도가 1/4. 파이썬에서도 12.0 → 2.9마리였습니다." data-wrong="반지름이 두 배면 넓이는 몇 배인지 떠올려 보세요."><b>Question 2. If the flock spreads to twice its size, roughly how many neighbors within distance R are there on a plane?</b><div class="opts"><button class="opt" data-ok="0">1/2</button><button class="opt" data-ok="1">1/4</button><button class="opt" data-ok="0">The same</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. Ballerini 등(2008)이 로마의 찌르레기 떼에서 약 6~7마리를 찾았습니다." data-wrong="이 장의 제목에 힌트가 있어요."><b>Question 3. The 3D filming study of starling flocks found how many interacting neighbors?</b><div class="opts"><button class="opt" data-ok="0">About 2 birds</button><button class="opt" data-ok="1">About 6–7 birds</button><button class="opt" data-ok="0">The whole flock</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Printable worksheet (3 questions · experiment log · AI result check · teacher's answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Even by looking at just seven birds, thousands move as one body. Now try the final practice room, where you solve problems mixing all seven ideas.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← Previous</small>Ch 6 Order parameter</a><a class="next" href="practice/"><small>Final →</small>Final practice</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Topological neighbors</dt><dd>Regardless of distance, the k nearest. Starlings have about 6–7</dd><dt>Combinations ₙC₂</dt><dd>The number of ways to choose 2 out of N, N(N−1)/2. The computation cost of comparing all pairs</dd><dt>Density</dt><dd>Number of birds per unit area. If the flock spreads s times, it becomes 1/s² times</dd></dl>
+  <p class="kicker">Concepts and relationships from every chapter can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/array-axis", "type": "Concept", "label": {"ko": "축(axis)", "en": "Axis"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다."}}, {"id": "lab:concept/groups", "type": "Concept", "label": {"ko": "군", "en": "Groups"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/scale-factor", "type": "Concept", "label": {"ko": "배율(스케일 인자)", "en": "Scale factor"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ)."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch07", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/groups", "type": "Topic", "label": {"ko": "군", "en": "Groups"}, "page": "ch07", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/groups", "p": "lab:broader", "o": "lab:topic/groups", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/scale-factor", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/array-axis", "p": "lab:prerequisiteOf", "o": "lab:concept/mean", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/array-axis"},{"@id":"lab:concept/groups"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/array-axis","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"축(axis)","@language":"ko"},{"@value":"Axis","@language":"en"}],"skos:definition":[{"@value":"배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:prerequisiteOf":[{"@id":"lab:concept/mean"}]},{"@id":"lab:concept/groups","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/groups"}],"skos:broader":[{"@id":"lab:topic/groups"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/scale-factor","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배율(스케일 인자)","@language":"ko"},{"@value":"Scale factor","@language":"en"}],"skos:definition":[{"@value":"좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/groups","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Ch 7 Not distance but seven birds — topological neighbors and the number of pairs · Starling Math Lab", "number": "07", "series": "Starling Math Lab · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/array-axis", "lab:concept/groups", "lab:concept/mean", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["en"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

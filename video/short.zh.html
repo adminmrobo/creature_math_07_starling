@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "short.html", "en": "short.en.html", "zh": "short.zh.html", "ja": "short.ja.html", "uz": "short.uz.html", "ru": "short.ru.html", "vi": "short.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<title>分章短视频 · NG 合集渲染 · creature_math_07_starling</title>
+<!-- 주소: short.html?ch=1 ~ 7 (장별 쇼츠 15초), short.html?ng=1 (초파리의 NG 모음 30초). 브라우저에서 열면 그대로 재생됩니다. -->
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  html, body { margin:0; background:#fff; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#fff; }
+  .clip { position:absolute; inset:0; display:none; flex-direction:column; gap:24px; padding:44px 30px 34px; box-sizing:border-box; }
+  .clip.on { display:flex; }
+  .head .k { font-size:22px; color:#5b6878; letter-spacing:.3px; }
+  .head h1 { font-size:46px; line-height:1.25; margin:8px 0 0; letter-spacing:-1px; }
+  .bubble { display:flex; gap:16px; align-items:flex-start; min-height:150px; }
+  .bubble img { width:92px; height:92px; border-radius:50%; border:3px solid #e3e8ee; object-fit:cover; flex:none; }
+  .bubble .b { background:#f6f8fb; border:1px solid #e3e8ee; border-radius:6px 22px 22px 22px; padding:16px 20px; font-size:29px; line-height:1.45; }
+  .bubble .who { display:block; font-size:19px; color:#5b6878; font-weight:700; margin-bottom:4px; }
+  .bubble.doctor .b { background:#eef5fb; border-color:#d5e5f3; } .bubble.fly .b { background:#fdf1f4; border-color:#f3d6de; }
+  .anim .panel { margin:0; }
+  .anim .ctl label { font-size:17px; } .anim .read { font-size:15px; } .anim .bar { display:none; }
+  html[lang=en] .anim .read, html[lang=en] .anim .swipe { display:none; }
+  .cap { font-size:42px; line-height:1.4; font-weight:700; color:#1b2430; min-height:120px; }
+  .cap em { font-style:normal; color:#e2577f; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#5b6878; }
+  .dots { display:flex; gap:7px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3e8ee; display:block; } .dots i.on { background:#2f7fb8; }
+  #intro { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#fff; z-index:5; }
+  #intro img { width:220px; height:220px; border-radius:50%; border:4px solid #f3d6de; object-fit:cover; }
+  #intro h1 { font-size:60px; margin:28px 0 8px; } #intro p { font-size:26px; color:#5b6878; margin:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+<link rel="alternate" hreflang="ko" href="short.html"><link rel="alternate" hreflang="en" href="short.en.html"><link rel="alternate" hreflang="zh-CN" href="short.zh.html"><link rel="alternate" hreflang="ja" href="short.ja.html"><link rel="alternate" hreflang="uz" href="short.uz.html"><link rel="alternate" hreflang="ru" href="short.ru.html"><link rel="alternate" hreflang="vi" href="short.vi.html"><link rel="alternate" hreflang="x-default" href="short.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="frame"><div id="intro"><img src="../img/cast/fruitfly.png" alt="果蝇"><h1>果蝇的 NG 合集</h1><p>AI 经常漏掉的一行，结果会怎样？</p></div></div>
+<script>window.__MANUAL = []; window.__LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko'; if (window.__LANG === 'en') document.documentElement.lang = 'en';</script>
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.png'], fly: ['果蝇', '../img/cast/fruitfly.png'], haru: ['哈鲁', '../img/cast/haru.png'], sia: ['西娅', '../img/cast/sia.png'], moa: ['茉雅', '../img/cast/moa.png'], bot: ['算盘宝', '../img/cast/jupanbot.png'] };
+const NAMES = ['', '寻找邻居', '分离', '对齐', '聚集', '三力之和', '秩序指标', '七个邻居'];
+const TITLES = ['', '谁是我的邻居', '不相撞', '朝同一方向', '朝中心', '三股力合为一', '飞得有多有序', '不看距离，看七只'];
+// 장별 쇼츠 대본: s = [슬라이더 번호, [[시각, 값], …]], g = [켜고 끄기 번호, [[시각, 켜짐], …]], cap = [[시각, 자막]], talk = [[시각, 화자, 대사]]
+const SHORTS = {
+  1: { s: [[0, [[0, 6], [15, 6]]], [1, [[0, 270], [4, 270], [7, 120], [9, 120], [11, 360], [15, 360]]]], g: [[0, [[0, false]]]],
+       cap: [[2, '距离 &lt; R <em>且</em> 在视角内 → 邻居'], [5, '视角 120° → 邻居<em>骤减</em>'], [10, '360° → 连身后也看到，<em>尾部的鸟</em>也是邻居']],
+       talk: [[0, 'doctor', '在成千上万只鸟中，一只鸟会看谁？'], [12, 'sia', '只看近的，而且不用转头就能看到的鸟。用 cos 来比较！']] },
+  2: { s: [[0, [[0, 1.5], [15, 1.5]]], [1, [[0, 1.5], [15, 1.5]]]], g: [[0, [[0, false], [7, true], [11, false]]]],
+       cap: [[1.5, '(我 − 邻居) ÷ d² → 越近推得<em>越用力</em>'], [7, '翻转符号 → <em>被吸入一点</em>'], [11, '恢复原样 → 重新<em>保持间距</em>']],
+       talk: [[0, 'doctor', '成千上万只鸟不相撞的第一个秘诀是？'], [12, 'haru', '从近邻处按 1/d 推开。符号很重要！']] },
+  3: { s: [[0, [[0, 0], [3, 0], [3.5, 1], [15, 1]]], [1, [[0, 2.5], [15, 2.5]]]], g: [[0, [[0, false]]]],
+       cap: [[1, '对齐为 0 → <em>各自为政</em>'], [4, '用邻居速度的<em>矢量平均</em>来对齐方向'], [9, '同色增多 → 秩序指标<em>接近 1</em>']],
+       talk: [[0, 'doctor', '350° 和 10° 的平均是多少度？'], [12, 'moa', '数字上是 180°，但用箭头相加则是 0°！']] },
+  4: { s: [[0, [[0, 0.8], [15, 0.8]]], [1, [[0, 3], [15, 3]]]], g: [[0, [[0, false], [9, true]]]],
+       cap: [[2, '邻居位置的平均 = 朝<em>重心</em>靠拢'], [5.5, '只看邻居 → 许多小群<em>分别形成</em>'], [9, '整体重心 → <em>全部挤成一点</em>']],
+       talk: [[0, 'doctor', '群体边缘的鸟如何回到群里？'], [12, 'sia', '朝看得见的邻居的中心飞去即可！']] },
+  5: { s: [[0, [[0, 1.5], [15, 1.5]]], [1, [[0, 1], [15, 1]]], [2, [[0, 1], [15, 1]]]], g: [[0, [[0, false], [9, true]]]],
+       cap: [[2, 'a = 1.5·分离 + 对齐 + 聚集'], [5, '太长 → 方向不变，<em>只截断长度</em>'], [9, '去掉限制 → 逐渐<em>减速停下</em>']],
+       talk: [[0, 'doctor', '三种风，只有一对翅膀。该往哪飞？'], [12, 'haru', '乘以权重后用箭头相加，太大就截断！']] },
+  6: { s: [[0, [[0, 0.5], [5, 0.5], [9, 4.5], [15, 4.5]]], [1, [[0, 1], [15, 1]]]],
+       cap: [[1.5, 'φ = |单位速度之和| ÷ N'], [5, '提高扰动……'], [9, '在 3~4 附近秩序<em>骤然</em>崩溃']],
+       talk: [[0, 'doctor', '能用一个数字衡量“飞得整齐”吗？'], [12, 'moa', '把所有长度为 1 的箭头连起来即可。方向相同则为 1！']] },
+  7: { s: [[0, [[0, 1], [3, 1], [7, 3], [15, 3]]], [1, [[0, 7], [15, 7]]], [2, [[0, 1.5], [15, 1.5]]]], g: [[0, [[0, false], [9, true]]]],
+       cap: [[2, '以距离 R 为准：扩散后邻居 <em>减为 1/4</em>'], [6, '扩散 3 倍 → 群体<em>碎裂</em>'], [9, '最近的 7 只 → <em>保持整群</em>']],
+       talk: [[0, 'doctor', '群体急剧扩散时，邻居会怎样？'], [12, 'sia', '不看距离，而看最近的七只！真正的椋鸟也是如此。']] },
+};
+const NG = [
+  { ch: 2, title: 'NG 1 · 符号无所谓吧', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '邻居 − 我 或 我 − 邻居，大小不是一样吗！'], [4, 'doctor', '方向正好相反。躲避会变成吸引。']], cap: [[0, '鸟群被<em>吸入一点</em>'], [4, '我 − 邻居 → <em>保持间距</em>']] },
+  { ch: 3, title: 'NG 2 · 直接平均角度', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '方向是角度，所以加起来再除就行！'], [4, 'doctor', '350° 和 10° 的平均是 180°。请用箭头相加。']], cap: [[0, '在 0°/360° 边界处<em>猛然转身</em>'], [4, '矢量平均 → <em>朝同一方向</em>']] },
+  { ch: 4, title: 'NG 3 · 都朝整群中心聚集不就行了', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '大家都朝群体正中心飞，不是很干脆吗！'], [4, 'doctor', '椋鸟看不到成千上万只鸟的全部，只看邻居的重心。']], cap: [[0, '全部<em>挤成一点</em>'], [4, '只看邻居的重心 → <em>多个群</em>各自形成']] },
+  { ch: 5, title: 'NG 4 · 不需要限制', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '力越大越好吧？去掉限制！'], [4, 'doctor', '没有限制，速度会被消耗而停下，或失控加速。需要截断大小。']], cap: [[0, '速度被消耗而<em>变慢</em>'], [4, '速度与大小限制 → <em>稳定飞行</em>']] },
+];
+const EN_ON = false;
+
+const Q = new URLSearchParams(location.search), FPS = 30, frameEl = document.getElementById('frame');
+const isNG = Q.has('ng'), chNum = +(Q.get('ch') || 1);
+const plan = isNG ? NG.map((c, i) => ({ ...c, start: 2 + i * 7, dur: 7 })) : [{ ...SHORTS[chNum], ch: chNum, start: 0, dur: 15 }];
+const TOTAL = (isNG ? 30 : 15) * FPS;
+const clips = [];
+for (const c of plan) {
+  const el = document.createElement('div'); el.className = 'clip';
+  const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i + 1 === c.ch ? 'on' : ''}"></i>`).join('');
+  el.innerHTML = `<div class="head"><div class="k">${EN_ON ? (isNG ? "Fruit Fly's Blooper Reel" : 'Amoeba Math Lab') + ` · Ch. ${c.ch} ${NAMES[c.ch]}` : (isNG ? '초파리의 NG 모음' : '찌르레기 수학 연구실') + ` · ${c.ch}장 ${NAMES[c.ch]}`}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
+    <div class="bubble"><img alt=""><div class="b"><span class="who"></span><span class="t"></span></div></div>
+    <div class="anim"><div></div></div><div class="cap"></div>
+    <div class="foot"><span>adminmrobo.github.io/creature_math_07_starling</span><span class="dots">${dots}</span></div>`;
+  frameEl.appendChild(el);
+  const before = window.__MANUAL.length;
+  const mod = await import(`../js/anim/ch0${c.ch}.js`);
+  mod.mount(el.querySelector('.anim > div'));
+  clips.push({ c, el, loops: window.__MANUAL.slice(before), sliders: [...el.querySelectorAll('.anim input[type=range]')], toggles: [...el.querySelectorAll('.anim input[type=checkbox]')], lastTalk: -1, lastCap: -1 });
+}
+const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]; return typeof v0 === 'boolean' ? v0 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return keys[keys.length - 1][1]; };
+const lastAt = (list, t) => { let k = -1; list.forEach((x, i) => { if (t >= x[0]) k = i; }); return k; };
+
+function frame(n) {
+  const T = n / FPS;
+  document.getElementById('intro').style.display = isNG && T < 2 ? 'flex' : 'none';
+  for (const C of clips) {
+    const on = T >= C.c.start && T < C.c.start + C.c.dur;
+    C.el.classList.toggle('on', on);
+    if (!on) continue;
+    const t = T - C.c.start;
+    for (const [i, keys] of C.c.s || []) { const inp = C.sliders[i], v = at(keys, t); if (Math.abs(+inp.value - v) > 1e-9) { inp.value = v; inp.dispatchEvent(new Event('input')); } }
+    for (const [i, keys] of C.c.g || []) { const inp = C.toggles[i], v = at(keys, t); if (inp.checked !== v) { inp.checked = v; inp.dispatchEvent(new Event('change')); } }
+    const k = lastAt(C.c.talk, t); if (k !== C.lastTalk && k >= 0) { C.lastTalk = k; const [, who, txt] = C.c.talk[k], b = C.el.querySelector('.bubble');
+      b.className = 'bubble ' + (who === 'doctor' ? 'doctor' : who === 'fly' ? 'fly' : ''); b.querySelector('img').src = CAST[who][1]; b.querySelector('.who').textContent = CAST[who][0]; b.querySelector('.t').textContent = txt; }
+    const j = lastAt(C.c.cap, t); if (j !== C.lastCap) { C.lastCap = j; C.el.querySelector('.cap').innerHTML = j >= 0 ? C.c.cap[j][1] : ''; }
+    for (const L of C.loops) { if (L.p.st.running) { L.p.st.t += 1 / FPS; L.step(1 / FPS); } L.draw(); }
+  }
+}
+window.VID = { frame, TOTAL, FPS, ready: true };
+if (!Q.has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

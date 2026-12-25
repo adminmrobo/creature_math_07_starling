@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-bob Masofa emas, yetti qush — topologik qoʻshnilar va juftlar soni · Qushlar matematikasi laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="“R masofa ichidagi” emas, “eng yaqin yetti qush” qoʻshni deb hisoblanadi. Shuningdek, solishtirilishi kerak boʻlgan juftlar sonini sanaymiz.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7-bob Masofa emas, yetti qush — topologik qo‘shnilar va juftlar soni">
+<meta property="og:description" content="“R masofa ichidagi” emas, “eng yaqin yetti qush” qoʻshni deb hisoblanadi. Shuningdek, solishtirilishi kerak boʻlgan juftlar sonini sanaymiz.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["위상적 이웃", "조합 ₙC₂", "밀도"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="7-bob Masofa emas, yetti qush — topologik qoʻshnilar va juftlar soni · Qushlar matematikasi laboratoriyasi">
+<meta name="dc.title" content="7-bob Masofa emas, yetti qush — topologik qoʻshnilar va juftlar soni · Qushlar matematikasi laboratoriyasi">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Qushlar matematikasi laboratoriyasi · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro'yxati"><a href="index.html">Bosh sahifa</a><a href="ch01.html">1 Qoʻshni topish</a><a href="ch02.html">2 Uzoqlashish</a><a href="ch03.html">3 Moslashish</a><a href="ch04.html">4 Toʻplanish</a><a href="ch05.html">5 Uch kuch yigʻindisi</a><a href="ch06.html">6 Tartib koʻrsatkichi</a><a href="ch07.html" class=on>7 Yetti qoʻshni</a><a href="practice/">Yakuniy mashq maydoni</a><a href="playground.html">Oʻyin maydoni</a></nav>
+<div class="kicker">Qushlar matematikasi laboratoriyasi · 7-bob</div>
+<h1>Masofa emas, yetti qush — topologik qoʻshnilar va juftlar soni</h1>
+<figure class="hero"><img src="img/scene_04_seven_threads.webp" alt="Oq laboratoriyada qushlar botlari qirqtacha suzib yuradi. Chapda chivin tugʻilgan barcha qushlarni oʻzaro chizmoqchi boʻlib, chiziqlar chigalida qolgan; Hisobbot tanga uyumi ichida koʻmilgan. Oʻngda har bir qush eng yaqin bir necha qush bilan yorugʻ ip orqali bogʻlangan toza toʻr, Doktor oʻsha tomonni koʻrsatyapti." width="1200" height="675"><figcaption>Oq laboratoriyada qushlar botlari qirqtacha suzib yuradi. Chapda chivin tugʻilgan barcha qushlarni oʻzaro chizmoqchi boʻlib, chiziqlar chigalida qolgan; Hisobbot tanga uyumi ichida koʻmilgan. Oʻngda har bir qush eng yaqin bir necha qush bilan yorugʻ ip orqali bogʻlangan toza toʻr, Doktor oʻsha tomonni koʻrsatyapti.</figcaption></figure>
+
+<div class="three">
+  <h3>Birinchi marta kelganlarga — bu bobni 3 qatorda</h3>
+  <ol><li><b>Nima qilamiz:</b> “R masofa ichidagi” emas, “eng yaqin yetti qush” qoʻshni deb hisoblanadi. Shuningdek, solishtirilishi kerak boʻlgan juftlar sonini sanaymiz.</li><li><b>Nega muhim:</b> Toʻda kengayib yoki torayib ketsa ham uzilmasligining sababi va minglab qushlarni hisoblashga imkon beradigan yoʻl.</li><li><b>Amaliyotda:</b> Haqiqiy qushlar toʻdasini 3D da suratga olgan tadqiqot “taxminan 7 qush”ni topdi; telefon xaritasi va tavsiya tizimlaridagi “eng yaqin k tasini topish”, aloqa tarmogʻini loyihalashda ham shu gʻoya ishlatiladi.</li></ol>
+  <p class="note">Kod yoki formulalarni bilish shart emas. Python kodi pastdagi yig'iladigan qutida.</p>
+  <div class="map" aria-label="Umumiy xarita"><span class="">1 Qoʻshni topish</span><i>→</i><span class="">2 Uzoqlashish</span><i>→</i><span class="">3 Moslashish</span><i>→</i><span class="">4 Toʻplanish</span><i>→</i><span class="">5 Uch kuch yigʻindisi</span><i>→</i><span class="">6 Tartib koʻrsatkichi</span><i>→</i><span class="on">7 Yetti qoʻshni</span></div>
+</div>
+<nav class="jump" aria-label="Bu bob ichida tezkor o'tish"><a href="#situation">① Vaziyat</a><a href="#why">② Nega</a><a href="#diagram">③ Rasm</a><a href="#experiment">④ Tajriba</a><a href="#meaning">⑤ Ma'no</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Savol</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Vaziyat — bugungi savol</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Sia, shoʻngʻin paydo boʻlganda toʻda keng yoyiladi, keyin yana yigʻiladi. Yoyilgan paytda R masofa ichidagi qoʻshnilar nima boʻladi?</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Oraliq kengaygani uchun R ichida hech kim qolmagan qush paydo boʻladi. U yolgʻiz ajralib ketadi.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Demak, haqiqiy qushlar boshqa usul ishlatadi shekilli. Masofadan qat’i nazar “eng yaqin bir necha qush”ni koʻradi.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Nega bu usul ishlatiladi</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Nega bu usul ishlatiladi</h3>
+      <p><b>Muammo</b> — toʻdaning zichligi doim oʻzgaradi. Shoʻngʻindan qochganda kengayadi, dam olish joyi ustida esa zichlashadi.</p>
+      <p><b>Oldingi usulning chegarasi</b> — faqat R masofa ichini koʻrsak, toʻda ikki marta kengayganda tekislikda qoʻshnilar soni 1/4 ga kamayadi va toʻda boʻlaklarga boʻlinadi. Bundan tashqari, har bir qush bilan har biri masofasini oʻlchasa, juftlar soni N(N−1)/2 ga oshadi: 10 000 ta boʻlsa 50 million marta.</p>
+      <p><b>Yechim</b> — har bir qush uchun faqat eng yaqin k ta (qushlar uchun taxminan 6–7 ta) qoʻshni sanaladi. Zichlik oʻzgarsa ham qoʻshnilar soni doim 7 boʻladi va toʻda bogʻlangan qoladi; maydonni katakchalarga boʻlib, faqat yaqin katakchalarni qidirsak, hisoblash ham kamayadi.</p>
+      <div class="easy"><b>Oddiy qilib aytganda</b> — “10 m radiusdagi odamlar” emas, “eng yaqin yetti kishi” bilan qoʻl ushlashsak, odamlar tarqalsa ham zanjir uzilmaydi.</div>
+    </div>
+    <div class="box math">
+      <h3>Formulalardan qo'rqadigan yordamchi o'rniga so'raydi</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> N(N−1)/2 qayerdan chiqdi? Nega 2 ga boʻlinadi?</div></div>
+      <p class="school">Maktab matematikasi nuqtayi nazaridan: kombinatorika va kombinatsiyalar (ₙC₂), yuza va zichlik (radius ikki marta boʻlsa yuza toʻrt marta)</p>
+      <div class="formula">Juftlar soni = N(N − 1) ÷ 2 = ₙC₂<br>R masofa ichidagi qoʻshnilar soni ≈ zichlik × πR²  (kengayish s marta → 1/s² marta)<br>Topologik qoʻshnilar soni = k  (kengayishga bogʻliq emas)</div>
+      <table class="parts"><tr><th>bo'lak</th><th>O'qish va ma'no</th></tr><tr><td><b>N − 1</b></td><td>Bitta qush solishtiradigan boshqa qushlar soni (oʻzidan tashqari)</td></tr><tr><td><b>÷ 2</b></td><td>A–B va B–A bir xil juft, shuning uchun ikki marta sanalganini ikkiga boʻlamiz</td></tr><tr><td><b>Zichlik</b></td><td>Birlik yuzaga toʻgʻri keladigan qushlar soni. Toʻda s marta kengaysa yuza s² marta, zichlik 1/s²</td></tr><tr><td><b>k</b></td><td>Eng yaqin qoʻshnilar soni. Qushlar uchun kuzatilgan qiymat taxminan 6–7</td></tr></table>
+      <h3 style="margin-top:12px">Raqam bilan bir marta hisoblab ko'ring</h3>
+      <ul class="calc"><li>300 ta qush: 300 × 299 ÷ 2 = <b>44 850</b> juft.  10 000 ta qush: <b>49 995 000</b> juft</li><li>Faqat 7 tadan koʻrsak: 300 ta qush uchun 2 100 marta, 10 000 ta qush uchun <b>70 000</b> marta</li><li>200 ta qushni tarqatsak, 1,5 masofadagi qoʻshnilarning oʻrtachasi: 1 marta 12,0 → 2 marta 2,9 → 3 marta <b>1,4</b> ta</li><li>3 baravar tarqalganda to‘dalar soni: masofa mezoni bo‘yicha <b>93</b> bo‘lak, 7 ta qo‘shni mezoni bo‘yicha <b>1</b> to‘da o‘z holicha</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="Sia"><div><b>Sia</b> Qoʻl berishganda ikki kishi uchun bir marta boʻlgani kabi, juftlarni ikkiga boʻlamiz. Yetti tani koʻrsak, oʻsha ming millionlab marta sonlar yuzlab minglarga kamayadi.</div></div>
+    </div>
+  </div>
+  <p class="relax">Shu yerda to'xtasangiz ham bo'ladi. Yuqoridagi hisob pastdagi tajriba panelida va Python kodida xuddi shu qiymatlar bilan qayta chiqadi.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Rasmda ko'rish</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Oʻsha qushlar 3 marta tarqalganda: chapda masofa mezoni boʻyicha radius ichida qoʻshni yoʻq, bog‘lanish uzilgan; oʻngda yetti qush mezoni boʻyicha har bir qush eng yaqin qushlari bilan bogʻlanib, bitta toʻr boʻlib qolgan rasm">
+<rect width="860" height="300" fill="#fff"/>
+<text x="40" y="30" font-size="15" fill="#1b2430">Faqat R masofa ichini koʻrish (tarqalgan toʻda)</text>
+<text x="470" y="30" font-size="15" fill="#1b2430">Eng yaqin k ta qushni koʻrish (bir toʻda)</text>
+<g fill="#2f7fb8">
+<circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/>
+</g>
+<g fill="none" stroke="#c9d3dd" stroke-dasharray="3 4"><circle cx="80" cy="90" r="45"/><circle cx="230" cy="200" r="45"/><circle cx="330" cy="160" r="45"/></g>
+<text x="40" y="292" font-size="13" fill="#e2577f">Radius ichida hech kim yoʻq → qoʻshni 0, toʻda uzilgan</text>
+<g transform="translate(430,0)">
+<g stroke="#9ec5e6" stroke-width="2"><line x1="80" y1="90" x2="170" y2="70"/><line x1="80" y1="90" x2="120" y2="180"/><line x1="170" y1="70" x2="260" y2="110"/><line x1="260" y1="110" x2="330" y2="160"/><line x1="120" y1="180" x2="230" y2="200"/><line x1="230" y1="200" x2="330" y2="160"/><line x1="230" y1="200" x2="300" y2="260"/><line x1="120" y1="180" x2="90" y2="260"/><line x1="260" y1="110" x2="230" y2="200"/><line x1="300" y1="260" x2="330" y2="160"/></g>
+<g fill="#2f7fb8"><circle cx="80" cy="90" r="6"/><circle cx="170" cy="70" r="6"/><circle cx="260" cy="110" r="6"/><circle cx="120" cy="180" r="6"/><circle cx="230" cy="200" r="6"/><circle cx="330" cy="160" r="6"/><circle cx="90" cy="260" r="6"/><circle cx="300" cy="260" r="6"/></g>
+<text x="40" y="292" font-size="13" fill="#2f8f63">Masofadan qat’i nazar eng yaqin qush bilan bogʻlangan → bitta toʻda</text>
+</g>
+</svg><figcaption>Tarqalgan toʻdada masofa mezoni uzilib qoladi, eng yaqin k ta mezoni esa bogʻlangan boʻlib qoladi.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ O'zingiz harakat qilib ko'ring</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Ikki yuz qushni asta tarqatib koʻring. Masofa mezoni bilan yetti qush mezonidan qaysi biri oldin uziladi?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">Hisobbot</span>Hammasi bir-biri bilan oʻlchansa boʻldi! Kompyuter tez, muammo yoʻq.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Pashsha" width="52" height="52"><div class="b"><span class="who">Chivin</span>10 000 ta boʻlsa 50 million juft. Sekundiga 30 marta boʻlsa-chi? Yana kengaytirishni 3 martaga qoʻyib koʻr.</div></div><div class="say "><img src="img/cast/sia.png" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>Masofa mezoni 3 martada toʻqsondan oshib ketadi, yetti qush mezoni esa oʻsha bitta toʻda boʻlib qoladi. Bogʻlangan chiziqlar ham ancha kam.</div></div></div>
+  <div id="anim" data-hint="퍼짐 배율과 k(또는 거리 R)를 바꿔 보세요. 선은 이웃 관계, 아래 숫자는 무리 조각 수와 쌍의 수입니다." data-alt="거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?topo=1&k=7">3D oʻyin maydonida bu qiymatlarni oʻzgartirib koʻring →</a>
+  <details class="fold"><summary>15 soniyalik shorts bilan qayta koʻrish <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7-bob 15 soniyalik shorts: savol, tajriba ekrani, raqamli yozuvlar uchta"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Bu raqamlar nimani anglatadi</h2>
+  <div class="cols"><div><h3>Kundalik hayotda</h3><p>Konsert tugab odamlar tarqalganda “10 m radiusdagi hamrohlar”ni topish oson adashadi, lekin “eng yaqin bir necha hamroh”ni kuzatsak, guruh saqlanadi.</p></div><div><h3>Amaliyotda</h3><p>Italiyalik tadqiqotchilar Rimdagi qushlar toʻdasini bir nechta kamera bilan 3D suratga olib, har bir qushning masofadan qat’i nazar taxminan 6–7 ta boshqa qush bilan oʻzaro taʼsirlashishini aniqladilar. Xarita ilovasidagi “eng yaqin k ta doʻkon”, tavsiya tizimidagi k-eng yaqin qoʻshni va simsiz sensor tarmogʻining ulanish loyihasi ham shu gʻoyadan foydalanadi.</p></div></div>
+  <div class="limit"><h3>Bu usulning chegarasi — bu yerda soddalashtirib ko'rdik</h3><p>“7 ta” Rim qushlari toʻdalarining oʻrtacha qiymati, boshqa qushlar yoki sharoitlarda boshqacha boʻlishi mumkin. Shuningdek, eng yaqin k ta qushni aniq topish ham hisoblashni talab qiladi, shuning uchun katta toʻdalarda katakchalarga boʻlish yoki daraxt tuzilmasi (k-d daraxti) ham birga ishlatiladi. Oʻyin maydonidagi 7 ta rejim tushunishga yordam berish uchun hamma qushlar bilan masofani oʻlchaydi.</p><p class="kicker" style="margin:6px 0 0">Manba: Ballerini, M. et al. (2008) Interaction ruling animal collective behavior depends on topological rather than metric distance, PNAS 105(4)</p><p class="kicker" style="margin:10px 0 0">Birga koʻrish foydali maqolalar: <a href="https://adminmrobo.github.io/knn_svc_svm_lab/">Masofa bilan ajratadigan tasniflash musobaqasi — LDA·KNN·SVM·SVC</a> · <a href="https://adminmrobo.github.io/vector_db_lab/03_vector_store.html">Vektor DB laboratoriyasi 3-bob · Vektor ombori — saqlash, indekslash, qidiruv</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Python bilan xuddi shu qiymatni tekshirish</h2>
+  <p>Quyidagi kod shu bobdagi hisobni aynan ko'chirib olingan. Haqiqatan ishga tushirilgan natija va rasm ham birga berilgan.</p>
+  <details class="fold"><summary>Darsdagi Python kodi bilan (bilmasangiz ham boʻladi) <span class="sub">python/ch07_topology.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Kod qatori</th><th>Ma'nosi</th></tr><tr><td><code>N*(N-1)//2</code></td><td>Juftlar soni ₙC₂</td></tr><tr><td><code>np.argsort(d2, axis=1)[:, :K]</code></td><td>Har bir qush uchun eng yaqin K tasini tanlash</td></tr><tr><td><code>groups(adj)</code></td><td>Bogʻlangan qushlarni bir toʻda boʻlaklariga birlashtirib sanash</td></tr></table>
+    <pre class="code"><code># 7-bob Yetti qoʻshni — masofa oʻrniga “eng yaqin 7 ta”ni koʻrsak, toʻda kengayganda ham uzilmaydi. Juftlar soni N(N−1)/2
+# Ishga tushirish: python ch07_topology.py  →  ch07_topology.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for N in (300, 10000):
+    print(f&quot;{N:,} qush bir-birini hammasi bilan solishtirsa {N*(N-1)//2:,} juft, 7 tadan koʻrsak {N*7:,} marta&quot;)
+
+def groups(adj):
+    n = len(adj); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(adj[k])[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+
+rng = np.random.default_rng(7)
+base = rng.uniform(-5, 5, (200, 2))
+R, K = 1.5, 7
+rows = []
+for s in (1, 2, 3):
+    p = base * s
+    d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+    metric = d2 &lt; R * R
+    idx = np.argsort(d2, axis=1)[:, :K]; topo = np.zeros_like(metric); np.put_along_axis(topo, idx, True, axis=1)
+    topo = topo | topo.T; m2 = metric | metric.T
+    rows.append((s, metric.sum(1).mean(), groups(m2), groups(topo)))
+    print(f&quot;Tarqalish {s}: masofa {R} ichidagi qoʻshnilar oʻrtacha {metric.sum(1).mean():.1f} ta · toʻda soni — masofa boʻyicha {groups(m2)} ta, 7 ta boʻyicha {groups(topo)} ta&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+p = base * 3
+d2 = ((p[:, None, :] - p[None, :, :]) ** 2).sum(2); np.fill_diagonal(d2, np.inf)
+for ax, title, mode in zip(axs, (f&quot;spread x3, metric radius {R}&quot;, f&quot;spread x3, {K} nearest&quot;), (&quot;m&quot;, &quot;t&quot;)):
+    if mode == &quot;m&quot;: A = d2 &lt; R * R
+    else:
+        A = np.zeros_like(d2, bool); np.put_along_axis(A, np.argsort(d2, axis=1)[:, :K], True, axis=1)
+    for i, j in zip(*np.where(np.triu(A | A.T))): ax.plot(*p[[i, j]].T, color=&quot;#9ec5e6&quot;, lw=0.6)
+    ax.scatter(p[:, 0], p[:, 1], s=8, c=&quot;#2f7fb8&quot;); ax.set_title(title); ax.set_aspect(&quot;equal&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_topology.png&quot;)
+</code></pre>
+    <h3>Ishga tushirganda chiqadigan natija</h3>
+    <div class="out">300 ta qush bir-birini hammasi bilan solishtirsa 44 850 juft, 7 tadan koʻrsak 2 100 marta
+10 000 ta qush bir-birini hammasi bilan solishtirsa 49 995 000 juft, 7 tadan koʻrsak 70 000 marta
+Tarqalish 1: masofa 1.5 ichidagi qoʻshnilar oʻrtacha 12.0 ta · toʻda soni — masofa boʻyicha 1 ta, 7 ta boʻyicha 1 ta
+Tarqalish 2: masofa 1.5 ichidagi qoʻshnilar oʻrtacha 2.9 ta · toʻda soni — masofa boʻyicha 32 ta, 7 ta boʻyicha 1 ta
+Tarqalish 3: masofa 1.5 ichidagi qoʻshnilar oʻrtacha 1.4 ta · toʻda soni — masofa boʻyicha 93 ta, 7 ta boʻyicha 1 ta</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch07_topology.ipynb">Colab da darhol ishga tushirish (oʻrnatmasdan) →</a></p>
+  <figure class="result"><img src="img/py/ch07_topology.webp" alt="Masofa emas, yetti qush — topologik qoʻshnilar va juftlar soni Python natija grafigi" loading="lazy"><figcaption class="kicker">python/ch07_topology.py ishga tushirish natijasi</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Bu kodni AI tuzib berishi uchun</h2>
+  <div class="prompt"><h3>Kodni tuzish uchun prompt</h3><button class="btn copy">Promptni nusxalash</button><pre>Python (numpy, matplotlib) yordamida “masofa qoʻshnilari” va “eng yaqin k ta qoʻshni”ni solishtiradigan kod yozing.
+- N = 300, 10000 uchun juftlar soni N(N-1)/2 va 7 tadan koʻrilganda N × 7 ni vergul bilan chiqaring.
+- 6-urugʻ bilan 200 ta qushni (-5~5) kvadratga sepin. Joylashuvni 1, 2, 3 marta kengaytirib:
+  masofa 1.5 ichidagi qoʻshnilar oʻrtachasi, masofa boʻyicha bogʻlangan toʻda boʻlaklari soni, eng yaqin 7 ta boʻyicha (ikki tomondan biri tanlansa ham bogʻlanadi) bogʻlangan toʻda boʻlaklari soni chiqsin.
+- Rasm: 3 marta tarqalgan holatda ikki mezonning bogʻlanish chiziqlari yonma-yon. Grafik yozuvlari ingliz tilida boʻlsin.</pre></div>
+  <div class="aicheck"><h3>AI hukm burchagi — AI tuzgan kodda avval shularni tekshiring</h3><ol><li>Juftlar sonini ikkiga boʻlmayaptimi — 300 ta qushda 44 850 oʻrniga 89 700 chiqsa, A–B va B–A ikki marta sanalgan.</li><li>Eng yaqin k ta qushga oʻzini (masofa 0) kiritmayaptimi — diagonalni cheksizlikka qoʻymasa, amalda 6 ta qush tanlanadi.</li><li>Tarqatganda masofa R ni ham oshiryapsizmi — unda masofa mezoni ham uzilmaydi va solishtirishning ma’nosi qolmaydi. R 1.5 da qat’iy turishi kerak.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Yuqoridagi roʻyxat bunday kod yozishda tez-tez uchraydigan xatolar turi. Haqiqiy tekshirish uchun AI kodini <code>ai.py</code> sifatida saqlang va <a href="python/check_ai.py">check_ai.py</a> bilan etalon qiymatlar bilan solishtiring: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Tekshiruv savollari</h2>
+  <div class="quiz" data-right="맞아요. 300 × 299 ÷ 2 = 44,850. A–B와 B–A는 같은 쌍이라 반으로 나눕니다." data-wrong="한 마리가 나머지 299마리와 재니 300 × 299인데, 같은 쌍을 두 번 셌어요. 2로 나눠 보세요."><b>1-savol. 300 ta qush bir-birining masofasini hammasi bilan oʻlchasa necha juft boʻladi?</b><div class="opts"><button class="opt" data-ok="0">90,000</button><button class="opt" data-ok="0">89,700</button><button class="opt" data-ok="1">44,850</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 넓이가 2² = 4배라 밀도가 1/4. 파이썬에서도 12.0 → 2.9마리였습니다." data-wrong="반지름이 두 배면 넓이는 몇 배인지 떠올려 보세요."><b>2-savol. Toʻda 2 marta tarqalsa, tekislikda R masofa ichidagi qoʻshnilar soni taxminan qanday boʻladi?</b><div class="opts"><button class="opt" data-ok="0">1/2</button><button class="opt" data-ok="1">1/4</button><button class="opt" data-ok="0">Oʻsha holda qoladi</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. Ballerini 등(2008)이 로마의 찌르레기 떼에서 약 6~7마리를 찾았습니다." data-wrong="이 장의 제목에 힌트가 있어요."><b>3-savol. Qushlar toʻdasini 3D da suratga olgan tadqiqot topgan oʻzaro taʼsirlashuvchi qoʻshnilar soni qancha?</b><div class="opts"><button class="opt" data-ok="0">Taxminan 2 ta</button><button class="opt" data-ok="1">Taxminan 6–7 ta</button><button class="opt" data-ok="0">Butun toʻda</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Chop etish uchun faoliyat varaqasi (3 savol · tajriba jadvali · AI natija tekshiruv jadvali · oʻqituvchi javoblari) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doktor" width="52" height="52"><div class="b"><span class="who">Doktor</span>Hatto yetti qushni koʻrsak ham minglab qush bir tana kabi uchadi. Endi amaliyot maydonida yetti xil mashqni aralashtirib yechib koʻring.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← Oldingi bob</small>6-bob Tartib koʻrsatkichi</a><a class="next" href="practice/"><small>Yakuniy bob →</small>Amaliyot maydoni</a></div>
+
+<section id="kg" aria-label="Bilimlar indeksi">
+  <h3>Bilimlar indeksi</h3>
+  <dl><dt>Topologik qoʻshnilar</dt><dd>Masofadan qat’i nazar eng yaqin k ta qush. Qushlar uchun taxminan 6–7 ta</dd><dt>Kombinatsiya ₙC₂</dt><dd>N ta qushdan 2 tasini tanlash usullari soni N(N−1)/2. Barcha juftlarni solishtirish hisob-kitobi</dd><dt>Zichlik</dt><dd>Birlik yuzaga toʻgʻri keladigan donalar soni. Toʻda s marta tarqalsa 1/s² marta</dd></dl>
+  <p class="kicker">Barcha boblar tushunchalari va munosabatlarini <a href="index.html#export">bosh sahifadagi to'plamdan</a> olishingiz mumkin.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/array-axis", "type": "Concept", "label": {"ko": "축(axis)", "en": "Axis"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다."}}, {"id": "lab:concept/groups", "type": "Concept", "label": {"ko": "군", "en": "Groups"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/scale-factor", "type": "Concept", "label": {"ko": "배율(스케일 인자)", "en": "Scale factor"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ)."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch07", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room"}, "page": "ch07", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "biz", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/connected", "type": "Concept", "label": {"ko": "연결", "en": "connected space"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/groups", "type": "Topic", "label": {"ko": "군", "en": "Groups"}, "page": "ch07", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/groups", "p": "lab:broader", "o": "lab:topic/groups", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/scale-factor", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/connected", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/array-axis", "p": "lab:prerequisiteOf", "o": "lab:concept/mean", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/array-axis"},{"@id":"lab:concept/groups"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/array-axis","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"축(axis)","@language":"ko"},{"@value":"Axis","@language":"en"}],"skos:definition":[{"@value":"배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:prerequisiteOf":[{"@id":"lab:concept/mean"}]},{"@id":"lab:concept/groups","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/groups"}],"skos:broader":[{"@id":"lab:topic/groups"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/scale-factor","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배율(스케일 인자)","@language":"ko"},{"@value":"Scale factor","@language":"en"}],"skos:definition":[{"@value":"좌표 1만큼이 실제 거리 몇인가. 원통 (1, r, 1), 구면 (1, r, r sin θ).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/connected","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"연결","@language":"ko"},{"@value":"connected space","@language":"en"}],"skos:definition":[{"@value":"서로소인 공집합이 아닌 두 열린 집합으로 나뉘지 않는 공간.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/groups","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "7-bob Masofa emas, yetti qush — topologik qoʻshnilar va juftlar soni · Qushlar matematikasi laboratoriyasi", "number": "07", "series": "Qushlar matematikasi laboratoriyasi · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/array-axis", "lab:concept/groups", "lab:concept/mean", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 7장 거리 말고 일곱 마리 — 위상적 이웃과 쌍의 수 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["uz"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · (M-Robo kompaniyasi rahbari) · Rasmlar: GPT Image · Dvigatel <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

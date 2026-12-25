@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第2章 ぶつからないように — 離れることと1/d · ムクドリ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="近すぎる隣人から遠ざかる力を計算します。近いほど強く押します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2章 ぶつからないように — 離れる力と 1/d">
+<meta property="og:description" content="近すぎる隣人から遠ざかる力を計算します。近いほど強く押します。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "부딪히지 않게 — 떨어지기와 1/d", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["떨어지기", "반비례", "벡터 뺄셈"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第2章 ぶつからないように — 離れることと1/d · ムクドリ数学研究室">
+<meta name="dc.title" content="第2章 ぶつからないように — 離れることと1/d · ムクドリ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ムクドリ数学研究室 · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">トップ</a><a href="ch01.html">1 隣人を探す</a><a href="ch02.html" class=on>2 離れる</a><a href="ch03.html">3 そろえる</a><a href="ch04.html">4 集まる</a><a href="ch05.html">5 3つの力の和</a><a href="ch06.html">6 秩序指標</a><a href="ch07.html">7 七つの隣人</a><a href="practice/">最後の章 練習場</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">ムクドリ数学研究室 · 第2章</div>
+<h1>ぶつからないように — 離れることと1/d</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="ムクドリの群れを近くで見たところ。鳥一羽は、体（数字＝今見ている近所の鳥の数、9以上は9）、頭（母音）、翼の先の二つ（子音ㅅ）でできている。" width="1200" height="675"><figcaption>ムクドリの群れを近くで見たところ。鳥一羽は、体（数字＝今見ている近所の鳥の数、9以上は9）、頭（母音）、翼の先の二つ（子音ㅅ）でできている。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 近すぎる隣人から遠ざかる力を計算します。近いほど強く押します。</li><li><b>なぜ大切か:</b> 1秒に何十回も向きを変える数千羽が、ぶつからないための最初の秘訣です。</li><li><b>現場では:</b> ロボット掃除機やドローンの衝突回避、地下鉄ホームの人の流れのシミュレーション、ゲームのキャラクターが重ならないようにする場面で使います。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみ欄にあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 隣人を探す</span><i>→</i><span class="on">2 離れる</span><i>→</i><span class="">3 そろえる</span><i>→</i><span class="">4 集まる</span><i>→</i><span class="">5 3つの力の和</span><i>→</i><span class="">6 秩序指標</span><i>→</i><span class="">7 七つの隣人</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ハルさん、すぐ横の鳥は1の距離、上の鳥は2の距離にいます。どちらを強く避けるべきでしょうか？</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>もちろん近いほうです！でもどれくらい？2倍ですか？</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>いい質問です。今日はその「どれくらい」を式で書きます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 鳥が隣人に近づきすぎるとぶつかります。でも遠くの鳥まで押しのけると群れが散ってしまいます。</p>
+      <p><b>前の方法の限界</b> — 「近い隣人がいたら必ず逆向きに1だけ」のように強さを一律にすると、ぎりぎりにいる鳥と余裕をもって離れている鳥を区別できず、ガタガタ動いてしまいます。</p>
+      <p><b>解決策</b> — 隣人ごとに（自分 − 隣人）の矢印を d² で割って足し合わせます。矢印の長さは d なので、d² で割ると長さは 1/d になります — 近いほど強く、向きは隣人から遠ざかる方向です。sepR の中の隣人にだけ適用します。</p>
+      <div class="easy"><b>やさしく言うと</b> 満員バスで、ぴったり寄ってきた人からは大きく、少し離れた人からは体を少しだけずらすのと同じです。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b>（自分 − 隣人）を d² で割るのですか？ d で割るのとどう違うのですか？</div></div>
+      <p class="school">学校の数学で見ると: ベクトルの引き算、単位ベクトル、反比例</p>
+      <div class="formula">離れる S = Σ (自分 − 隣人) ÷ d²      （d &lt; sepR の隣人だけ）<br>矢印1本の長さ = d ÷ d² = 1/d</div>
+      <table class="parts"><tr><th>部分</th><th>読み方と意味</th></tr><tr><td><b>自分 − 隣人</b></td><td>隣人から自分へ向かう矢印 = 遠ざかる方向、長さ d</td></tr><tr><td><b>÷ d²</b></td><td>長さを 1/d に変える。d だけで割ると長さは 1 になり、距離に関係なく同じ強さになってしまう</td></tr><tr><td><b>Σ</b></td><td>近い隣人たちの矢印をすべて足す</td></tr><tr><td><b>sepR</b></td><td>この距離の中の隣人だけを押しのける。遊び場の初期値は 1.2</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>私は (0, 0)。隣人 (1, 0): 自分 − 隣人 = (−1, 0)、d = 1 → (−1, 0) ÷ 1 = <b>(−1, 0)</b>、強さ 1</li><li>隣人 (0, 2): 自分 − 隣人 = (0, −2)、d = 2 → (0, −2) ÷ 4 = <b>(0, −0.5)</b>、強さ 0.5</li><li>和 S = (−1, −0.5)、大きさ √(1 + 0.25) = <b>1.118</b> → 左下へ。近い右の鳥を主に避ける</li><li>符号を逆（隣人 − 自分）にすると (1, 0.5) → 逆に隣人のほうへ引き寄せられ、3秒後に2羽の間は <b>0.009</b> まで近づく</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="ハル"><div><b>ハル</b> 距離が2倍だと、2倍強く押すということですね。距離が反比例で効いてくるのですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードでも同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="自分を真ん中に、距離1の右の隣人が長さ1の矢印で、距離2の上の隣人が長さ0.5の矢印で押し、2本の矢印の和が左下を向いている図">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e2577f"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e0952f"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<circle cx="300" cy="170" r="90" fill="none" stroke="#c9d3dd" stroke-dasharray="4 5"/><text x="385" y="255" font-size="12" fill="#5b6878">sepR</text>
+<circle cx="300" cy="170" r="9" fill="#e0952f"/><text x="270" y="200" font-size="14" fill="#1b2430">自分 (0, 0)</text>
+<circle cx="370" cy="170" r="8" fill="#2f7fb8"/><text x="380" y="175" font-size="13" fill="#2f7fb8">隣人 (1, 0), d = 1</text>
+<circle cx="300" cy="30" r="8" fill="#2f7fb8"/><text x="312" y="34" font-size="13" fill="#2f7fb8">隣人 (0, 2), d = 2</text>
+<line x1="300" y1="170" x2="230" y2="170" stroke="#e2577f" stroke-width="3" marker-end="url(#m2)"/><text x="196" y="160" font-size="13" fill="#e2577f">(−1, 0)</text>
+<line x1="300" y1="170" x2="300" y2="205" stroke="#e2577f" stroke-width="3" marker-end="url(#m2)"/><text x="306" y="226" font-size="13" fill="#e2577f">(0, −0.5)</text>
+<line x1="300" y1="170" x2="230" y2="205" stroke="#e0952f" stroke-width="4" marker-end="url(#m2b)"/><text x="150" y="226" font-size="14" fill="#e0952f">和 (−1, −0.5)</text>
+<text x="560" y="110" font-size="15" fill="#1b2430">強さ = 1/d</text><text x="560" y="140" font-size="14" fill="#5b6878">d = 1 → 1</text><text x="560" y="165" font-size="14" fill="#5b6878">d = 2 → 0.5</text><text x="560" y="190" font-size="14" fill="#5b6878">d = 0.5 → 2</text>
+</svg><figcaption>近い隣人ほど長い矢印で押します。矢印を足した向きに避けるのです。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">Dr.</span>Ich habe dreißig Vögel an einer Stelle zusammengetrieben. Was passiert, wenn ich die Ausbreitung einschalte?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盤ボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>符号はどうでもいいんです！どうせ大きさだけが大事ですから。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">初バエ研究員</span>ほんとに？「符号反転」をオンにしてみて。近所マイナス自分に変えるんだ。</div></div><div class="say "><img src="img/cast/haru.png" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>鳥たちが一点に吸い込まれていきます！符号一つで、避けるはずが引き寄せるになってしまいました。</div></div></div>
+  <div id="anim" data-hint="떨어지기 세기와 거리를 바꿔 보세요. 분홍 화살표가 새마다 받는 떨어지기 힘입니다. 캔버스를 누르면 새들을 그 자리로 다시 모읍니다." data-alt="부딪히지 않게 — 떨어지기와 1/d 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wSep=1.5&sepR=1.2">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2章15秒ショート：質問、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>エレベーターに人が一人ずつ乗るたびに、みんなが少しずつ位置をずらして間隔を合わせます。いちばん近い人から、いちばん多く離れます。</p></div><div><h3>現場では</h3><p>お掃除ロボットや物流ロボットの「仮想の押し返す力（ポテンシャル場）」による衝突回避、競技場の出入口の群衆シミュレーション（社会的力モデル）、ゲームでキャラクター同士が重ならないようにする処理に、同じ方法を使います。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純に見ました</h3><p>1/dは、dが0に近づくと限りなく大きくなります。二羽がほぼ同じ場所にいると力が爆発するため、次の章では力の最大の大きさを切っておきます（5章）。また、実際の鳥は羽の長さ分の個人の空間を守っていて、その距離は群れの密度によって変わるという観察もあります。</p><p class="kicker" style="margin:10px 0 0">あわせて読むと良い記事：<a href="https://adminmrobo.github.io/vector_analysis_lab/">ベクトル解析ラボ — 四つの物差しで読む矢印</a> · <a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">座標軸の上の器 ③ 矢印の畑編 — 空間で読む∇</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードはこの章の計算をそのまま写したものです。実際に実行した出力と図もあわせて載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見る（分からなくても大丈夫です） <span class="sub">python/ch02_separation.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コード1行</th><th>意味</th></tr><tr><td><code>d = me - o</code></td><td>近所から自分へ向かう矢印（遠ざかる向き）</td></tr><tr><td><code>s += d / d2</code></td><td>長さdの矢印をd²で割って長さ1/dに</td></tr><tr><td><code>if 1e-12 &lt; d2 &lt; sepR * sepR</code></td><td>sepR内の近所だけ、同じ場所（0）は飛ばす</td></tr></table>
+    <pre class="code"><code># 第2章 離れる — 近い近所ごとに (自分 − 近所) ÷ d² を足す。向きは遠ざかる側、強さは 1/d
+# 実行: python ch02_separation.py  →  ch02_separation.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (横, 縦) 見やすく
+
+def separation(me, others, sepR=1.5):
+    s = np.zeros(2)
+    for o in others:
+        d = me - o; d2 = d @ d
+        if 1e-12 &lt; d2 &lt; sepR * sepR:
+            s += d / d2
+    return s
+
+me = np.array([0.0, 0.0])
+nb = [np.array([1.0, 0.0]), np.array([0.0, 2.0])]
+for o in nb:
+    d = me - o; print(f&quot;近所 {T2(o)}: (自分 − 近所) = {T2(d)}, d = {np.linalg.norm(d):.1f} → 押し返す力 {T2(d / (d @ d))}, 強さ {1/np.linalg.norm(d):.2f}&quot;)
+S = separation(me, nb, sepR=2.5)
+print(f&quot;合計 = ({S[0]:.3f}, {S[1]:.3f}), 大きさ {np.linalg.norm(S):.3f}&quot;)
+print(f&quot;符号を反転すると（近所 − 自分）= ({-S[0]:.3f}, {-S[1]:.3f}) → かえって近所へ引き寄せられる&quot;)
+
+# 1次元の整列: 20羽を一点の近くに集めて、離れるだけを3秒
+rng = np.random.default_rng(2)
+def run(sign=1, power=2, T=3.0, dt=0.02):
+    x = rng.uniform(-0.5, 0.5, size=(20, 2)) if sign else None
+    p = x.copy()
+    for _ in range(int(T / dt)):
+        f = np.zeros_like(p)
+        for i in range(len(p)):
+            d = p[i] - p; d2 = (d ** 2).sum(1); m = (d2 &gt; 1e-12) &amp; (d2 &lt; 1.0)
+            f[i] = sign * (d[m] / d2[m, None] ** (power / 2)).sum(0)
+        p += np.clip(f, -3, 3) * dt
+    dd = np.hypot(*(p[:, None, :] - p[None, :, :]).transpose(2, 0, 1)) + np.eye(len(p)) * 9
+    return p, dd.min()
+p1, m1 = run(1)
+rng = np.random.default_rng(2); p2, m2 = run(-1)
+print(f&quot;3秒後の最も近い二羽の距離: 離れる {m1:.3f}, 符号反転 {m2:.3f}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+for ax, p, t in zip(axs, (p1, p2), (&quot;separation (me - other) / d^2&quot;, &quot;sign flipped (other - me): clumps&quot;)):
+    ax.scatter(p[:, 0], p[:, 1], c=&quot;#2f7fb8&quot;, s=30); ax.set_title(t); ax.set_aspect(&quot;equal&quot;); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.5, 1.5)
+plt.tight_layout(); plt.savefig(&quot;ch02_separation.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">近所 (1, 0): (自分 − 近所) = (-1, 0), d = 1.0 → 押し返す力 (-1, 0), 強さ 1.00
+近所 (0, 2): (自分 − 近所) = (0, -2), d = 2.0 → 押し返す力 (0, -0.5), 強さ 0.50
+合計 = (-1.000, -0.500), 大きさ 1.118
+符号を反転すると（近所 − 自分）= (1.000, 0.500) → むしろ近所へ引き寄せられる
+3秒後の最も近い二匹の距離: 離れる 1.003, 符号反転 0.009</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch02_separation.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch02_separation.webp" alt="ぶつからないように — 離れると1/d　Pythonの実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch02_separation.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy、matplotlib）で群れの「離れる」力を計算するコードを書いてください。
+- 離れる S = Σ (自分 − 近所) ÷ d²（距離dがsepRより小さい近所のみ）。
+- 自分 (0, 0)、近所 (1, 0)、(0, 2)、sepR = 2.5 のとき、近所ごとの力と強さ（1/d）、合計とその大きさを小数第3位まで出力する。
+- 符号を反転した（近所 − 自分）の合計も出力する。
+- シード2で20匹を (-0.5～0.5) の正方形に置き、sepR = 1、dt = 0.02 で3秒間、離れるだけを適用する（力は成分ごとに ±3 で切る）。
+  同じ初期位置で符号を反転した場合も行い、3秒後の最も近い二匹の距離をそれぞれ出力する。
+- 図：両方の場合の最後の位置を並べる。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー — AIが出したコードでまずこれを確認してください</h3><ol><li>（近所 − 自分）で書いて符号が反転していないか — 合計が (−1, −0.5) ではなく (1, 0.5) になると、鳥同士が引き合っています。</li><li>d²ではなくdで割っていないか — そうすると二つの近所とも強さ1になり、合計は (−1, −1) になります。</li><li>同じ場所（d = 0）の鳥を飛ばさず、0で割る警告やnanが出ていないか確認してください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、このようなコードを作るときによくある間違いの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください： <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 0.5 = 2. 거리 1일 때보다 두 배 세게 밉니다." data-wrong="세기는 1/d예요. 4는 1/d²을 계산한 값입니다. 화살표 길이 d를 d²로 나눴다는 점을 떠올려 보세요."><b>質問1. 近所が距離0.5にいます。離れる力の強さ（1/d）は？</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">2</button><button class="opt" data-ok="0">4</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 화살표가 이웃 쪽을 가리켜 끌어당기는 힘이 됩니다. 파이썬에서도 3초 뒤 두 마리 사이가 0.009까지 붙었습니다." data-wrong="(이웃 − 나)는 나에게서 이웃으로 가는 화살표예요."><b>質問2. 離れる力を（近所 − 自分）÷ d² と誤って書くと？</b><div class="opts"><button class="opt" data-ok="0">鳥たちがもっと速く散らばる</button><button class="opt" data-ok="1">鳥たちが引き寄せられ一点に固まる</button><button class="opt" data-ok="0">何も変わらない</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 길이 d인 화살표를 d로 나누면 길이 1. 가까운 새와 먼 새를 똑같이 밉니다." data-wrong="길이 d인 화살표를 d로 나누면 길이가 얼마일까요?"><b>質問3. dだけで割ると（÷ d）、矢印一本の強さは？</b><div class="opts"><button class="opt" data-ok="0">1/d</button><button class="opt" data-ok="1">距離に関係なく 1</button><button class="opt" data-ok="0">d</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">印刷用の活動シート（質問3つ・実験記録表・AI結果確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ぶつからないようになりました。でも離れるだけでは、鳥たちはばらばらに散っていくだけですね。次の章は「同じ方向に飛ぶこと」です。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 前の章</small>1章 近所さがし</a><a class="next" href="ch03.html"><small>次の章 →</small>3章 そろえる</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>離れる</dt><dd>近い近所ごとに (自分 − 近所) ÷ d² を足して、遠ざかる力を作る</dd><dt>反比例</dt><dd>一方が2倍になると、もう一方は1/2倍。離れる強さは1/d</dd><dt>ベクトルの引き算</dt><dd>終点 − 始点 ＝ 始点から終点へ向かう矢印</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">トップページのパック</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch02", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch02", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/vector"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第2章 ぶつからないように — 離れることと1/d · ムクドリ数学研究室", "number": "02", "series": "ムクドリ数学研究室 · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector-2d", "lab:concept/norm", "lab:concept/prompt", "lab:term/judgment", "lab:concept/vector"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["ja"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · 株式会社M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

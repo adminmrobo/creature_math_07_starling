@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương cuối · Phòng luyện tập thực chiến · Phòng thí nghiệm toán đàn sáo</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Trung tâm điều khiển show drone, studio đám đông game, trạm quan sát chim hoang dã — phòng luyện tập để tự vận hành doanh nghiệp ảo bằng toán đàn sáo">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Phòng luyện tập thực chiến · Phòng thí nghiệm toán đàn sáo">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương">
+  <a href="../index.html">Đầu</a><a href="../ch01.html">1 Tìm hàng xóm</a><a href="../ch02.html">2 Tách ra</a><a href="../ch03.html">3 Căn chỉnh</a><a href="../ch04.html">4 Tụ lại</a><a href="../ch05.html">5 Tổng ba lực</a><a href="../ch06.html">6 Chỉ số trật tự</a><a href="../ch07.html">7 Bảy hàng xóm</a><a class="on" href="./">Phòng luyện tập chương cuối</a><a href="../playground.html">Sân chơi</a>
+</nav>
+<div class="kicker">Phòng thí nghiệm toán đàn sáo · Chương cuối</div>
+<h1>Phòng luyện tập thực chiến — vận hành doanh nghiệp ảo bằng toán đàn sáo</h1>
+<p class="lead">Bạn sẽ tự dùng phép tính đã học ở ba doanh nghiệp ảo. Hộp xanh là <b>điều kiện môi trường</b> không thể thay đổi, hộp xanh dương là <b>quyết định</b> bạn đặt ra. Nhiệm vụ chỉ được chấm sau khi bạn tự thay đổi giá trị.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#drone" data-tab="drone">① Trung tâm điều khiển show drone</a>
+  <a href="#crowd" data-tab="crowd">② Studio đám đông game</a>
+  <a href="#watch" data-tab="watch">③ Trạm quan sát chim hoang dã</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Câu hỏi chung của ba cảnh</h2>
+  <p>Cả ba nơi đều xác nhận rằng "nếu chỉ nhìn một con số và đẩy nó, thì phía khác sẽ gặp vấn đề". Ở show drone, khi phạm vi show rộng ra thì hàng xóm theo khoảng cách giảm còn 1/4 và đội hình bị đứt; ở studio đám đông, tỉ lệ khoảng cách không đổi nhưng lực tăng nên chạm giới hạn độ lớn; ở trạm quan sát, chỉ cần nhìn vài con cũng có thể bị hiểu nhầm là 'múa đàn' dù chúng bay lộn xộn. Thói quen kiểm tra xem kết luận có còn đúng khi môi trường thay đổi cũng được dùng khi bạn đánh giá con số do AI đưa ra.</p>
+  <p class="relax">Các con số trong phòng luyện tập này chỉ là ví dụ giáo dục. Đây không phải khuyến nghị để vận hành show drone thực tế, phát triển game hay khảo sát chim. Mô hình được làm đơn giản như đã nêu ở từng chương (số hàng xóm trung bình của drone phân bố đều, khoảng cách mà tách ra 1/d và tụ lại d bằng nhau, chỉ số trật tự nối từ kết quả mô hình 300 con ở chương 6). Mốc 1.73/√n của chỉ số trật tự cho đàn lộn xộn là ước lượng lấy giá trị mà khoảng 95% đàn hướng ngẫu nhiên nằm dưới.</p>
+</div>
+
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Kết quả chỉ được giữ trong tab này, không được lưu.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Tiến sĩ', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Ruồi giấm', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + 'triệu' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Biểu đồ ${ylabel}"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 드론 쇼 관제실 (1장·7장) ──────────────────────
+const NEED = 6;
+const DRONE = {
+  id: 'drone', title: '① Trung tâm điều khiển show drone', learn: [['../ch01.html', 'Ch1 Tìm hàng xóm'], ['../ch07.html', 'Ch7 Bảy hàng xóm']],
+  situation: `Trong show drone ban đêm, mỗi drone chỉ căn chỉnh vị trí với drone hàng xóm qua vô tuyến. Để đội hình không đứt, mỗi drone cần trung bình ít nhất ${NEED} hàng xóm, và thiết bị vô tuyến của một drone có giới hạn số hàng xóm trao đổi cùng lúc. Hiện tại, drone trong bán kính 5 m được tính là hàng xóm, nhưng đội hình liên tục bị đứt khi biểu diễn. Hãy chọn cách xác định hàng xóm. Đặt k = 0 là dựa theo 'trong khoảng cách R', còn từ 1 trở lên là dựa theo 'k drone gần nhất'.`,
+  env: [{ k: 'N', label: 'Số drone (chiếc)', min: 100, max: 2000, step: 50, v: 500, d: 0 },
+        { k: 'L', label: 'Cạnh phạm vi show (m)', min: 50, max: 400, step: 10, v: 200, d: 0 },
+        { k: 'cap', label: 'Giới hạn vô tuyến (số hàng xóm)', min: 8, max: 30, step: 1, v: 15, d: 0 }],
+  dec: [{ k: 'R', label: 'Bán kính hàng xóm R (m, khi k = 0)', min: 1, max: 40, step: 0.5, v: 5, d: 1 },
+        { k: 'k', label: 'k drone gần nhất (0 là theo khoảng cách)', min: 0, max: 20, step: 1, v: 0, d: 0 }],
+  compute(v) {
+    const dens = v.N / (v.L * v.L), metric = dens * Math.PI * v.R * v.R, nb = v.k > 0 ? v.k : metric;
+    const msgs = v.N * nb, pairs = v.N * (v.N - 1) / 2, ok = nb >= NEED && nb <= v.cap;
+    const rx = [], ry = []; for (let r = 1; r <= 40; r += 0.5) { rx.push(r); ry.push(dens * Math.PI * r * r); }
+    const lx = [], lm = [], lt = []; for (let L = 50; L <= 400; L += 10) { lx.push(L); lm.push(v.N / (L * L) * Math.PI * v.R * v.R); lt.push(v.k > 0 ? v.k : NaN); }
+    return {
+      res: { nb, ok, metric, topo: v.k > 0 },
+      cards: [
+        { l: `Hàng xóm mỗi drone (từ ${NEED} trở lên)`, v: f(nb, 1) + 'chiếc', good: nb >= NEED },
+        { l: `Giới hạn vô tuyến (từ ${v.cap} trở xuống)`, v: f(100 * nb / v.cap, 0) + '%', good: nb <= v.cap },
+        { l: 'Mật độ (chiếc / 100 m²)', v: f(dens * 100, 2), good: ok },
+        { l: 'Số lần trao đổi (nếu so sánh tất cả)', v: big(msgs) + ' (' + big(pairs) + 'cặp)', good: ok },
+      ],
+      g1: chart({ xs: rx, series: [{ c: '#2f7fb8', y: ry }], xmin: 1, xmax: 40, ymin: 0, ymax: 40, bands: [], vlines: [{ x: Math.sqrt(NEED / (dens * Math.PI)), c: '#2e9d6a', t: `R để đạt ${NEED} chiếc` }],
+        marks: v.k > 0 ? [] : [{ x: v.R, y: metric, c: '#1b2430', t: 'Lựa chọn của tôi' }], xlabel: 'Bán kính hàng xóm R (m)', ylabel: 'Số hàng xóm theo khoảng cách = mật độ × πR²' }),
+      g1c: `Cấu trúc: số hàng xóm theo khoảng cách tỉ lệ với bình phương R. Ở mật độ hiện tại, cần R = ${f(Math.sqrt(NEED / (dens * Math.PI)), 1)} m để có ${NEED} chiếc.`,
+      g2: chart({ xs: lx, series: [{ c: '#e2577f', y: lm }, ...(v.k > 0 ? [{ c: '#2e9d6a', y: lt.map(() => v.k) }] : [])], xmin: 50, xmax: 400, ymin: 0, ymax: 40, vlines: [{ x: v.L, c: '#1b2430', t: 'Phạm vi hiện tại' }],
+        xlabel: 'Cạnh phạm vi show (m)', ylabel: 'Số hàng xóm: hồng = theo bán kính R, xanh lá = theo k chiếc' }),
+      g2c: `Kết quả: khi phạm vi gấp đôi, diện tích gấp bốn nên hàng xóm theo khoảng cách giảm còn 1/4. Theo k chiếc thì không đổi dù phạm vi thế nào.`,
+      talk: [
+        ['doctor', ok ? `Mỗi drone có ${f(nb, 1)} hàng xóm, nằm trong giới hạn ${v.cap} chiếc. Đội hình được nối liền.` : nb < NEED ? `Chỉ có ${f(nb, 1)} hàng xóm nên đội hình bị đứt. Thử tăng bán kính hoặc để xem k chiếc gần nhất.` : `Có ${f(nb, 1)} hàng xóm nên vượt giới hạn vô tuyến ${v.cap} chiếc. Tín hiệu bị nghẽn và phản ứng chậm.`],
+        ['sia', v.k > 0 ? `Báo cáo: theo k = ${v.k} chiếc gần nhất nên không phụ thuộc phạm vi, luôn là ${v.k} chiếc. Nếu dùng khoảng cách ${f(v.R, 1)} m thì sẽ là ${f(metric, 1)} chiếc.` : `Báo cáo: mật độ ${f(dens * 100, 3)} chiếc/100 m² × π × ${f(v.R, 1)}² = ${f(metric, 1)} chiếc.`],
+        ['fly', ok ? 'Đã căn chỉnh xong rồi đấy. Nhưng trong cảnh kết thúc show, nếu đội hình mở rộng phạm vi gấp đôi thì sao? Thử tăng cạnh phạm vi xem.' : 'Vậy cứ tăng bán kính đến cùng là được chứ?'],
+        ['bot', 'Nếu mọi drone đều liên lạc với mọi drone thì chính xác nhất! ' + big(pairs) + 'Hơn cả cặp thì vẫn ổn chứ!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Căn chỉnh để đội hình không đứt', s: `Có từ ${NEED} hàng xóm trở lên theo khoảng cách (k = 0), trong giới hạn vô tuyến`, check: (v, r, st) => { if (r.ok && !r.topo && !st.m1) st.m1 = { ...v }; return r.ok && !r.topo; } },
+    { t: 'Quan sát bẫy: khi mở rộng phạm vi gấp đôi', s: 'Sau khi căn chỉnh, giữ nguyên bán kính và mở rộng phạm vi show ít nhất gấp đôi, để thấy hàng xóm theo khoảng cách giảm còn 1/4 và đội hình đứt',
+      check: (v, r, st) => !!st.m1 && !r.topo && v.R === st.m1.R && v.L >= 2 * st.m1.L - 1e-9 && r.nb < NEED },
+    { t: 'Khi điều kiện thay đổi: làm lại trên phạm vi rộng', s: 'Với phạm vi show gấp đôi hoặc hơn so với lúc căn chỉnh, hãy căn chỉnh lại số hàng xóm (bằng cách bất kỳ)',
+      check: (v, r, st) => !!st.m1 && v.L >= 2 * st.m1.L - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ② 게임 군중 스튜디오 (2장·4장·5장) ────────────────────
+const DMIN = 0.8, DMAX = 1.2, NEAR = 0.4;
+const CROWD = {
+  id: 'crowd', title: '② Studio đám đông game', learn: [['../ch05.html', 'Ch5 Tổng ba lực'], ['../ch02.html', 'Ch2 Tách ra'], ['../ch04.html', 'Ch4 Tụ lại']],
+  situation: `Trong cảnh quảng trường, hàng trăm nhân vật đi thành đám. Lực tách ra là w_S ÷ d, lực tụ lại là w_C × d, nên đám ổn định ở khoảng cách d* = √(w_S ÷ w_C) khi hai lực bằng nhau. Nếu khoảng cách hẹp hơn ${DMIN} m thì vai chạm nhau, nếu rộng hơn ${DMAX} m thì không còn giống đám. Và khi hai nhân vật tiến sát đến ${NEAR} m, nếu lực tách ra lớn hơn lực tối đa thì bị cắt (Ch5) và lún vào nhau. Hiện các nhân vật đang chồng lên nhau. Hãy chọn hai trọng số.`,
+  env: [{ k: 'F', label: 'Lực tối đa (giới hạn động cơ)', min: 1, max: 10, step: 0.1, v: 6, d: 1 },
+        { k: 'chars', label: 'Số nhân vật', min: 50, max: 1000, step: 50, v: 300, d: 0 }],
+  dec: [{ k: 'wS', label: 'Trọng số tách ra w_S', min: 0.05, max: 4, step: 0.05, v: 0.3, d: 2 },
+        { k: 'wC', label: 'Trọng số tụ lại w_C', min: 0.1, max: 4, step: 0.05, v: 1, d: 2 }],
+  compute(v) {
+    const ds = Math.sqrt(v.wS / v.wC), push = v.wS / NEAR, clip = push > v.F, ok = ds >= DMIN && ds <= DMAX && !clip;
+    const xs = [], sep = [], coh = []; for (let d = 0.2; d <= 2.5; d += 0.05) { xs.push(d); sep.push(v.wS / d); coh.push(v.wC * d); }
+    const wx = [], wy = []; for (let w = 0.05; w <= 4; w += 0.05) { wx.push(w); wy.push(Math.sqrt(w / v.wC)); }
+    return {
+      res: { ds, clip, ok, push },
+      cards: [
+        { l: `Khoảng cách ổn định d* (${DMIN}~${DMAX} m)`, v: f(ds, 2) + ' m', good: ds >= DMIN && ds <= DMAX },
+        { l: `Lực tách ra ở ${NEAR} m (tối đa ${f(v.F, 1)})`, v: f(push, 2), good: !clip },
+        { l: 'Lực có bị cắt (Ch5)', v: clip ? 'Bị cắt → lún vào nhau' : 'Không bị cắt', good: !clip },
+        { l: 'Số cặp nếu so sánh tất cả (Ch7)', v: big(v.chars * (v.chars - 1) / 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e2577f', y: sep }, { c: '#2e9d6a', y: coh }], xmin: 0.2, xmax: 2.5, ymin: 0, ymax: 10, bands: [[DMIN, DMAX, '#2f7fb8']],
+        vlines: [{ x: NEAR, c: '#e0952f', t: 'Sát nhau' }], marks: [{ x: ds, y: v.wC * ds, c: '#1b2430', t: 'd*' }], xlabel: 'Khoảng cách d (m)', ylabel: 'Hồng = lực tách ra w_S ÷ d, xanh lá = lực tụ lại w_C × d' }),
+      g1c: `Cấu trúc: điểm giao của hai đường cong là khoảng cách cân bằng d*. Nó phải nằm trong dải xanh (${DMIN}~${DMAX} m).`,
+      g2: chart({ xs: wx, series: [{ c: '#2f7fb8', y: wy }], xmin: 0.05, xmax: 4, ymin: 0, ymax: 3, bands: [], vlines: [{ x: v.F * NEAR, c: '#e2577f', t: 'Lớn hơn thì bị cắt' }],
+        marks: [{ x: v.wS, y: ds, c: '#e2577f', t: 'Lựa chọn của tôi' }], xlabel: 'Trọng số tách ra w_S', ylabel: `Khoảng cách d* (khi trọng số gom là ${f(v.wC, 2)})` }),
+      g2c: `Kết quả: khoảng cách do 'tỉ lệ' giữa hai trọng số quyết định, còn việc bị cắt do 'độ lớn' của trọng số đẩy ra xa quyết định. Khi w_S vượt ${f(v.F * NEAR, 2)} thì bị cắt.`,
+      talk: [
+        ['doctor', ok ? `Khoảng cách ${f(ds, 2)} m, dù sát nhau lực cũng không bị cắt. Đây là đám đông tự nhiên.` : clip ? `Khoảng cách là ${f(ds, 2)} m, nhưng khi sát nhau lực ${f(push, 2)} bị cắt ở ngưỡng ${f(v.F, 1)}. Chúng len vào nhau.` : ds < DMIN ? `Khoảng cách ${f(ds, 2)} m quá hẹp, vai chạm nhau. Thử tăng tỉ lệ đẩy ra xa.` : `Khoảng cách ${f(ds, 2)} m quá rộng, nhìn không ra một đàn.`],
+        ['haru', `Báo cáo: d* = √(${f(v.wS, 2)} ÷ ${f(v.wC, 2)}) = ${f(ds, 3)} m, và tại ${NEAR} m thì ${f(v.wS, 2)} ÷ ${NEAR} = ${f(push, 2)}.`],
+        ['fly', ok ? 'Tốt. Nếu nhân đôi cả hai trọng số thì khoảng cách là bao nhiêu? Thử tăng cả hai.' : 'Vậy cứ đẩy ra xa thật mạnh là xong chứ?'],
+        ['bot', 'Cùng tỉ lệ thì kết quả cũng như nhau! Trọng số lớn thì phản ứng nhanh hơn!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Tạo đám đông không chồng lên nhau', s: `Khoảng cách ${DMIN}~${DMAX} m, dù sát nhau lực cũng không bị cắt`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Quan sát bẫy: tỉ lệ giữ nguyên nhưng độ lớn mới là vấn đề', s: 'Sau khi khớp, giữ nguyên tỉ lệ hai trọng số (±5%) rồi tăng cả hai, để thấy khoảng cách không đổi nhưng lực bị cắt',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.wS / v.wC - st.m1.wS / st.m1.wC) <= 0.05 * st.m1.wS / st.m1.wC && v.wS > st.m1.wS && r.clip },
+    { t: 'Khi điều kiện thay đổi: thử lại với động cơ yếu hơn', s: 'Hạ lực tối đa xuống không quá một nửa mức ban đầu rồi khớp lại',
+      check: (v, r, st) => !!st.m1 && v.F <= st.m1.F / 2 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 야생 조류 관측소 (6장·3장) ────────────────────────
+// 6장 빅섹 모형(300마리) 결과를 이은 질서 지표 φ(η)
+const ETA = [0, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.3], PHI = [1, 0.99, 0.90, 0.72, 0.50, 0.16, 0.06, 0.05];
+const phiOf = e => { for (let i = 1; i < ETA.length; i++) if (e <= ETA[i]) return PHI[i - 1] + (PHI[i] - PHI[i - 1]) * (e - ETA[i - 1]) / (ETA[i] - ETA[i - 1]); return 0.05; };
+const MAXT = 300, PER = 2;
+const WATCH = {
+  id: 'watch', title: '③ Trạm quan sát chim hoang dã', learn: [['../ch06.html', 'Chỉ số trật tự ở chương 6'], ['../ch03.html', 'Khớp ở chương 3']],
+  situation: `Mỗi chiều, đàn sáo đá tụ về trên ruộng lau. Trạm quan sát dùng camera bám theo hướng bay của vài con chim để đo chỉ số trật tự φ, và khi φ vượt ngưỡng báo động thì gửi thông báo 'bắt đầu bay đàn'. Bám theo một con chim mất ${PER} giây, và mỗi lần đo không được quá ${MAXT} giây (5 phút). Ngay cả đàn bay lung tung, chỉ cần nhìn vài con cũng có thể tình cờ thấy φ cao (cỡ 1.73 ÷ √n), nên nếu ngưỡng thấp hơn mức đó sẽ báo động giả. Hiện giờ báo động giả đang dồn dập. Hãy chọn số con chim bám theo và ngưỡng báo động.`,
+  env: [{ k: 'eta', label: 'Độ rung η hôm nay (gió·nhiễu)', min: 0, max: 6, step: 0.1, v: 2.5, d: 1 }],
+  dec: [{ k: 'n', label: 'Số con chim bám theo n', min: 3, max: 300, step: 1, v: 6, d: 0 },
+        { k: 'th', label: 'Ngưỡng báo động (φ từ giá trị này trở lên thì báo)', min: 0.05, max: 1, step: 0.01, v: 0.5, d: 2 }],
+  compute(v) {
+    const phi = phiOf(v.eta), noise = 1.73 / Math.sqrt(v.n), t = v.n * PER;
+    const detect = phi >= v.th, falseA = noise >= v.th, ok = detect && !falseA && t <= MAXT;
+    const ex = [], ey = []; for (let e = 0; e <= 6; e += 0.1) { ex.push(e); ey.push(phiOf(e)); }
+    const nx = [], ny = []; for (let n = 3; n <= 300; n += 3) { nx.push(n); ny.push(1.73 / Math.sqrt(n)); }
+    return {
+      res: { phi, noise, ok, detect, falseA, t },
+      cards: [
+        { l: `φ của đàn hôm nay (từ ngưỡng ${f(v.th, 2)} trở lên là bắt được)`, v: f(phi, 2), good: detect },
+        { l: 'φ ngẫu nhiên khi bay lung tung (phải thấp hơn ngưỡng)', v: f(noise, 2), good: !falseA },
+        { l: `Thời gian đo (không quá ${MAXT} giây)`, v: t + 'G', good: t <= MAXT },
+        { l: 'Phán quyết', v: ok ? 'Báo đúng bay đàn' : falseA ? 'Nguy cơ báo động giả' : !detect ? 'Bỏ lỡ bay đàn' : 'Quá thời gian', good: ok },
+      ],
+      g1: chart({ xs: ex, series: [{ c: '#2f7fb8', y: ey }, { c: '#e2577f', y: ex.map(() => v.th) }], xmin: 0, xmax: 6, ymin: 0, ymax: 1.05, vlines: [{ x: v.eta, c: '#1b2430', t: 'Hôm nay' }],
+        marks: [{ x: v.eta, y: phi, c: '#1b2430' }], xlabel: 'Độ rung η', ylabel: 'Xanh dương = φ của đàn (chương 6), hồng = ngưỡng báo động' }),
+      g1c: `Cấu trúc: khi độ rung vượt 3~4, φ giảm đột ngột. Ngưỡng (hồng) phải nằm dưới đường xanh thì mới bắt được bay đàn.`,
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ny }, { c: '#e2577f', y: nx.map(() => v.th) }], xmin: 3, xmax: 300, ymin: 0, ymax: 1.05, vlines: [{ x: MAXT / PER, c: '#2e9d6a', t: 'Giới hạn thời gian' }],
+        marks: [{ x: v.n, y: noise, c: '#e0952f', t: 'Lựa chọn của tôi' }], xlabel: 'Số con chim bám theo n', ylabel: 'Cam = φ ngẫu nhiên khi bay lung tung 1.73 ÷ √n' }),
+      g2c: `Kết quả: nếu tăng số chim bám theo gấp bốn, φ ngẫu nhiên giảm còn một nửa. Để hạ xuống dưới ngưỡng ${f(v.th, 2)} cần n ≥ ${Math.ceil((1.73 / v.th) ** 2)} con.`,
+      talk: [
+        ['doctor', ok ? `φ hôm nay ${f(phi, 2)} vượt ngưỡng ${f(v.th, 2)}, và ngưỡng cao hơn φ ngẫu nhiên ${f(noise, 2)}. Đây là báo động đáng tin.` : falseA ? `Chỉ nhìn ${v.n} con thì đàn bay lung tung cũng cho φ tới ${f(noise, 2)}. Với ngưỡng ${f(v.th, 2)} sẽ báo động giả.` : !detect ? `φ của đàn hôm nay là ${f(phi, 2)}, thấp hơn ngưỡng ${f(v.th, 2)}. Bỏ lỡ bay đàn.` : `${t} giây vượt giới hạn ${MAXT} giây.`],
+        ['moa', `Nói đơn giản: nếu chỉ hỏi ${v.n} con 'bay về hướng nào?' thì có thể tình cờ được nhiều đáp án giống nhau. 1.73 ÷ √${v.n} = ${f(noise, 2)}.`],
+        ['fly', ok ? 'Khi gió mạnh hơn (η 4), báo động có còn đúng không? Thử tăng độ rung.' : 'Chỉ nhìn năm con thì nhanh và tốt chứ?'],
+        ['bot', 'Hễ φ vượt 0.5 là chắc chắn bay đàn! Số con không quan trọng!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Báo bay đàn không có báo động giả', s: `Bắt được đàn hôm nay (φ ≥ ngưỡng), φ khi bay lung tung phải thấp hơn ngưỡng, trong ${MAXT} giây`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Quan sát bẫy: chỉ nhìn vài con', s: 'Sau khi khớp, giữ nguyên ngưỡng và giảm số chim bám theo, để thấy nguy cơ báo động giả xuất hiện',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.th - st.m1.th) < 1e-9 && v.n < st.m1.n && r.falseA },
+    { t: 'Khi điều kiện thay đổi: thử lại khi gió mạnh', s: 'Tăng độ rung η lên từ 3.5 trở lên rồi khớp lại',
+      check: (v, r, st) => !!st.m1 && v.eta >= 3.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { drone: DRONE, crowd: CROWD, watch: WATCH };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || DRONE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Điều kiện môi trường (xanh lá)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Quyết định của tôi (xanh dương)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Nhiệm vụ</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Xem lại chỗ đã học: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Phán quyết bắt đầu khi bạn trực tiếp di chuyển các giá trị.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'drone'); const S = SCENES[id] || DRONE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

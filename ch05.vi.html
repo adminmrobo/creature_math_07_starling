@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 5 Hợp ba lực thành một — tổng vectơ và giới hạn độ lớn · Phòng thí nghiệm toán chim sáo</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Nhân trọng số rồi cộng các mũi tên tách ra, căn chỉnh, tụ lại; nếu quá lớn thì cắt bớt để thành một lực duy nhất.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 5 Gộp ba lực thành một — tổng vectơ và giới hạn độ lớn">
+<meta property="og:description" content="Nhân trọng số rồi cộng các mũi tên tách ra, căn chỉnh, tụ lại; nếu quá lớn thì cắt bớt để thành một lực duy nhất.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "세 힘을 하나로 — 벡터의 합과 크기 제한", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["벡터 합", "크기 제한", "조향 행동"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 5 Hợp ba lực thành một — tổng vectơ và giới hạn độ lớn · Phòng thí nghiệm toán chim sáo">
+<meta name="dc.title" content="Chương 5 Hợp ba lực thành một — tổng vectơ và giới hạn độ lớn · Phòng thí nghiệm toán chim sáo">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán chim sáo · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Tìm hàng xóm</a><a href="ch02.html">2 Tách ra</a><a href="ch03.html">3 Căn chỉnh</a><a href="ch04.html">4 Tụ lại</a><a href="ch05.html" class=on>5 Hợp ba lực</a><a href="ch06.html">6 Chỉ số trật tự</a><a href="ch07.html">7 Bảy hàng xóm</a><a href="practice/">Bài luyện cuối chương</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán chim sáo · Chương 5</div>
+<h1>Hợp ba lực thành một — tổng vectơ và giới hạn độ lớn</h1>
+<figure class="hero"><img src="img/scene_02_haru_three_rules.webp" alt="Hạ ngồi trên chiếu cỏ và chỉ lên bầu trời, nơi bảy con chim sáo robot đang bay theo một hàng hơi cong, cùng hướng và cách đều nhau. Không va vào nhau, cùng hướng, và không rời hàng." width="1200" height="675"><figcaption>Hạ ngồi trên chiếu cỏ và chỉ lên bầu trời, nơi bảy con chim sáo robot đang bay theo một hàng hơi cong, cùng hướng và cách đều nhau. Không va vào nhau, cùng hướng, và không rời hàng.</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Làm gì:</b> Nhân trọng số rồi cộng các mũi tên tách ra, căn chỉnh, tụ lại; nếu quá lớn thì cắt bớt để thành một lực duy nhất.</li><li><b>Vì sao quan trọng:</b> Tỉ lệ giữa ba quy tắc quyết định tính cách của đàn. Và nếu không có giới hạn độ lớn thì đàn sẽ hoặc hỗn loạn hoặc đứng yên.</li><li><b>Ngoài hiện trường:</b> Trong điều khiển tay máy và máy bay không người lái, việc gộp nhiều mục tiêu thành một lệnh; "hành vi lái" trong AI trò chơi; và cộng lực trong động cơ vật lý đều là tổng vectơ.</li></ol>
+  <p class="note">Bạn không cần biết code hay công thức. Code Python nằm trong hộp gấp ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ tổng"><span class="">1 Tìm hàng xóm</span><i>→</i><span class="">2 Tách ra</span><i>→</i><span class="">3 Căn chỉnh</span><i>→</i><span class="">4 Tụ lại</span><i>→</i><span class="on">5 Hợp ba lực</span><i>→</i><span class="">6 Chỉ số trật tự</span><i>→</i><span class="">7 Bảy hàng xóm</span></div>
+</div>
+<nav class="jump" aria-label="Lối tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Hạ à, tách ra chỉ về phía dưới bên trái, căn chỉnh chỉ về phía trên bên trái, tụ lại chỉ về bên phải. Chim nên bay về đâu?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Hạ</span>Không thể làm cả ba… cộng hết lại? Nhưng em không biết nên coi cái nào quan trọng hơn.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Vì vậy ta nhân trọng số rồi cộng. Và nếu lực cộng lại quá lớn thì cắt bớt.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống:</b> Mỗi con chim, mỗi thời điểm, đều có ba lực (tách ra, căn chỉnh, tụ lại), mà cánh chỉ có một nên chỉ tạo lực được theo một hướng.</p>
+      <p><b>Hạn chế của cách trước:</b> Nếu chỉ chọn một (ví dụ lực lớn nhất) thì đàn bị giật cục, còn nếu cộng thẳng thì khi có con hàng xóm rất gần, 1/d bùng nổ làm chim bị bật ra như dịch chuyển tức thời.</p>
+      <p><b>Lời giải:</b> Nhân trọng số rồi cộng thành vectơ, ví dụ a = 1.5·S + 1.0·A + 1.0·C. Nếu độ lớn vượt lực tối đa thì giữ nguyên hướng và chỉ cắt độ lớn; sau đó cộng vào vận tốc và giữ tốc độ trong khoảng tối thiểu đến tối đa.</p>
+      <div class="easy"><b>Nói dễ hiểu:</b> Giống như ba người bạn cùng kéo tay bạn mỗi người một hướng: bạn đi theo hướng tổng hợp của ba lực, nhưng chỉ bước đủ để không bị ngã.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý, người không thích công thức, sẽ hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Hạ</b> Cắt độ lớn nghĩa là gì ạ? Có làm hướng đổi không?</div></div>
+      <p class="school">Nhìn theo toán học phổ thông: nhân vectơ với số thực và cộng, độ dài vectơ (Pythagoras), vectơ đơn vị</p>
+      <div class="formula">a = w_S·S + w_A·A + w_C·C<br>Nếu |a| &gt; lực tối đa thì  a ← a × (lực tối đa ÷ |a|)<br>v ← v + a·Δt,   tốc độ |v| trong [tối thiểu, tối đa]</div>
+      <table class="parts"><tr><th>Mảnh</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>w_S, w_A, w_C</b></td><td>Trọng số của ba quy tắc. Mặc định trên sân chơi là 1.5, 1.0, 1.0</td></tr><tr><td><b>|a|</b></td><td>Độ dài mũi tên a = √(hoành độ² + tung độ²)</td></tr><tr><td><b>a × (tối đa ÷ |a|)</b></td><td>Cùng hướng, chỉ đưa độ dài về "tối đa". Hướng giữ nguyên</td></tr><tr><td><b>Δt</b></td><td>Thời gian một bước. Sân chơi dùng 1/30 giây</td></tr><tr><td><b>Khoảng tốc độ</b></td><td>Quá chậm thì rơi (chim không thể đứng yên để bay), quá nhanh thì va chạm. Mặc định 2.5~5</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>S = (−1, −0.5), A = (−1, 2), C = (3, 1) (kết quả chương 2·3·4)</li><li>a = 1.5 × (−1, −0.5) + (−1, 2) + (3, 1) = (−1.5 − 1 + 3, −0.75 + 2 + 1) = <b>(0.5, 2.25)</b></li><li>|a| = √(0.25 + 5.0625) = <b>2.305</b> → cắt về lực tối đa 1 thì (0.5, 2.25) ÷ 2.305 = <b>(0.217, 0.976)</b></li><li>v = (2, −1) + (0.217, 0.976) × 0.5 = (2.108, −0.512), tốc độ 2.170 → nâng lên tối thiểu 2.5 được <b>(2.429, −0.590)</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Hạ</b> Cắt là làm mũi tên ngắn lại như thước dây, nên hướng nó chỉ vẫn không đổi. Vì vậy chim không bị rẽ sang hướng lạ ạ.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bạn có thể dừng lại ở đây cũng được. Phép tính trên sẽ xuất hiện lại với đúng các giá trị đó trong bảng thí nghiệm và code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 290" role="img" aria-label="Hình vẽ: ba mũi tên lực (hồng là tách ra nhân 1.5, xanh là căn chỉnh, xanh lá là tụ lại) nối đuôi-đầu để cộng thành mũi tên tổng màu cam, phần vượt ra ngoài vòng tròn độ dài 1 được cắt đi">
+<defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<rect width="860" height="290" fill="#fff"/>
+<g transform="translate(260,240)">
+<circle r="50" fill="none" stroke="#c9d3dd" stroke-dasharray="4 4"/><text x="-90" y="40" font-size="12" fill="#5b6878">Lực tối đa 1</text>
+<line x1="0" y1="0" x2="-75" y2="37.5" stroke="#e2577f" stroke-width="3" marker-end="url(#m5)"/><text x="-150" y="54" font-size="13" fill="#e2577f">1.5 × tách ra</text>
+<line x1="-75" y1="37.5" x2="-125" y2="-62.5" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m5)"/><text x="-210" y="-30" font-size="13" fill="#2f7fb8">Khớp hướng</text>
+<line x1="-125" y1="-62.5" x2="25" y2="-112.5" stroke="#2f8f63" stroke-width="3" marker-end="url(#m5)"/><text x="-80" y="-110" font-size="13" fill="#2f8f63">Tụ về</text>
+<line x1="0" y1="0" x2="25" y2="-112.5" stroke="#e0952f" stroke-width="2" stroke-dasharray="5 4"/><text x="32" y="-112" font-size="13" fill="#e0952f">Tổng (0.5, 2.25), độ dài 2.305</text>
+<line x1="0" y1="0" x2="10.8" y2="-48.8" stroke="#e0952f" stroke-width="5" marker-end="url(#m5)"/><text x="18" y="-36" font-size="13" fill="#e0952f">Lực đã cắt (0.217, 0.976)</text>
+</g>
+<text x="520" y="90" font-size="15" fill="#1b2430">① Nhân trọng số rồi nối đuôi</text><text x="520" y="122" font-size="15" fill="#1b2430">② Nếu độ dài vượt 1</text><text x="540" y="146" font-size="15" fill="#1b2430">Giữ hướng, chỉ đưa độ dài về 1</text><text x="520" y="178" font-size="15" fill="#1b2430">③ Cộng vào vận tốc và giữ tốc độ 2.5~5</text>
+</svg><figcaption>Nối ba mũi tên lại sẽ thành tổng; nếu quá dài thì giữ hướng và chỉ rút ngắn độ dài.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thử thay đổi</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Bây giờ bật cả ba lực. Đổi ba trọng số thì tính cách của đàn thay đổi thế nào?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Không cần giới hạn! Lực càng lớn thì phản ứng càng nhanh mà!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Nhà nghiên cứu Ruồi giấm</span>Thử tắt "giới hạn độ lớn và tốc độ" đi. Đợi khoảng 10 giây xem.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Hạ</span>Khi tắt giới hạn thì chim chậm dần, gần như dừng lại. Vì căn chỉnh và tụ lại làm tốc độ bị mài mòn. Trong Python tốc độ trung bình 2.68 cũng rớt xuống 0.59 ạ.</div></div></div>
+  <div id="anim" data-hint="세 무게를 바꿔 보세요. 주황 새 한 마리의 힘을 분홍·파랑·초록 화살표와 그 합(주황)으로 보여 줍니다." data-alt="세 힘을 하나로 — 벡터의 합과 크기 제한 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wSep=1.5&wAli=1&wCoh=1">Thử đổi các giá trị này trên sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 5: câu hỏi, màn hình thí nghiệm, ba chú thích số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Khi đạp xe, bạn đồng thời nghĩ đến "giữ khoảng cách với xe trước", "đi theo dòng" và "đi cùng nhóm" rồi xoay ghi đông từng chút một. Không bẻ lái thật mạnh một lần chính là giới hạn độ lớn.</p></div><div><h3>Ngoài thực tế</h3><p>Các hành vi lái (steering behaviors) trong AI trò chơi cộng lực đuổi theo, né tránh, đi theo với trọng số rồi cắt bớt; máy bay không người lái và robot cắt lệnh trong phạm vi lực đẩy tối đa của động cơ. Động cơ vật lý cộng mọi lực tác dụng lên một vật thành vectơ.</p></div></div>
+  <div class="limit"><h3>Giới hạn của phương pháp này — ở đây chúng ta xem đơn giản hóa</h3><p>Trọng số 1.5, 1.0, 1.0 chỉ là giá trị được chọn cho đẹp, không phải số đo từ chim thật. Chim thật vỗ cánh, lượn, và đổi cả độ cao lên xuống. Cách cộng lực đơn giản mỗi 1/30 giây (phương pháp Euler) cũng sẽ tích tụ sai số nếu bước quá lớn.</p><p class="kicker" style="margin:10px 0 0">Đọc thêm: <a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">Từ điển toán cho AI chương 03 · Phép toán vectơ — cộng, tích vô hướng, độ dài, góc</a> · <a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">Bản đồ 3D tối ưu ③ Đồng ruộng mũi tên — đọc ∇ trong không gian</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép nguyên phép tính của chương này. Đã kèm theo kết quả và hình vẽ chạy thực tế.</p>
+  <details class="fold"><summary>Xem bằng mã Python trong giáo án (không cần biết cũng được) <span class="sub">python/ch05_steer.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>a = wS * S + wA * A + wC * C</code></td><td>Tổng vectơ đã nhân trọng số</td></tr><tr><td><code>v * (mx / L) if L &gt; mx else v</code></td><td>Cắt độ lớn: giữ nguyên hướng</td></tr><tr><td><code>min(hi, max(lo, L)) / L</code></td><td>Đưa tốc độ vào khoảng [tối thiểu, tối đa]</td></tr></table>
+    <pre class="code"><code># Chương 5 Tổng ba lực — nhân trọng số rồi cộng (tổng vector), cắt độ lớn, giữ tốc độ trong khoảng
+# Chạy: python ch05_steer.py  →  ch05_steer.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (ngang, dọc) cho dễ đọc
+
+def limit(v, mx):
+    L = np.linalg.norm(v); return v * (mx / L) if L &gt; mx else v
+def clamp_speed(v, lo, hi):
+    L = np.linalg.norm(v); return v * (min(hi, max(lo, L)) / L)
+
+S, A, C = np.array([-1.0, -0.5]), np.array([-1.0, 2.0]), np.array([3.0, 1.0])   # kết quả từ chương 2·3·4
+wS, wA, wC = 1.5, 1.0, 1.0
+a = wS * S + wA * A + wC * C
+print(f&quot;a = {wS}×{T2(S)} + {wA}×{T2(A)} + {wC}×{T2(C)} = {T2(a)}&quot;)
+print(f&quot;Độ lớn |a| = √({a[0]}² + {a[1]}²) = {np.linalg.norm(a):.3f}&quot;)
+al = limit(a, 1.0)
+print(f&quot;Cắt về lực tối đa 1 → ({al[0]:.3f}, {al[1]:.3f})  hướng giữ nguyên, chỉ độ lớn thành 1&quot;)
+v = np.array([2.0, -1.0]); dt = 0.5
+v2 = v + al * dt
+print(f&quot;Vận tốc mới = {T2(v)} + a × {dt} = ({v2[0]:.3f}, {v2[1]:.3f}), tốc độ {np.linalg.norm(v2):.3f}&quot;)
+v3 = clamp_speed(v2, 2.5, 5.0)
+print(f&quot;Giữ tốc độ trong khoảng 2.5~5 → ({v3[0]:.3f}, {v3[1]:.3f}), tốc độ {np.linalg.norm(v3):.3f}&quot;)
+
+# 120 con boid trong 10 giây: tốc độ trung bình khi có và không có giới hạn tốc độ
+rng = np.random.default_rng(5)
+def boids(limit_on=True, N=120, L=30.0, T=10.0, dt=0.05):
+    p = rng.uniform(0, L, (N, 2)); th = rng.uniform(-np.pi, np.pi, N); v = 3.5 * np.c_[np.cos(th), np.sin(th)]
+    speeds = []
+    for _ in range(int(T / dt)):
+        d = p[:, None, :] - p[None, :, :]; d -= L * np.round(d / L)
+        d2 = (d ** 2).sum(2) + np.eye(N) * 1e9; nb = d2 &lt; 2.4 ** 2; cnt = np.maximum(nb.sum(1, keepdims=True), 1)
+        sep = ((d / d2[..., None]) * (d2 &lt; 0.81)[..., None]).sum(1)
+        ali = (nb.astype(float) @ v) / cnt - v * (nb.sum(1, keepdims=True) &gt; 0)
+        coh = -(d * nb[..., None]).sum(1) / cnt
+        acc = 1.5 * sep + 1.0 * ali + 1.0 * coh
+        if limit_on:
+            n = np.linalg.norm(acc, axis=1, keepdims=True); acc = np.where(n &gt; 6, acc * 6 / np.maximum(n, 1e-9), acc)
+        v = v + acc * dt
+        if limit_on:
+            s = np.linalg.norm(v, axis=1, keepdims=True); v = v * np.clip(s, 2.5, 5.0) / np.maximum(s, 1e-9)
+        p = (p + v * dt) % L
+        speeds.append(np.linalg.norm(v, axis=1).mean())
+    return np.array(speeds)
+s1 = boids(True); rng = np.random.default_rng(5); s2 = boids(False)
+print(f&quot;Sau 10 giây, tốc độ trung bình: có giới hạn {s1[-1]:.2f}, không giới hạn {s2[-1]:.2f}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.2), dpi=110)
+ax = axs[0]
+for vec, col, lab in [(wS * S, &quot;#e2577f&quot;, &quot;1.5 x separation&quot;), (wA * A, &quot;#2f7fb8&quot;, &quot;alignment&quot;), (wC * C, &quot;#2f8f63&quot;, &quot;cohesion&quot;)]:
+    ax.arrow(0, 0, *vec, width=0.04, color=col, length_includes_head=True, label=lab)
+ax.arrow(0, 0, *a, width=0.07, color=&quot;#e0952f&quot;, length_includes_head=True, label=&quot;sum a&quot;)
+ax.set_xlim(-3, 3.5); ax.set_ylim(-1.5, 3); ax.set_aspect(&quot;equal&quot;); ax.legend(loc=&quot;lower right&quot;); ax.set_title(&quot;Weighted vector sum&quot;)
+axs[1].plot(np.arange(len(s1)) * 0.05, s1, label=&quot;with limits&quot;, color=&quot;#2f7fb8&quot;); axs[1].plot(np.arange(len(s2)) * 0.05, s2, label=&quot;no limits&quot;, color=&quot;#e2577f&quot;)
+axs[1].set_xlabel(&quot;time (s)&quot;); axs[1].set_ylabel(&quot;mean speed&quot;); axs[1].legend(); axs[1].set_title(&quot;Speed with and without limits&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_steer.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">a = 1.5×(-1, -0.5) + 1.0×(-1, 2) + 1.0×(3, 1) = (0.5, 2.25)
+Độ lớn |a| = √(0.5² + 2.25²) = 2.305
+Cắt về lực tối đa 1 → (0.217, 0.976)  giữ nguyên hướng, chỉ độ lớn = 1
+Vận tốc mới = (2, -1) + a × 0.5 = (2.108, -0.512), tốc độ 2.170
+Đưa tốc độ về khoảng 2.5~5 → (2.429, -0.590), tốc độ 2.500
+Sau 10 giây, tốc độ trung bình: có giới hạn 2.68, không giới hạn 0.59</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch05_steer.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch05_steer.webp" alt="Ba lực thành một — tổng vectơ và giới hạn độ lớn | Đồ thị kết quả chạy Python" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch05_steer.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nếu muốn AI viết code này thì sao</h2>
+  <div class="prompt"><h3>Prompt để AI tạo code</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết mã Python (numpy, matplotlib) tính "gộp ba lực" của boid.
+- S = (-1, -0.5), A = (-1, 2), C = (3, 1), trọng số 1.5, 1.0, 1.0: in tổng a và độ lớn của nó.
+- In giá trị a đã cắt độ lớn tối đa 1 (giữ nguyên hướng) đến chữ số thập phân thứ ba.
+- In vận tốc mới = (2, -1) + a đã cắt × 0.5, cùng tốc độ, và vận tốc đã đưa tốc độ về khoảng 2.5~5.
+- Seed 5, đặt 120 con trong không gian liền một cạnh 30, bán kính láng giềng 2.4, khoảng cách tách 0.9, a = 1.5S + A + C, dt = 0.05, chạy 10 giây.
+  (1) giới hạn lực tối đa 6 và tốc độ 2.5~5, (2) không giới hạn — chạy hai lần cùng seed, in tốc độ trung bình sau 10 giây của từng trường hợp.
+- Hình: bên trái ba lực và mũi tên tổng, bên phải hai đường tốc độ trung bình theo thời gian. Chữ trên đồ thị bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Góc phán đoán AI — hãy kiểm tra trước những điểm này trong code AI tạo ra</h3><ol><li>Khi cắt độ lớn, có cắt từng thành phần riêng (np.clip) không — làm vậy hướng sẽ bị đổi. Nếu ra (0.5, 1) thay vì (0.217, 0.976), hãy nghi ngờ.</li><li>Có nhân trọng số không, hay chỉ cộng thẳng — tổng sẽ là (1, 2.5) thay vì (0.5, 2.25).</li><li>Có quên cận dưới của tốc độ (tốc độ tối thiểu) không — nếu có giới hạn mà tốc độ trung bình vẫn rớt dưới 2.5, nghĩa là thiếu cận dưới.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các loại lỗi thường gặp khi viết loại mã này. Để kiểm tra thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. a ÷ |a| = (0.5, 2.25) ÷ 2.305 = (0.217, 0.976). 방향은 그대로, 길이만 1입니다." data-wrong="성분마다 1로 자르면 방향이 바뀌어요. 길이 2.305로 나눠 같은 방향의 길이 1 화살표를 만드세요."><b>Câu hỏi 1. Nếu cắt độ lớn của tổng a = (0.5, 2.25) về tối đa 1 thì được gì?</b><div class="opts"><button class="opt" data-ok="0">(0.5, 1)</button><button class="opt" data-ok="1">(0.217, 0.976)</button><button class="opt" data-ok="0">(1, 1)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (0.5, 2.25)를 성분마다 1로 자르면 (0.5, 1)이 되어 방향이 오른쪽으로 꺾입니다." data-wrong="(0.5, 2.25)와 (0.5, 1)이 같은 방향인지 비교해 보세요."><b>Câu hỏi 2. Nếu giới hạn độ lớn theo từng thành phần riêng (np.clip) thì vấn đề là gì?</b><div class="opts"><button class="opt" data-ok="1">Hướng bị đổi</button><button class="opt" data-ok="0">Tính toán chậm đi</button><button class="opt" data-ok="0">Không có vấn đề gì</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 제한이 없으면 맞추기·모이기가 속력을 깎아 평균 0.59까지 느려졌습니다." data-wrong="제한을 끈 실험에서 새들의 속력이 어떻게 됐는지 떠올려 보세요."><b>Câu hỏi 3. Vì sao đặt cận dưới cho tốc độ (2.5)?</b><div class="opts"><button class="opt" data-ok="1">Vì chim không thể đứng yên giữa không trung</button><button class="opt" data-ok="0">Vì màn hình sẽ chậm đi</button><button class="opt" data-ok="0">Để tăng chỉ số trật tự</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án cho giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Ba quy tắc hợp lại thành một lực, và đàn đã bắt đầu bay. Nhưng làm sao đo "bay tụ đàn tốt" bằng một con số? Chương sau ta sẽ đo trật tự.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← Chương trước</small>4 Tụ lại</a><a class="next" href="ch06.html"><small>Chương sau →</small>6 Chỉ số trật tự</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Tổng vectơ</dt><dd>Kết quả khi nối đuôi mũi tên này vào đầu mũi tên kia. Cộng theo từng hướng ngang và dọc</dd><dt>Giới hạn độ lớn</dt><dd>Giữ nguyên hướng, chỉ giảm độ dài xuống mức tối đa</dd><dt>Hành vi lái (steering)</dt><dd>Kỹ thuật trong game và robot: cộng nhiều lực mục tiêu theo trọng số để quyết định chuyển động</dd></dl>
+  <p class="kicker">Có thể tải toàn bộ khái niệm và quan hệ của mọi chương từ <a href="index.html#export">bộ tài liệu ở trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch05", "anchor": "#experiment", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch05", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/limit", "type": "Concept", "label": {"ko": "극한", "en": "Limit"}, "page": "ch05", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["ml", "fin", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다."}}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch05", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#python", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#experiment", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/limit", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/limit", "p": "lab:prerequisiteOf", "o": "lab:term/judgment", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/vector"},{"@id":"lab:concept/norm"},{"@id":"lab:method/s09-01"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#experiment","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/limit","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"극한","@language":"ko"},{"@value":"Limit","@language":"en"}],"skos:definition":[{"@value":"x를 어떤 값에 넣지 않고 다가가기만 해도 식의 값이 어디로 가는지 알 수 있는 개념이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"lab:prerequisiteOf":[{"@id":"lab:term/judgment"}]},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 5 Hợp ba lực thành một — tổng vectơ và giới hạn độ lớn · Phòng thí nghiệm toán chim sáo", "number": "05", "series": "Phòng thí nghiệm toán chim sáo · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector", "lab:concept/norm", "lab:method/s09-01", "lab:concept/mean", "lab:concept/prompt"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 5장 세 힘을 하나로 — 벡터의 합과 크기 제한 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["vi"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Biên soạn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Hình: GPT Image · Engine <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

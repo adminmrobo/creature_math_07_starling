@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后一章 · 实战练习场 · 椋鸟数学研究室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="无人机表演控制室、游戏群众工作室、野生鸟类观测站——在虚拟工作场所亲自运营椋鸟群数学的练习场">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="实战练习场 · 椋鸟数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录">
+  <a href="../index.html">首页</a><a href="../ch01.html">1 寻找邻居</a><a href="../ch02.html">2 分开</a><a href="../ch03.html">3 对齐</a><a href="../ch04.html">4 聚集</a><a href="../ch05.html">5 三力之和</a><a href="../ch06.html">6 序参量</a><a href="../ch07.html">7 七只邻居</a><a class="on" href="./">最后一章练习场</a><a href="../playground.html">游乐场</a>
+</nav>
+<div class="kicker">椋鸟数学研究室 · 最后一章</div>
+<h1>实战练习场 — 用椋鸟群数学经营工作场所</h1>
+<p class="lead">在三个虚拟工作场所中直接使用所学的计算。绿色框是不能更改的<b>环境条件</b>，蓝色框是你来决定的<b>决策</b>。任务只有在你亲自调整数值后才会判定。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#drone" data-tab="drone">① 无人机表演控制室</a>
+  <a href="#crowd" data-tab="crowd">② 游戏群众工作室</a>
+  <a href="#watch" data-tab="watch">③ 野生鸟类观测站</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三个场景共同提出的问题</h2>
+  <p>三处都确认了“只看一侧的数字就推动，另一侧会出问题”。无人机表演中，表演范围扩大后距离标准的邻居减少为 1/4，编队就断开了；群众工作室中，间距（比例）不变但力变大，触发了大小限制；观测站中，只看几只时乱飞的群体也会被误认为“群舞”。即使环境变化，也要确认结论是否成立，这种习惯在判断 AI 给出的数字时同样适用。</p>
+  <p class="relax">本练习场的数字仅为教学示例，不是实际无人机表演运营、游戏开发或鸟类调查的建议。模型按各章说明简化（均匀分布无人机的平均邻居数、分开 1/d 与聚集 d 相等的间距、将第6章 300 只 Vicsek 模型的结果衔接为序参量）。无序群体的序参量基准 1.73/√n 是随机方向下约 95% 落在其下的近似值。</p>
+</div>
+
+<footer class="foot">作者 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 记录仅保留在本页，不做保存。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['算盘宝', '../img/cast/jupanbot.png', 'bot'], fly: ['果蝇', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['哈鲁', '../img/cast/haru.png', ''], sia: ['西娅', '../img/cast/sia.png', ''], moa: ['茉雅', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '百万' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 图表"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 드론 쇼 관제실 (1장·7장) ──────────────────────
+const NEED = 6;
+const DRONE = {
+  id: 'drone', title: '① 无人机表演控制室', learn: [['../ch01.html', '第1章 寻找邻居'], ['../ch07.html', '第7章 七只邻居']],
+  situation: `在夜空无人机表演中，无人机只通过无线与“邻居无人机”对齐位置。要使编队不断开，每架无人机的邻居平均需达到 ${NEED} 架以上，而单台无线装置一次能收发的邻居数有上限。目前把 5 m 范围内的无人机视为邻居，但表演中编队总是断开。请选择确定邻居的方法。k 设为 0 时为“距离 R 之内”标准，1 以上时为“最近的 k 架”标准。`,
+  env: [{ k: 'N', label: '无人机数（架）', min: 100, max: 2000, step: 50, v: 500, d: 0 },
+        { k: 'L', label: '表演范围边长（m）', min: 50, max: 400, step: 10, v: 200, d: 0 },
+        { k: 'cap', label: '无线上限（邻居数）', min: 8, max: 30, step: 1, v: 15, d: 0 }],
+  dec: [{ k: 'R', label: '邻居半径 R（m，k = 0 时）', min: 1, max: 40, step: 0.5, v: 5, d: 1 },
+        { k: 'k', label: '最近的 k 架（0 为距离标准）', min: 0, max: 20, step: 1, v: 0, d: 0 }],
+  compute(v) {
+    const dens = v.N / (v.L * v.L), metric = dens * Math.PI * v.R * v.R, nb = v.k > 0 ? v.k : metric;
+    const msgs = v.N * nb, pairs = v.N * (v.N - 1) / 2, ok = nb >= NEED && nb <= v.cap;
+    const rx = [], ry = []; for (let r = 1; r <= 40; r += 0.5) { rx.push(r); ry.push(dens * Math.PI * r * r); }
+    const lx = [], lm = [], lt = []; for (let L = 50; L <= 400; L += 10) { lx.push(L); lm.push(v.N / (L * L) * Math.PI * v.R * v.R); lt.push(v.k > 0 ? v.k : NaN); }
+    return {
+      res: { nb, ok, metric, topo: v.k > 0 },
+      cards: [
+        { l: `每架无人机的邻居（${NEED} 架以上）`, v: f(nb, 1) + '架', good: nb >= NEED },
+        { l: `无线上限（${v.cap} 架以下）`, v: f(100 * nb / v.cap, 0) + '%', good: nb <= v.cap },
+        { l: '密度（架 / 100 m²）', v: f(dens * 100, 2), good: ok },
+        { l: '配对数）', v: big(msgs) + ' (' + big(pairs) + '收发次数（全部两两比较时）', good: ok },
+      ],
+      g1: chart({ xs: rx, series: [{ c: '#2f7fb8', y: ry }], xmin: 1, xmax: 40, ymin: 0, ymax: 40, bands: [], vlines: [{ x: Math.sqrt(NEED / (dens * Math.PI)), c: '#2e9d6a', t: `达到 ${NEED} 架的 R` }],
+        marks: v.k > 0 ? [] : [{ x: v.R, y: metric, c: '#1b2430', t: '我的选择' }], xlabel: '邻居半径 R（m）', ylabel: '距离标准的邻居数 = 密度 × πR²' }),
+      g1c: `结构：距离标准的邻居数与 R 的平方成正比。在当前密度下，R = ${f(Math.sqrt(NEED / (dens * Math.PI)), 1)} m 时为 ${NEED} 架。`,
+      g2: chart({ xs: lx, series: [{ c: '#e2577f', y: lm }, ...(v.k > 0 ? [{ c: '#2e9d6a', y: lt.map(() => v.k) }] : [])], xmin: 50, xmax: 400, ymin: 0, ymax: 40, vlines: [{ x: v.L, c: '#1b2430', t: '当前范围' }],
+        xlabel: '表演范围边长（m）', ylabel: '邻居数：粉色 = 距离 R 标准，绿色 = k 架标准' }),
+      g2c: `成果：范围变为两倍时面积变为四倍，因此距离标准的邻居减少为 1/4。k 架标准与范围无关，保持不变。`,
+      talk: [
+        ['doctor', ok ? `每架无人机有 ${f(nb, 1)} 个邻居，在 ${v.cap} 架上限之内。编队得以延续。` : nb < NEED ? `邻居只有 ${f(nb, 1)} 架，编队断开。试着增大半径或改用最近的 k 架。` : `邻居有 ${f(nb, 1)} 架，超过了 ${v.cap} 架的无线上限。信号拥堵，反应变慢。`],
+        ['sia', v.k > 0 ? `报告：按最近的 ${v.k} 架标准，与范围无关都是 ${v.k} 架。若按距离 ${f(v.R, 1)} m 标准则是 ${f(metric, 1)} 架。` : `报告：密度 ${f(dens * 100, 3)} 架/100 m² × π × ${f(v.R, 1)}² = ${f(metric, 1)} 架。`],
+        ['fly', ok ? '已经对齐了。那么表演结束时，编队要把范围扩大两倍会怎样？试着增大表演范围。' : '那直接把半径一直加大不就行了？'],
+        ['bot', '如果每架无人机都与所有无人机通信，最准确！' + big(pairs) + '几对而已，没问题！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '调整为不让编队断开', s: `按距离标准（k = 0）邻居 ${NEED} 架以上，且在无线上限之内`, check: (v, r, st) => { if (r.ok && !r.topo && !st.m1) st.m1 = { ...v }; return r.ok && !r.topo; } },
+    { t: '陷阱观察：范围扩大两倍时', s: '保持对齐后的半径不变，把表演范围扩大到两倍以上，观察距离标准的邻居减少到 1/4 以下而断开',
+      check: (v, r, st) => !!st.m1 && !r.topo && v.R === st.m1.R && v.L >= 2 * st.m1.L - 1e-9 && r.nb < NEED },
+    { t: '条件变化后：在大范围中重新', s: '表演范围保持为最初对齐时的两倍以上，重新调整邻居数（任意方法均可）',
+      check: (v, r, st) => !!st.m1 && v.L >= 2 * st.m1.L - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ② 게임 군중 스튜디오 (2장·4장·5장) ────────────────────
+const DMIN = 0.8, DMAX = 1.2, NEAR = 0.4;
+const CROWD = {
+  id: 'crowd', title: '② 游戏群众工作室', learn: [['../ch05.html', '第5章 三力之和'], ['../ch02.html', '第2章 分开'], ['../ch04.html', '第4章 聚集']],
+  situation: `广场场景中，数百个角色成群行走。分开的力为 w_S ÷ d，聚集的力为 w_C × d，因此两力相等的间距 d* = √(w_S ÷ w_C) 处群体会稳定下来。间距比 ${DMIN} m 更窄时肩膀会重叠，比 ${DMAX} m 更宽时就看不出是群体。而当两角色靠近到 ${NEAR} m 时，分开的力若超过最大力，就会被截断（第5章），角色会互相穿插。现在角色们在重叠。请确定两个权重。`,
+  env: [{ k: 'F', label: '最大力（引擎上限）', min: 1, max: 10, step: 0.1, v: 6, d: 1 },
+        { k: 'chars', label: '角色数', min: 50, max: 1000, step: 50, v: 300, d: 0 }],
+  dec: [{ k: 'wS', label: '分开权重 w_S', min: 0.05, max: 4, step: 0.05, v: 0.3, d: 2 },
+        { k: 'wC', label: '聚集权重 w_C', min: 0.1, max: 4, step: 0.05, v: 1, d: 2 }],
+  compute(v) {
+    const ds = Math.sqrt(v.wS / v.wC), push = v.wS / NEAR, clip = push > v.F, ok = ds >= DMIN && ds <= DMAX && !clip;
+    const xs = [], sep = [], coh = []; for (let d = 0.2; d <= 2.5; d += 0.05) { xs.push(d); sep.push(v.wS / d); coh.push(v.wC * d); }
+    const wx = [], wy = []; for (let w = 0.05; w <= 4; w += 0.05) { wx.push(w); wy.push(Math.sqrt(w / v.wC)); }
+    return {
+      res: { ds, clip, ok, push },
+      cards: [
+        { l: `稳定间距 d*（${DMIN}~${DMAX} m）`, v: f(ds, 2) + ' m', good: ds >= DMIN && ds <= DMAX },
+        { l: `${NEAR} m 处的分开力（最大 ${f(v.F, 1)}）`, v: f(push, 2), good: !clip },
+        { l: '力是否被截断（第5章）', v: clip ? '截断 → 穿插' : '不截断', good: !clip },
+        { l: '两两比较时的配对数（第7章）', v: big(v.chars * (v.chars - 1) / 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e2577f', y: sep }, { c: '#2e9d6a', y: coh }], xmin: 0.2, xmax: 2.5, ymin: 0, ymax: 10, bands: [[DMIN, DMAX, '#2f7fb8']],
+        vlines: [{ x: NEAR, c: '#e0952f', t: '紧贴' }], marks: [{ x: ds, y: v.wC * ds, c: '#1b2430', t: 'd*' }], xlabel: '间距 d（m）', ylabel: '粉色 = 分开 w_S ÷ d，绿色 = 聚集 w_C × d' }),
+      g1c: `结构：两条曲线相交处即为稳定间距 d*。须落在蓝色区间（${DMIN}~${DMAX} m）内。`,
+      g2: chart({ xs: wx, series: [{ c: '#2f7fb8', y: wy }], xmin: 0.05, xmax: 4, ymin: 0, ymax: 3, bands: [], vlines: [{ x: v.F * NEAR, c: '#e2577f', t: '超过则被截断' }],
+        marks: [{ x: v.wS, y: ds, c: '#e2577f', t: '我的选择' }], xlabel: '分开权重 w_S', ylabel: `稳定间距 d*（聚集权重为 ${f(v.wC, 2)} 时）` }),
+      g2c: `要点：间距由两个权重的“比例”决定，截断则由分离权重的“大小”决定。w_S 超过 ${f(v.F * NEAR, 2)} 就会被截断。`,
+      talk: [
+        ['doctor', ok ? `间距 ${f(ds, 2)} m，即使靠得很近，力也不会被截断。是自然的群体。` : clip ? `间距为 ${f(ds, 2)} m，但靠得很近时分离力 ${f(push, 2)} 在上限 ${f(v.F, 1)} 处被截断。彼此会相互穿插。` : ds < DMIN ? `间距 ${f(ds, 2)} m 太小，肩膀会重叠。试着提高分离比例。` : `间距 ${f(ds, 2)} m 太大，看不出是群体。`],
+        ['haru', `报告：d* = √(${f(v.wS, 2)} ÷ ${f(v.wC, 2)}) = ${f(ds, 3)} m，在 ${NEAR} m 处 ${f(v.wS, 2)} ÷ ${NEAR} = ${f(push, 2)}。`],
+        ['fly', ok ? '好。把两个权重都翻倍，间距会变成多少？两个都调高试试。' : '直接把分离力调得很大不就行了？'],
+        ['bot', '比例相同，结果就相同！权重设得越大，反应就越快！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '做出不重叠的群体', s: `间距 ${DMIN}~${DMAX} m，即使靠得很近力也不被截断`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '观察陷阱：比例相同，大小才是问题', s: '校准后保持两个权重的比例不变（±5%），同时把两者都调大，观察间距不变但力被截断的情况',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.wS / v.wC - st.m1.wS / st.m1.wC) <= 0.05 * st.m1.wS / st.m1.wC && v.wS > st.m1.wS && r.clip },
+    { t: '条件变化后：用较弱的引擎重新来', s: '把最大力降到最初校准值的一半以下，然后重新校准',
+      check: (v, r, st) => !!st.m1 && v.F <= st.m1.F / 2 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 야생 조류 관측소 (6장·3장) ────────────────────────
+// 6장 빅섹 모형(300마리) 결과를 이은 질서 지표 φ(η)
+const ETA = [0, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.3], PHI = [1, 0.99, 0.90, 0.72, 0.50, 0.16, 0.06, 0.05];
+const phiOf = e => { for (let i = 1; i < ETA.length; i++) if (e <= ETA[i]) return PHI[i - 1] + (PHI[i] - PHI[i - 1]) * (e - ETA[i - 1]) / (ETA[i] - ETA[i - 1]); return 0.05; };
+const MAXT = 300, PER = 2;
+const WATCH = {
+  id: 'watch', title: '③ 野生鸟类观测站', learn: [['../ch06.html', '第6章 秩序指标'], ['../ch03.html', '第3章 校准']],
+  situation: `每天傍晚，椋鸟都会聚集到芦苇地上方。观测站用摄像机追踪几只鸟的方向，测量秩序指标 φ，当 φ 超过警报阈值时发出“群舞开始”的通知。追踪一只鸟需要 ${PER} 秒，一次测量不能超过 ${MAXT} 秒（5 分钟）。即使是随意飞行的鸟群，只看几只也可能偶然出现较大的 φ（大约为 1.73 ÷ √n），如果阈值低于这个值，就会误报。现在误报很频繁。请设定要追踪的鸟的数量和警报阈值。`,
+  env: [{ k: 'eta', label: '今天的扰动 η（风、干扰）', min: 0, max: 6, step: 0.1, v: 2.5, d: 1 }],
+  dec: [{ k: 'n', label: '要追踪的鸟的数量 n', min: 3, max: 300, step: 1, v: 6, d: 0 },
+        { k: 'th', label: '警报阈值（φ 达到此值以上则通知）', min: 0.05, max: 1, step: 0.01, v: 0.5, d: 2 }],
+  compute(v) {
+    const phi = phiOf(v.eta), noise = 1.73 / Math.sqrt(v.n), t = v.n * PER;
+    const detect = phi >= v.th, falseA = noise >= v.th, ok = detect && !falseA && t <= MAXT;
+    const ex = [], ey = []; for (let e = 0; e <= 6; e += 0.1) { ex.push(e); ey.push(phiOf(e)); }
+    const nx = [], ny = []; for (let n = 3; n <= 300; n += 3) { nx.push(n); ny.push(1.73 / Math.sqrt(n)); }
+    return {
+      res: { phi, noise, ok, detect, falseA, t },
+      cards: [
+        { l: `今天鸟群的 φ（达到阈值 ${f(v.th, 2)} 以上即捕获）`, v: f(phi, 2), good: detect },
+        { l: '随机飞行时偶然的 φ（必须小于阈值）', v: f(noise, 2), good: !falseA },
+        { l: `测量时间（${MAXT} 秒以内）`, v: t + '果', good: t <= MAXT },
+        { l: '判定', v: ok ? '正确通知群舞' : falseA ? '误报风险' : !detect ? '错过群舞' : '超时', good: ok },
+      ],
+      g1: chart({ xs: ex, series: [{ c: '#2f7fb8', y: ey }, { c: '#e2577f', y: ex.map(() => v.th) }], xmin: 0, xmax: 6, ymin: 0, ymax: 1.05, vlines: [{ x: v.eta, c: '#1b2430', t: '今天' }],
+        marks: [{ x: v.eta, y: phi, c: '#1b2430' }], xlabel: '扰动 η', ylabel: '蓝色 = 鸟群的 φ（第6章），粉色 = 警报阈值' }),
+      g1c: `结构：扰动超过 3~4 时，φ 会急剧下降。阈值（粉色）必须位于蓝线下方，才能捕捉到群舞。`,
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ny }, { c: '#e2577f', y: nx.map(() => v.th) }], xmin: 3, xmax: 300, ymin: 0, ymax: 1.05, vlines: [{ x: MAXT / PER, c: '#2e9d6a', t: '时间上限' }],
+        marks: [{ x: v.n, y: noise, c: '#e0952f', t: '我的选择' }], xlabel: '要追踪的鸟的数量 n', ylabel: '橙色 = 随机飞行时偶然的 φ 1.73 ÷ √n' }),
+      g2c: `要点：把追踪的鸟增加到四倍，偶然的 φ 会减半。要使其低于阈值 ${f(v.th, 2)}，需要 n ≥ ${Math.ceil((1.73 / v.th) ** 2)} 只。`,
+      talk: [
+        ['doctor', ok ? `今天 φ ${f(phi, 2)} 超过阈值 ${f(v.th, 2)}，而阈值高于随机时的 ${f(noise, 2)}。这是可靠的通知。` : falseA ? `只看 ${v.n} 只时，随机飞行的鸟群 φ 可达 ${f(noise, 2)}。阈值 ${f(v.th, 2)} 会导致误报。` : !detect ? `今天鸟群的 φ 为 ${f(phi, 2)}，低于阈值 ${f(v.th, 2)}。会错过群舞。` : `${t} 秒超过了 ${MAXT} 秒的上限。`],
+        ['moa', `简单说，只问 ${v.n} 只鸟“往哪边飞？”，也可能偶然得到很多相同的答案。1.73 ÷ √${v.n} = ${f(noise, 2)}。`],
+        ['fly', ok ? '风大的日子（η 4）也能收到通知吗？把扰动调高试试。' : '只看五只鸟不是又快又好吗？'],
+        ['bot', 'φ 超过 0.5 就一定是群舞！鸟的数量无关紧要！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '不误报地通知群舞', s: `今天的鸟群被捕获（φ ≥ 阈值），随机飞行时的 φ 低于阈值，且在 ${MAXT} 秒以内`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '观察陷阱：只看几只鸟时', s: '校准后保持阈值不变，减少追踪的鸟数，观察误报风险的出现',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.th - st.m1.th) < 1e-9 && v.n < st.m1.n && r.falseA },
+    { t: '条件变化后：在大风日重新校准', s: '把扰动 η 提高到 3.5 以上，然后重新校准',
+      check: (v, r, st) => !!st.m1 && v.eta >= 3.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { drone: DRONE, crowd: CROWD, watch: WATCH };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || DRONE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>环境条件（绿色）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>我的决定（蓝色）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">任务</h2><ul class="missions" id="ms"></ul>
+  <p class="back">回到学习的地方：${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>直接移动数值后即开始判定。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'drone'); const S = SCENES[id] || DRONE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

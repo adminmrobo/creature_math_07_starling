@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最終章 · 実戦練習場 · ムクドリの数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="ドローンショー管制室、ゲーム群衆スタジオ、野鳥観測所 — ムクドリの群れの数学を仮想の事業所で直接運営してみる練習場">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="実戦練習場 · ムクドリの数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧">
+  <a href="../index.html">トップ</a><a href="../ch01.html">1 近所探し</a><a href="../ch02.html">2 離れる</a><a href="../ch03.html">3 揃える</a><a href="../ch04.html">4 集まる</a><a href="../ch05.html">5 三つの力の合計</a><a href="../ch06.html">6 秩序指標</a><a href="../ch07.html">7 七つの近所</a><a class="on" href="./">最終章 練習場</a><a href="../playground.html">プレイグラウンド</a>
+</nav>
+<div class="kicker">ムクドリの数学研究室 · 最終章</div>
+<h1>実戦練習場 — ムクドリの群れの数学で事業所を運営してみる</h1>
+<p class="lead">学んだ計算を仮想の事業所三か所で直接使ってみます。緑の箱は変えられない <b>環境条件</b>、青の箱は自分が決める <b>判断</b> です。ミッションは自分で値を動かした後にだけ判定します。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#drone" data-tab="drone">① ドローンショー管制室</a>
+  <a href="#crowd" data-tab="crowd">② ゲーム群衆スタジオ</a>
+  <a href="#watch" data-tab="watch">③ 野鳥観測所</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三つの場面が共に問うこと</h2>
+  <p>三か所とも「一つの数字だけ見て押すと、別のところで問題が起きる」ことを確かめました。ドローンショーでは、ショーの範囲が広がると距離基準の近所が 1/4 に減って編隊が切れ、群衆スタジオでは、間隔（比）はそのままなのに力が大きくなり大きさの制限に引っかかり、観測所では数羽しか見ないと勝手に飛ぶ群れも「群舞」に見えました。環境が変わっても結論が保たれるかを確かめる習慣は、AI が出した数字を判断するときにもそのまま使えます。</p>
+  <p class="relax">この練習場の数字は教育用の例です。実際のドローンショーの運営、ゲーム開発、鳥類調査の勧告ではありません。モデルは各章で述べたとおり単純にしてあります（一様に散らばったドローンの平均近所数、離れる 1/d と集まる d が等しくなる間隔、6章の300羽ビックセックモデルの結果をつないだ秩序指標）。ばらばらな群れの秩序指標の基準 1.73/√n は、ランダムな向きからおよそ 95% がその下に出る値を使った概算です。</p>
+</div>
+
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· (株)M-Robo 代表 · 記録はこのタブにだけ残り、保存されません。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['算盤ボット', '../img/cast/jupanbot.png', 'bot'], fly: ['ショウジョウバエ', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['ハル', '../img/cast/haru.png', ''], sia: ['シア', '../img/cast/sia.png', ''], moa: ['モア', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '百万' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} グラフ"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 드론 쇼 관제실 (1장·7장) ──────────────────────
+const NEED = 6;
+const DRONE = {
+  id: 'drone', title: '① ドローンショー管制室', learn: [['../ch01.html', '1章 近所探し'], ['../ch07.html', '7章 七つの近所']],
+  situation: `夜空のドローンショーで、ドローンごとに「近所のドローン」とだけ無線で位置を合わせます。編隊が切れないためには、ドローンごとの近所が平均 ${NEED} 機以上である必要があり、一つのドローンの無線機が一度にやりとりできる近所の数には上限があります。今は半径 5 m の中のドローンを近所と見ていますが、ショーの途中で編隊がしょっちゅう切れています。近所の決め方を選んでください。k を 0 にすると「距離 R の中」基準、1 以上なら「最も近い k 機」基準です。`,
+  env: [{ k: 'N', label: 'ドローンの数（機）', min: 100, max: 2000, step: 50, v: 500, d: 0 },
+        { k: 'L', label: 'ショー範囲の一辺（m）', min: 50, max: 400, step: 10, v: 200, d: 0 },
+        { k: 'cap', label: '無線の上限（近所の数）', min: 8, max: 30, step: 1, v: 15, d: 0 }],
+  dec: [{ k: 'R', label: '近所の半径 R（m、k = 0 のとき）', min: 1, max: 40, step: 0.5, v: 5, d: 1 },
+        { k: 'k', label: '最も近い k 機（0 なら距離基準）', min: 0, max: 20, step: 1, v: 0, d: 0 }],
+  compute(v) {
+    const dens = v.N / (v.L * v.L), metric = dens * Math.PI * v.R * v.R, nb = v.k > 0 ? v.k : metric;
+    const msgs = v.N * nb, pairs = v.N * (v.N - 1) / 2, ok = nb >= NEED && nb <= v.cap;
+    const rx = [], ry = []; for (let r = 1; r <= 40; r += 0.5) { rx.push(r); ry.push(dens * Math.PI * r * r); }
+    const lx = [], lm = [], lt = []; for (let L = 50; L <= 400; L += 10) { lx.push(L); lm.push(v.N / (L * L) * Math.PI * v.R * v.R); lt.push(v.k > 0 ? v.k : NaN); }
+    return {
+      res: { nb, ok, metric, topo: v.k > 0 },
+      cards: [
+        { l: `ドローンごとの近所（${NEED} 機以上）`, v: f(nb, 1) + '機', good: nb >= NEED },
+        { l: `無線の上限（${v.cap} 機以下）`, v: f(100 * nb / v.cap, 0) + '%', good: nb <= v.cap },
+        { l: '密度（機 / 100 m²）', v: f(dens * 100, 2), good: ok },
+        { l: 'やりとりの回数（全部比べると）', v: big(msgs) + ' (' + big(pairs) + '組)', good: ok },
+      ],
+      g1: chart({ xs: rx, series: [{ c: '#2f7fb8', y: ry }], xmin: 1, xmax: 40, ymin: 0, ymax: 40, bands: [], vlines: [{ x: Math.sqrt(NEED / (dens * Math.PI)), c: '#2e9d6a', t: `${NEED} 機になる R` }],
+        marks: v.k > 0 ? [] : [{ x: v.R, y: metric, c: '#1b2430', t: '自分の選択' }], xlabel: '近所の半径 R（m）', ylabel: '距離基準の近所の数 = 密度 × πR²' }),
+      g1c: `構造: 距離基準の近所の数は R の二乗に比例します。今の密度では R = ${f(Math.sqrt(NEED / (dens * Math.PI)), 1)} m のとき ${NEED} 機になります。`,
+      g2: chart({ xs: lx, series: [{ c: '#e2577f', y: lm }, ...(v.k > 0 ? [{ c: '#2e9d6a', y: lt.map(() => v.k) }] : [])], xmin: 50, xmax: 400, ymin: 0, ymax: 40, vlines: [{ x: v.L, c: '#1b2430', t: '今の範囲' }],
+        xlabel: 'ショー範囲の一辺（m）', ylabel: '近所の数: ピンク = 距離 R 基準、緑 = k 機基準' }),
+      g2c: `成果: 範囲が二倍になると面積は四倍なので、距離基準の近所は 1/4 に減ります。k 機基準は範囲に関係なくそのままです。`,
+      talk: [
+        ['doctor', ok ? `ドローンごとの近所は ${f(nb, 1)} 機、上限 ${v.cap} 機の中です。編隊がつながっています。` : nb < NEED ? `近所が ${f(nb, 1)} 機しかなく編隊が切れています。半径を広げるか、最も近い k 機を見るようにしてみてください。` : `近所が ${f(nb, 1)} 機で、無線の上限 ${v.cap} 機を超えました。信号が詰まって反応が遅れます。`],
+        ['sia', v.k > 0 ? `報告します。最も近い ${v.k} 機基準なので、範囲に関係なく ${v.k} 機です。距離 ${f(v.R, 1)} m 基準だったら ${f(metric, 1)} 機でした。` : `報告します。密度 ${f(dens * 100, 3)} 機/100 m² × π × ${f(v.R, 1)}² = ${f(metric, 1)} 機です。`],
+        ['fly', ok ? '合わせましたね。では、ショー終盤に編隊が範囲を二倍に広げたらどうでしょう？ ショー範囲を広げてみてください。' : '半径を限界まで大きくすればいいんじゃないの？'],
+        ['bot', 'すべてのドローンがすべてのドローンと通信すれば、いちばん正確です！ ' + big(pairs) + '組くらい、問題ありません！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '編隊が切れないように合わせる', s: `距離基準（k = 0）で近所 ${NEED} 機以上、無線の上限以下`, check: (v, r, st) => { if (r.ok && !r.topo && !st.m1) st.m1 = { ...v }; return r.ok && !r.topo; } },
+    { t: '罠の観察: 範囲を二倍に広げると', s: '合わせた後、半径はそのままにしてショー範囲を二倍以上に広げ、距離基準の近所が 1/4 以下に減って切れるのを見る',
+      check: (v, r, st) => !!st.m1 && !r.topo && v.R === st.m1.R && v.L >= 2 * st.m1.L - 1e-9 && r.nb < NEED },
+    { t: '条件が変わっても: 広い範囲で再び', s: 'ショー範囲を最初に合わせたときの二倍以上にしたまま、近所の数を合わせ直す（どの方法でもよい）',
+      check: (v, r, st) => !!st.m1 && v.L >= 2 * st.m1.L - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ② 게임 군중 스튜디오 (2장·4장·5장) ────────────────────
+const DMIN = 0.8, DMAX = 1.2, NEAR = 0.4;
+const CROWD = {
+  id: 'crowd', title: '② ゲーム群衆スタジオ', learn: [['../ch05.html', '5章 三つの力の合計'], ['../ch02.html', '2章 離れる'], ['../ch04.html', '4章 集まる']],
+  situation: `広場の場面で、キャラクター数百人が群れになって歩きます。離れる力は w_S ÷ d、集まる力は w_C × d なので、二つの力が等しくなる間隔 d* = √(w_S ÷ w_C) で群れが落ち着きます。間隔が ${DMIN} m より狭いと肩が重なって見え、${DMAX} m より広いと群れに見えません。また、二人のキャラクターが ${NEAR} m まで近づいたときの離れる力が最大の力を超えると切られて（5章）、互いにめり込みます。今はキャラクターが重なっています。二つの重みを決めてください。`,
+  env: [{ k: 'F', label: '最大の力（エンジンの上限）', min: 1, max: 10, step: 0.1, v: 6, d: 1 },
+        { k: 'chars', label: 'キャラクターの数', min: 50, max: 1000, step: 50, v: 300, d: 0 }],
+  dec: [{ k: 'wS', label: '離れる重み w_S', min: 0.05, max: 4, step: 0.05, v: 0.3, d: 2 },
+        { k: 'wC', label: '集まる重み w_C', min: 0.1, max: 4, step: 0.05, v: 1, d: 2 }],
+  compute(v) {
+    const ds = Math.sqrt(v.wS / v.wC), push = v.wS / NEAR, clip = push > v.F, ok = ds >= DMIN && ds <= DMAX && !clip;
+    const xs = [], sep = [], coh = []; for (let d = 0.2; d <= 2.5; d += 0.05) { xs.push(d); sep.push(v.wS / d); coh.push(v.wC * d); }
+    const wx = [], wy = []; for (let w = 0.05; w <= 4; w += 0.05) { wx.push(w); wy.push(Math.sqrt(w / v.wC)); }
+    return {
+      res: { ds, clip, ok, push },
+      cards: [
+        { l: `落ち着く間隔 d*（${DMIN}〜${DMAX} m）`, v: f(ds, 2) + ' m', good: ds >= DMIN && ds <= DMAX },
+        { l: `${NEAR} m での離れる力（最大 ${f(v.F, 1)}）`, v: f(push, 2), good: !clip },
+        { l: '力が切られるか（5章）', v: clip ? '切られる → めり込む' : '切られない', good: !clip },
+        { l: '全部比べると組の数（7章）', v: big(v.chars * (v.chars - 1) / 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e2577f', y: sep }, { c: '#2e9d6a', y: coh }], xmin: 0.2, xmax: 2.5, ymin: 0, ymax: 10, bands: [[DMIN, DMAX, '#2f7fb8']],
+        vlines: [{ x: NEAR, c: '#e0952f', t: 'ぴったり接近' }], marks: [{ x: ds, y: v.wC * ds, c: '#1b2430', t: 'd*' }], xlabel: '間隔 d（m）', ylabel: 'ピンク = 離れる w_S ÷ d、緑 = 集まる w_C × d' }),
+      g1c: `構造：2つの曲線が交わる場所が落ち着く間隔 d* です。青い帯（${DMIN}〜${DMAX} m）の中に入る必要があります。`,
+      g2: chart({ xs: wx, series: [{ c: '#2f7fb8', y: wy }], xmin: 0.05, xmax: 4, ymin: 0, ymax: 3, bands: [], vlines: [{ x: v.F * NEAR, c: '#e2577f', t: 'これより大きいと切れる' }],
+        marks: [{ x: v.wS, y: ds, c: '#e2577f', t: '自分の選択' }], xlabel: '離れる重み w_S', ylabel: `間隔 d*（まとまり重み ${f(v.wC, 2)} のとき）` }),
+      g2c: `成果：間隔は2つの重みの「比」で決まり、切れるかどうかは離れる重みの「大きさ」で決まります。w_S が ${f(v.F * NEAR, 2)} を超えると切れます。`,
+      talk: [
+        ['doctor', ok ? `間隔 ${f(ds, 2)} m。ぎりぎりまで寄っても力は切れません。自然な群れです。` : clip ? `間隔は ${f(ds, 2)} m ですが、近づくと力 ${f(push, 2)} が上限 ${f(v.F, 1)} で切れます。互いにめり込みます。` : ds < DMIN ? `間隔 ${f(ds, 2)} m は狭すぎて肩が重なります。離れる比率を上げてみてください。` : `間隔 ${f(ds, 2)} m は広すぎて群れに見えません。`],
+        ['haru', `報告します。d* = √(${f(v.wS, 2)} ÷ ${f(v.wC, 2)}) = ${f(ds, 3)} m、${NEAR} m で ${f(v.wS, 2)} ÷ ${NEAR} = ${f(push, 2)} です。`],
+        ['fly', ok ? 'いいですね。2つの重みを同じく2倍にすると間隔は？両方上げてみてください。' : '離れる力をただ極端に強くすればいいのでは？'],
+        ['bot', '比が同じなら結果も同じです！重みは大きくするほど反応が速くなります！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '重ならない群れを作る', s: `間隔 ${DMIN}〜${DMAX} m。ぎりぎりまで寄っても力が切れないように`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '罠の観察：比が同じでも大きさが問題', s: '合わせたあと、2つの重みの比はそのまま（±5%）で両方を大きくし、間隔は変わらないのに力が切れるのを見てください',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.wS / v.wC - st.m1.wS / st.m1.wC) <= 0.05 * st.m1.wS / st.m1.wC && v.wS > st.m1.wS && r.clip },
+    { t: '条件が変わっても：弱いエンジンでもう一度', s: '最大の力を最初に合わせたときの半分以下に下げて、もう一度合わせてください',
+      check: (v, r, st) => !!st.m1 && v.F <= st.m1.F / 2 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 야생 조류 관측소 (6장·3장) ────────────────────────
+// 6장 빅섹 모형(300마리) 결과를 이은 질서 지표 φ(η)
+const ETA = [0, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.3], PHI = [1, 0.99, 0.90, 0.72, 0.50, 0.16, 0.06, 0.05];
+const phiOf = e => { for (let i = 1; i < ETA.length; i++) if (e <= ETA[i]) return PHI[i - 1] + (PHI[i] - PHI[i - 1]) * (e - ETA[i - 1]) / (ETA[i] - ETA[i - 1]); return 0.05; };
+const MAXT = 300, PER = 2;
+const WATCH = {
+  id: 'watch', title: '③ 野鳥観測所', learn: [['../ch06.html', '6章 秩序指標'], ['../ch03.html', '3章 合わせる']],
+  situation: `夕方になると葦原の上にムクドリが集まります。観測所は数羽の向きをカメラで追って秩序指標 φ を測り、φ が警報基準を超えると「群舞開始」の通知を送ります。1羽を追うのに ${PER} 秒かかり、1回の測定に ${MAXT} 秒（5分）を超えてはいけません。ばらばらに飛ぶ群れでも数羽だけ見ると偶然 φ が大きく見えることがあり（およそ 1.73 ÷ √n まで）、基準がそれより低いと誤報が出ます。今は誤報が多い状態です。追う鳥の数と警報基準を決めてください。`,
+  env: [{ k: 'eta', label: '今日のゆらぎ η（風・妨害）', min: 0, max: 6, step: 0.1, v: 2.5, d: 1 }],
+  dec: [{ k: 'n', label: '追う鳥の数 n', min: 3, max: 300, step: 1, v: 6, d: 0 },
+        { k: 'th', label: '警報基準（φ がこの値以上で通知）', min: 0.05, max: 1, step: 0.01, v: 0.5, d: 2 }],
+  compute(v) {
+    const phi = phiOf(v.eta), noise = 1.73 / Math.sqrt(v.n), t = v.n * PER;
+    const detect = phi >= v.th, falseA = noise >= v.th, ok = detect && !falseA && t <= MAXT;
+    const ex = [], ey = []; for (let e = 0; e <= 6; e += 0.1) { ex.push(e); ey.push(phiOf(e)); }
+    const nx = [], ny = []; for (let n = 3; n <= 300; n += 3) { nx.push(n); ny.push(1.73 / Math.sqrt(n)); }
+    return {
+      res: { phi, noise, ok, detect, falseA, t },
+      cards: [
+        { l: `今日の群れの φ（基準 ${f(v.th, 2)} 以上で捕捉）`, v: f(phi, 2), good: detect },
+        { l: 'ばらばらのときの偶然の φ（基準より小さいこと）', v: f(noise, 2), good: !falseA },
+        { l: `測定時間（${MAXT} 秒以下）`, v: t + '蝿', good: t <= MAXT },
+        { l: '判定', v: ok ? '群舞を正しく知らせる' : falseA ? '誤報の危険' : !detect ? '群舞を見逃す' : '時間超過', good: ok },
+      ],
+      g1: chart({ xs: ex, series: [{ c: '#2f7fb8', y: ey }, { c: '#e2577f', y: ex.map(() => v.th) }], xmin: 0, xmax: 6, ymin: 0, ymax: 1.05, vlines: [{ x: v.eta, c: '#1b2430', t: '今日' }],
+        marks: [{ x: v.eta, y: phi, c: '#1b2430' }], xlabel: 'ゆらぎ η', ylabel: '青 = 群れの φ（6章）、ピンク = 警報基準' }),
+      g1c: `構造：ゆらぎが 3〜4 を超えると φ は急に下がります。基準（ピンク）が青い線の下にある必要があります。`,
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ny }, { c: '#e2577f', y: nx.map(() => v.th) }], xmin: 3, xmax: 300, ymin: 0, ymax: 1.05, vlines: [{ x: MAXT / PER, c: '#2e9d6a', t: '時間の上限' }],
+        marks: [{ x: v.n, y: noise, c: '#e0952f', t: '自分の選択' }], xlabel: '追う鳥の数 n', ylabel: 'オレンジ = ばらばらのときの偶然の φ 1.73 ÷ √n' }),
+      g2c: `成果：追う鳥を4倍に増やすと偶然の φ は半分になります。基準 ${f(v.th, 2)} より低くするには n ≥ ${Math.ceil((1.73 / v.th) ** 2)} 羽が必要です。`,
+      talk: [
+        ['doctor', ok ? `今日の φ ${f(phi, 2)} は基準 ${f(v.th, 2)} を超え、ばらばらのときの ${f(noise, 2)} より基準が高いです。信頼できる通知です。` : falseA ? `${v.n} 羽だけ見ると、ばらばらの群れでも φ が ${f(noise, 2)} まで出ます。基準 ${f(v.th, 2)} では誤報が出ます。` : !detect ? `今日の群れの φ は ${f(phi, 2)} で基準 ${f(v.th, 2)} に届きません。群舞を見逃します。` : `${t} 秒は上限 ${MAXT} 秒を超えています。`],
+        ['moa', `簡単に言うと、${v.n} 羽だけに「どちらへ行きますか？」と聞くと、偶然同じ答えが多く出ることがあるということです。1.73 ÷ √${v.n} = ${f(noise, 2)}。`],
+        ['fly', ok ? '風が強くなる日（η 4）でも通知は来るでしょうか？ゆらぎを上げてみてください。' : '数羽だけ見れば速くていいのでは？'],
+        ['bot', 'φ 0.5 を超えれば必ず群舞です！鳥の数は関係ありません！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '誤報なしで群舞を知らせる', s: `今日の群れを捕捉し（φ ≥ 基準）、ばらばらのときの φ は基準より小さく、${MAXT} 秒以下`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '罠の観察：数羽だけ見ると', s: '合わせたあと基準はそのままにして追う鳥を減らし、誤報の危険が生じるのを見てください',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.th - st.m1.th) < 1e-9 && v.n < st.m1.n && r.falseA },
+    { t: '条件が変わっても：風の強い日にもう一度', s: 'ゆらぎ η を 3.5 以上に上げてもう一度合わせてください',
+      check: (v, r, st) => !!st.m1 && v.eta >= 3.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { drone: DRONE, crowd: CROWD, watch: WATCH };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || DRONE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>環境条件（緑）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>自分の決定（青）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">ミッション</h2><ul class="missions" id="ms"></ul>
+  <p class="back">学んだ場所をもう一度見る：${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>値を直接動かすと判定が始まります。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'drone'); const S = SCENES[id] || DRONE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

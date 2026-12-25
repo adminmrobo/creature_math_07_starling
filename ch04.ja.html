@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4章 真ん中へ — 集まることと重心 · ムクドリ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="近くの仲間たちの位置の平均（重心）を求め、そちらへ寄っていきます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4章 真ん中へ — 集まる力と重心">
+<meta property="og:description" content="近くの仲間たちの位置の平均（重心）を求め、そちらへ寄っていきます。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "가운데로 — 모이기와 무게중심", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["모이기", "무게중심", "국소 규칙"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="4章 真ん中へ — 集まることと重心 · ムクドリ数学研究室">
+<meta name="dc.title" content="4章 真ん中へ — 集まることと重心 · ムクドリ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ムクドリ数学研究室 · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の一覧"><a href="index.html">はじめ</a><a href="ch01.html">1 近所さがし</a><a href="ch02.html">2 離れる</a><a href="ch03.html">3 そろえる</a><a href="ch04.html" class=on>4 集まる</a><a href="ch05.html">5 3つの力の合成</a><a href="ch06.html">6 秩序の指標</a><a href="ch07.html">7 近所7羽</a><a href="practice/">最後の章 練習帳</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">ムクドリ数学研究室・第4章</div>
+<h1>真ん中へ — まとまりと重心</h1>
+<figure class="hero"><img src="img/preview_wide.webp" alt="800羽が夕焼けの空でリボンのように曲がるムクドリの群れ。" width="1200" height="675"><figcaption>800羽が夕焼けの空でリボンのように曲がるムクドリの群れ。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 近くの仲間たちの位置の平均（重心）を求め、そちらへ寄っていきます。</li><li><b>なぜ大事か:</b> 離れる・そろえるだけでは、群れの端が少しずつ散っていきます。集まるルールがあって初めて群れは塊のまま残ります。</li><li><b>現場では:</b> ドローンが目標地点の周りに集まる制御、地図上で複数の店の真ん中を探すこと、群れ分け（クラスタ分析）の中心計算に使います。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみ欄にあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 近所さがし</span><i>→</i><span class="">2 離れる</span><i>→</i><span class="">3 そろえる</span><i>→</i><span class="on">4 集まる</span><i>→</i><span class="">5 3つの力の合成</span><i>→</i><span class="">6 秩序の指標</span><i>→</i><span class="">7 近所7羽</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>シアさん、友だち3人が (2, 1)、(4, 3)、(3, −1) に立っています。3人すべてにとって一番公平な待ち合わせ場所はどこでしょう？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>横は 2, 4, 3 の平均で 3、縦は 1, 3, −1 の平均で 1… (3, 1) です。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>その場所が重心です。鳥は近所の重心のほうへ少しずつ寄っていきます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — 群れの端の鳥は片側にしか仲間がいないので、離れる力に押されて外へ抜けやすくなります。</p>
+      <p><b>前の方法の限界</b> — 群れ全体の真ん中へ全員を集めると、群れが二つに分かれるべき場面でも無理に一つにまとめてしまいます。また、数千羽全体の真ん中は鳥には分かりません。</p>
+      <p><b>解決策</b> — 自分に見える仲間たちの位置の平均（重心）だけを求め、（重心 − 自分の位置）の方向へ寄っていきます。自分自身は平均に入れません。</p>
+      <div class="easy"><b>やさしく言うと</b> 遠足で友だちの群れからはぐれたら、見える友だちの真ん中へ歩いていけば、また群れに混ざれるのと同じです。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> 平均を求めるだけなのに、なぜ重心と呼ぶんですか？</div></div>
+      <p class="school">学校の数学で見ると：座標の平均、三角形の重心、ベクトルの引き算</p>
+      <div class="formula">重心 c = (p₁ + p₂ + … + pₙ) ÷ n<br>集まる力 C = c − 自分の位置</div>
+      <table class="parts"><tr><th>部分</th><th>読み方と意味</th></tr><tr><td><b>pᵢ</b></td><td>i番目の仲間の位置 (横, 縦)</td></tr><tr><td><b>c</b></td><td>仲間の位置の平均。同じ重さの点を板に貼ったとき、釣り合う場所</td></tr><tr><td><b>c − 自分の位置</b></td><td>自分から重心へ向かう矢印</td></tr><tr><td><b>自分は引く</b></td><td>自分まで平均に入れると c が自分のほうへ引き寄せられ、力が弱くなる</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>仲間 (2, 1)、(4, 3)、(3, −1) → c = (9 ÷ 3, 3 ÷ 3) = <b>(3, 1)</b></li><li>自分は (0, 0) → 集まる力 C = (3, 1) − (0, 0) = <b>(3, 1)</b>、距離 √10 = 3.162</li><li>自分まで入れて4つで平均すると (2.25, 0.75) → 力が <b>3/4</b> に弱まる</li><li>散らばった60羽を6秒で集めると：仲間（半径3）の重心なら <b>11</b> 群れ、全体の重心なら 1 群れ</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> 紙の三角形を指一本で支えられる点が重心ですよね。鳥たちはその点へ向かっているんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードでも同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="近くの3羽 (2,1)、(4,3)、(3,−1) がつくる三角形の重心 (3,1) と、原点の自分からそちらへ向かう集まる矢印の図">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#2f8f63"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<g stroke="#eef1f4"><line x1="100" y1="0" x2="100" y2="280"/><line x1="0" y1="190" x2="860" y2="190"/></g>
+<polygon points="220,130 340,10 280,250" fill="#d8ecf8" stroke="#2f7fb8" stroke-dasharray="4 4"/>
+<circle cx="220" cy="130" r="8" fill="#2f7fb8"/><text x="150" y="122" font-size="13" fill="#2f7fb8">(2, 1)</text>
+<circle cx="340" cy="10" r="8" fill="#2f7fb8"/><text x="352" y="22" font-size="13" fill="#2f7fb8">(4, 3)</text>
+<circle cx="280" cy="250" r="8" fill="#2f7fb8"/><text x="292" y="262" font-size="13" fill="#2f7fb8">(3, −1)</text>
+<path d="M272 122 L288 138 M288 122 L272 138" stroke="#e2577f" stroke-width="3"/><text x="296" y="124" font-size="14" fill="#e2577f">重心 (3, 1)</text>
+<circle cx="100" cy="190" r="9" fill="#e0952f"/><text x="60" y="216" font-size="14" fill="#1b2430">自分 (0, 0)</text>
+<line x1="100" y1="190" x2="270" y2="133" stroke="#2f8f63" stroke-width="3" marker-end="url(#m4)"/><text x="130" y="168" font-size="13" fill="#2f8f63">集まる力 (3, 1)</text>
+<text x="520" y="110" font-size="15" fill="#1b2430">c = (2+4+3, 1+3−1) ÷ 3</text><text x="520" y="140" font-size="15" fill="#1b2430">  = (3, 1)</text><text x="520" y="180" font-size="14" fill="#5b6878">自分は平均に入れません</text>
+</svg><figcaption>仲間の位置を平均した重心へ向かう矢印が、集まる力です。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>散らばった鳥が六十羽います。集まりをオンにすると、いくつの群れになるでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盤ボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>無条件に全体の真ん中へ集めればいいんです！それが一番確実です。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>「全体の重心を使う」をオンにしてみて。本物の鳥が数千羽の真ん中を知ることができるかな？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>全体にすると、全部が一点に吸い込まれます。近所だけ見ると、小さな群れがいくつも生まれて、それぞれ塊のまま残ります。</div></div></div>
+  <div id="anim" data-hint="모이기 세기와 이웃 거리를 바꿔 보세요. 분홍 ×가 새마다 보는 무게중심(몇 마리만 표시)입니다. 캔버스를 누르면 새를 다시 흩뜨립니다." data-alt="가운데로 — 모이기와 무게중심 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wCoh=1.0">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見る <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第4章 15秒ショート：質問、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>会場で友だちの群れを探すとき、舞台の真ん中ではなく「見える友だちの真ん中」へ行けばいいのです。</p></div><div><h3>現場では</h3><p>ドローンの群れが目標の周りに集まる制御、地図上で複数の地点の真ん中（配送拠点）を探すこと、データを群れ分けするk-means法の「中心をまた求める」作業が、同じ平均の計算です。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純に見ました</h3><p>集まるだけだと鳥たちは一点に固まってしまいます。だから離れると一緒に使う必要があり、二つの重みを合わせることが次の章のテーマです。実際の群れは端の鳥がより強く内側へ向かうという観察もありますが、ここではすべて同じ強さとみなしました。</p><p class="kicker" style="margin:10px 0 0">あわせて読むとよい記事：<a href="https://adminmrobo.github.io/python_machine_learning_lab/weeks/w12_unsupervised_kmeans_pca.html">正解なしで群れを探す — K-Means クラスタ</a> · <a href="https://adminmrobo.github.io/unsupervised_fish_lab/02_grouping.html">教師なし学習 魚研究室 第2章 · まとめる — クラスタ化</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードはこの章の計算をそのまま写したものです。実際に実行した出力と図もあわせて載せています。</p>
+  <details class="fold"><summary>授業のPythonコードで見ると（分からなくても大丈夫です） <span class="sub">python/ch04_cohesion.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コード1行</th><th>意味</th></tr><tr><td><code>c = nb.mean(0)</code></td><td>仲間の位置の平均 = 重心</td></tr><tr><td><code>c - me</code></td><td>集まる力 = 重心 − 自分の位置</td></tr><tr><td><code>nb = d2 &lt; 9.0</code></td><td>半径3の中にいる鳥だけが仲間（全体ではなく）</td></tr></table>
+    <pre class="code"><code># 第4章 集まる — 仲間の位置の平均（重心）へ向かう
+# 実行: python ch04_cohesion.py  →  ch04_cohesion.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (横, 縦) 見やすく
+
+me = np.array([0.0, 0.0])
+nb = np.array([[2.0, 1.0], [4.0, 3.0], [3.0, -1.0]])
+c = nb.mean(0)
+print(f&quot;仲間の位置 {&#x27;, &#x27;.join(T2(p) for p in nb)} → 重心 {T2(c)}&quot;)
+print(f&quot;集まる力 = 重心 − 自分の位置 = {T2(c - me)}, 距離 {np.linalg.norm(c - me):.3f}&quot;)
+wrong = np.vstack([nb, me]).mean(0)
+print(f&quot;自分まで入れて平均すると ({wrong[0]:.2f}, {wrong[1]:.2f}) → 力が3/4に弱まる&quot;)
+
+# 散らばった60羽: 仲間（半径3）の重心へ集まる + 離れる → 小さな群れがいくつも
+rng = np.random.default_rng(4)
+P0 = rng.uniform(-10, 10, (60, 2))
+def run(local=True, T=6.0, dt=0.05):
+    p = P0.copy()
+    for _ in range(int(T / dt)):
+        d = p[:, None, :] - p[None, :, :]; d2 = (d ** 2).sum(2) + np.eye(len(p)) * 1e9
+        nb = d2 &lt; 9.0 if local else np.ones_like(d2, bool) &amp; (d2 &lt; 1e8)
+        cnt = nb.sum(1, keepdims=True)
+        cen = np.where(cnt &gt; 0, (nb.astype(float) @ p) / np.maximum(cnt, 1), p)
+        coh = cen - p
+        sep = ((d / d2[..., None]) * (d2 &lt; 0.81)[..., None]).sum(1)
+        p += (0.8 * coh + 1.5 * sep) * dt
+    return p
+def groups(p, link=1.6):
+    n = len(p); lab = -np.ones(n, int); g = 0
+    for i in range(n):
+        if lab[i] &gt;= 0: continue
+        st = [i]; lab[i] = g
+        while st:
+            k = st.pop()
+            for j in np.where(np.hypot(*(p - p[k]).T) &lt; link)[0]:
+                if lab[j] &lt; 0: lab[j] = g; st.append(j)
+        g += 1
+    return g
+pl, pg = run(True), run(False)
+print(f&quot;6秒後の群れ数: 仲間の重心 {groups(pl)}個, 全体の重心 {groups(pg)}個&quot;)
+
+fig, axs = plt.subplots(1, 3, figsize=(12, 4), dpi=110)
+for ax, p, t in zip(axs, (P0, pl, pg), (&quot;start (60 birds)&quot;, &quot;local centers (radius 3)&quot;, &quot;one global center&quot;)):
+    ax.scatter(p[:, 0], p[:, 1], s=14, c=&quot;#2f7fb8&quot;); ax.set_title(t); ax.set_aspect(&quot;equal&quot;); ax.set_xlim(-11, 11); ax.set_ylim(-11, 11)
+plt.tight_layout(); plt.savefig(&quot;ch04_cohesion.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">仲間の位置 (2, 1)、(4, 3)、(3, −1) → 重心 (3, 1)
+集まる力 = 重心 − 自分の位置 = (3, 1)、距離 3.162
+自分まで入れて平均すると (2.25, 0.75) → 力が3/4に弱まる
+6秒後の群れ数: 仲間の重心 11個、全体の重心 1個</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch04_cohesion.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch04_cohesion.webp" alt="真ん中へ — まとまりと重心 Pythonの実行結果のグラフ" loading="lazy"><figcaption class="kicker">python/ch04_cohesion.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）でボイドの「集まる」を計算するコードを書いてください。
+- 自分 (0, 0)、仲間 (2, 1)、(4, 3)、(3, −1) の重心と集まる力（重心 − 自分の位置）、その距離を出力する。
+- 自分まで入れて平均したときの値も出力して比べる。
+- シード4で60羽を (−10〜10) の正方形にばらまく。dt = 0.05で6秒間、「0.8 × 集まる + 1.5 × 離れる（距離0.9以内、(自分 − 仲間) ÷ d²）」で動かす。
+  (1) 仲間 = 半径3の中の鳥、(2) 仲間 = 自分を除く全鳥 — 二つの場合を同じ初期位置から回す。
+- 6秒後、距離1.6以内でつながった鳥を一つの群れとみなし、群れ数をそれぞれ出力する。
+- 図：はじめ、(1)、(2) の3枚。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AI判定コーナー — AIが出したコードでまずこれを確認してください</h3><ol><li>自分自身を平均に入れていないか — 重心が (3, 1) ではなく (2.25, 0.75) になっていたら、自分が混ざっています。</li><li>近所の鳥ではなく、群れ全体の中心を使っていないか——群れの数が11ではなく1しか出ないなら疑ってください。</li><li>仲間が一羽もいないときに0で割らない（nan にならない）か確認してください。仲間がいなければ集まる力は0であるべきです。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、このようなコードを作るときによくある間違いの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照らし合わせてください： <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 가로 (2 + 4 + 3) ÷ 3 = 3, 세로 (1 + 3 − 1) ÷ 3 = 1입니다." data-wrong="합 (9, 3)을 이웃 수 3으로 나눠야 해요. (2.25, 0.75)는 나까지 넣어 넷으로 나눈 값입니다."><b>質問1. 仲間が (2, 1)、(4, 3)、(3, −1) にいるとき、重心は？</b><div class="opts"><button class="opt" data-ok="0">(9, 3)</button><button class="opt" data-ok="1">(3, 1)</button><button class="opt" data-ok="0">(2.25, 0.75)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 이웃 셋일 때 (3, 1)이 (2.25, 0.75)가 되어 힘이 3/4로 줄어듭니다." data-wrong="평균에 (0, 0)이 하나 더 들어가면 평균이 어떻게 바뀔까요?"><b>質問2. 集まる力を計算するとき、自分自身を平均に入れると？</b><div class="opts"><button class="opt" data-ok="0">力がより強くなる</button><button class="opt" data-ok="1">重心が自分のほうへ引き寄せられ、力が弱くなる</button><button class="opt" data-ok="0">結果は同じ</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 파이썬 결과도 1무리였습니다. 이웃만 보면 11무리로 저마다 덩어리를 이뤘습니다." data-wrong="모두가 같은 한 점을 향해 가면 어떻게 될지 생각해 보세요."><b>質問3. すべての鳥が群れ全体の重心だけに従うと？</b><div class="opts"><button class="opt" data-ok="0">小さな群れがいくつにも分かれる</button><button class="opt" data-ok="1">全体が一つの塊にまとまる</button><button class="opt" data-ok="0">全体が散っていく</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">印刷用の活動シート（質問3つ・実験記録表・AI結果確認表・先生用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>離れる、そろえる、集まる — 3つのルールがそろいました。次の章では、3つを一つの力として足し、強すぎたり遅すぎたりしないように切ります。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 前の章</small>3章 そろえる</a><a class="next" href="ch05.html"><small>次の章 →</small>5章 3つの力の合成</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>集まる</dt><dd>仲間の位置の平均（重心）− 自分の位置。群れの真ん中へ近づいていく</dd><dt>重心</dt><dd>点の座標の平均。同じ重さを貼った板が釣り合う点</dd><dt>局所ルール</dt><dd>全体ではなく、まわりの仲間だけを見て決めるルール。群れが自然に複数の塊に分かれることがある</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">トップページのパック</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/groups", "type": "Concept", "label": {"ko": "군", "en": "Groups"}, "page": "ch04", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch04", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/groups", "type": "Topic", "label": {"ko": "군", "en": "Groups"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/groups", "p": "lab:broader", "o": "lab:topic/groups", "anchor": "#python", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/centroid"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/groups"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/groups","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/groups"}],"skos:broader":[{"@id":"lab:topic/groups"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/groups","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군","@language":"ko"},{"@value":"Groups","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "4章 真ん中へ — 集まることと重心 · ムクドリ数学研究室", "number": "04", "series": "ムクドリ数学研究室 · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/centroid", "lab:concept/mean", "lab:concept/prompt", "lab:term/judgment", "lab:concept/groups"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 4장 가운데로 — 모이기와 무게중심 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["ja"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>） · 株式会社M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

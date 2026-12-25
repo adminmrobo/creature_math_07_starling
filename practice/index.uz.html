@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxirgi bob · amaliy mashqxona · qaldirgʻoch toʻdasi matematikasi laboratoriyasi</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<meta name="description" content="Dron shou boshqaruv xonasi, oʻyin olomon studiyasi, yovvoyi qush kuzatuvxonasi — qaldirgʻoch toʻdasi matematikasini virtual korxonada bevosita boshqarib koʻrish mashqxonasi">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Amaliy mashqxona · qaldirgʻoch toʻdasi matematikasi laboratoriyasi">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Bob ro'yxati">
+  <a href="../index.html">Bosh sahifa</a><a href="../ch01.html">1 Qoʻshnilarni topish</a><a href="../ch02.html">2 Uzoqlashish</a><a href="../ch03.html">3 Moslashish</a><a href="../ch04.html">4 Yigʻilish</a><a href="../ch05.html">5 Uch kuch yigʻindisi</a><a href="../ch06.html">6 Tartib koʻrsatkichi</a><a href="../ch07.html">7 Yetti qoʻshni</a><a class="on" href="./">Oxirgi bob mashqxonasi</a><a href="../playground.html">Oʻyin maydoni</a>
+</nav>
+<div class="kicker">Qaldirgʻoch matematikasi laboratoriyasi · oxirgi bob</div>
+<h1>Amaliy mashqxona — qaldirgʻoch toʻdasi matematikasi bilan korxonani boshqarish</h1>
+<p class="lead">Hisoblagan usullarni uch virtual korxonada bevosita qoʻllab koʻring. Yashil qutilar oʻzgartirib boʻlmaydigan <b>muhit shartlari</b>, koʻk qutilar siz belgilaydigan <b>qarorlar</b>. Topshiriqlar faqat qiymatlarni oʻzingiz siljitganingizdan keyin baholanadi.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#drone" data-tab="drone">① Dron shou boshqaruv xonasi</a>
+  <a href="#crowd" data-tab="crowd">② Oʻyin olomon studiyasi</a>
+  <a href="#watch" data-tab="watch">③ Yovvoyi qush kuzatuvxonasi</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Uch sahna birgalikda nima haqida soʻraydi</h2>
+  <p>Uchala joyda ham «bir tomondagi raqamga qarab surilsa, ikkinchi tomonda muammo chiqadi» degan xulosa tasdiqlandi. Dron shouda shou maydoni kengayganda masofa boʻyicha qoʻshnilar 1/4 ga kamayib, qatorlar uzildi; olomon studiyasida nisbat oʻzgarmasa ham kuch oshib, chegaraga urildi; kuzatuvxonada bir necha qushni koʻrib turib chiqqan toʻda ham «toʻda raqsi»dek koʻrindi. Muhit oʻzgarganda ham xulosa saqlanishini tekshirish AI bergan raqamni baholashda ham shu tarzda ishlatiladi.</p>
+  <p class="relax">Bu mashqxonadagi raqamlar oʻquv namunalaridir. Haqiqiy dron shou boshqaruvi, oʻyin ishlab chiqish yoki qush kuzatuvi uchun tavsiya emas. Modellar har bobda koʻrsatilgandek sodda qilingan (teng tarqalgan dronlar uchun oʻrtacha qoʻshnilar soni, 1/d va d teng boʻladigan masofa, 6-bobdagi 300 qushli Vicsek modeli natijasi bilan bogʻlangan tartib koʻrsatkichi). Tartibsiz toʻda uchun 1.73/√n tartib mezoni — tasodifiy yoʻnalishlarda taxminan 95% shu qiymatdan pastda chiqishini bildiruvchi taxminiy qiymat.</p>
+</div>
+
+<footer class="foot">Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">tanishtiruv</a>) · (Ltd.)M-Robo rahbari · yozuvlar faqat shu yorliqda qoladi, saqlanmaydi.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Doktor', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Pashsha', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + 'million' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} grafigi"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 드론 쇼 관제실 (1장·7장) ──────────────────────
+const NEED = 6;
+const DRONE = {
+  id: 'drone', title: '① Dron shou boshqaruv xonasi', learn: [['../ch01.html', '1-bob Qoʻshnilarni topish'], ['../ch07.html', '7-bob Yetti qoʻshni']],
+  situation: `Tungi osmon dron shouda dronlar faqat «qoʻshni dronlar» bilan simsiz tarzda joylashishni moslashtiradi. Qatorlar uzilmasligi uchun har bir dronning oʻrtacha qoʻshnilari ${NEED} tadan kam boʻlmasligi kerak, bitta dron simsiz qurilmasi bir vaqtda faqat cheklangan sonda aloqa qila oladi. Hozir 5 m radiusdagi dronlar qoʻshni hisoblanadi, lekin tomosha paytida qator tez-tez uzilmoqda. Qoʻshnilarni aniqlash usulini tanlang: k = 0 boʻlsa «R masofa ichida» rejimi, 1 yoki undan katta boʻlsa «eng yaqin k ta» rejimi.`,
+  env: [{ k: 'N', label: 'Dronlar soni (ta)', min: 100, max: 2000, step: 50, v: 500, d: 0 },
+        { k: 'L', label: 'Shou maydoni tomoni (m)', min: 50, max: 400, step: 10, v: 200, d: 0 },
+        { k: 'cap', label: 'Simsiz chegara (qoʻshnilar soni)', min: 8, max: 30, step: 1, v: 15, d: 0 }],
+  dec: [{ k: 'R', label: 'Qoʻshnilar radiusi R (m, k = 0 boʻlganda)', min: 1, max: 40, step: 0.5, v: 5, d: 1 },
+        { k: 'k', label: 'Eng yaqin k ta (0 boʻlsa masofa boʻyicha)', min: 0, max: 20, step: 1, v: 0, d: 0 }],
+  compute(v) {
+    const dens = v.N / (v.L * v.L), metric = dens * Math.PI * v.R * v.R, nb = v.k > 0 ? v.k : metric;
+    const msgs = v.N * nb, pairs = v.N * (v.N - 1) / 2, ok = nb >= NEED && nb <= v.cap;
+    const rx = [], ry = []; for (let r = 1; r <= 40; r += 0.5) { rx.push(r); ry.push(dens * Math.PI * r * r); }
+    const lx = [], lm = [], lt = []; for (let L = 50; L <= 400; L += 10) { lx.push(L); lm.push(v.N / (L * L) * Math.PI * v.R * v.R); lt.push(v.k > 0 ? v.k : NaN); }
+    return {
+      res: { nb, ok, metric, topo: v.k > 0 },
+      cards: [
+        { l: `Har bir dron qoʻshnisi (${NEED} tadan koʻp)`, v: f(nb, 1) + 'ta', good: nb >= NEED },
+        { l: `Simsiz chegara (${v.cap} tadan kam)`, v: f(100 * nb / v.cap, 0) + '%', good: nb <= v.cap },
+        { l: 'Zichlik (ta / 100 m²)', v: f(dens * 100, 2), good: ok },
+        { l: 'Aloqalar soni (hammasini solishtirsak)', v: big(msgs) + ' (' + big(pairs) + 'juft)', good: ok },
+      ],
+      g1: chart({ xs: rx, series: [{ c: '#2f7fb8', y: ry }], xmin: 1, xmax: 40, ymin: 0, ymax: 40, bands: [], vlines: [{ x: Math.sqrt(NEED / (dens * Math.PI)), c: '#2e9d6a', t: `${NEED} ta boʻladigan R` }],
+        marks: v.k > 0 ? [] : [{ x: v.R, y: metric, c: '#1b2430', t: 'Mening tanlovim' }], xlabel: 'Qoʻshnilar radiusi R (m)', ylabel: 'Masofa boʻyicha qoʻshnilar soni = zichlik × πR²' }),
+      g1c: `Tuzilish: masofa boʻyicha qoʻshnilar soni R ning kvadratiga proporsional. Hozirgi zichlikda R = ${f(Math.sqrt(NEED / (dens * Math.PI)), 1)} m boʻlsa ${NEED} ta boʻladi.`,
+      g2: chart({ xs: lx, series: [{ c: '#e2577f', y: lm }, ...(v.k > 0 ? [{ c: '#2e9d6a', y: lt.map(() => v.k) }] : [])], xmin: 50, xmax: 400, ymin: 0, ymax: 40, vlines: [{ x: v.L, c: '#1b2430', t: 'Hozirgi maydon' }],
+        xlabel: 'Shou maydoni tomoni (m)', ylabel: 'Qoʻshnilar soni: pushti = R masofa boʻyicha, yashil = k ta boʻyicha' }),
+      g2c: `Natija: maydon ikki baravar boʻlsa yuza toʻrt baravar boʻladi, shuning uchun masofa boʻyicha qoʻshnilar 1/4 ga tushadi. k ta boʻyicha esa maydonga bogʻliq emas.`,
+      talk: [
+        ['doctor', ok ? `Har bir dronda ${f(nb, 1)} ta qoʻshni, chegara ${v.cap} ta ichida. Qator davom etadi.` : nb < NEED ? `Qoʻshnilar atigi ${f(nb, 1)} ta, shuning uchun qator uzilmoqda. Radiusni oshiring yoki eng yaqin k ta rejimini tanlang.` : `Qoʻshnilar ${f(nb, 1)} ta, simsiz chegara ${v.cap} tadan oshdi. Signal kechikadi va javob sekinlashadi.`],
+        ['sia', v.k > 0 ? `xabar beraman. Eng yaqin ${v.k} ta boʻyicha ekan, maydondan qat’i nazar ${v.k} ta. Masofa ${f(v.R, 1)} m boʻyicha boʻlsa ${f(metric, 1)} ta boʻlardi.` : `xabar beraman. Zichlik ${f(dens * 100, 3)} ta/100 m² × π × ${f(v.R, 1)}² = ${f(metric, 1)} ta.`],
+        ['fly', ok ? 'Toʻgʻri qilibsiz. Lekin tomosha oxirida dronlar maydonni ikki baravar kengaytirsa-chi? Shou maydonini oshirib koʻring.' : 'Radiusni oxirigacha oshirsak boʻlmaydimi?'],
+        ['bot', 'Hamma dron hamma dron bilan aloqa qilsa, eng aniq boʻladi! ' + big(pairs) + 'Juftlar bilan ishlash qiyin emas!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Qatorni uzmaslik uchun sozlash', s: `Masofa boʻyicha (k = 0) qoʻshnilar ${NEED} tadan koʻp, simsiz chegaradan kam`, check: (v, r, st) => { if (r.ok && !r.topo && !st.m1) st.m1 = { ...v }; return r.ok && !r.topo; } },
+    { t: 'Tuzoq kuzatuvi: maydonni ikki baravar kengaytirsangiz', s: 'Sozlangan radiusni oʻzgartirmay, shou maydonini kamida ikki baravar kengaytiring va masofa boʻyicha qoʻshnilar 1/4 ga tushib, qator uzilishini kuzating',
+      check: (v, r, st) => !!st.m1 && !r.topo && v.R === st.m1.R && v.L >= 2 * st.m1.L - 1e-9 && r.nb < NEED },
+    { t: 'Shartlar oʻzgarganda: keng maydonda qayta sozlash', s: 'Shou maydoni dastlabkidan kamida ikki baravar katta boʻlganda, qoʻshnilar sonini yana sozlang (qaysi usul boʻlsa ham)',
+      check: (v, r, st) => !!st.m1 && v.L >= 2 * st.m1.L - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ② 게임 군중 스튜디오 (2장·4장·5장) ────────────────────
+const DMIN = 0.8, DMAX = 1.2, NEAR = 0.4;
+const CROWD = {
+  id: 'crowd', title: '② Oʻyin olomon studiyasi', learn: [['../ch05.html', '5-bob Uch kuch yigʻindisi'], ['../ch02.html', '2-bob Uzoqlashish'], ['../ch04.html', '4-bob Yigʻilish']],
+  situation: `Maydon sahnasida yuzlab personaj guruh boʻlib yuradi. Uzoqlashish kuchi w_S ÷ d, yigʻilish kuchi w_C × d boʻlgani uchun ikki kuch teng boʻladigan masofa d* = √(w_S ÷ w_C) da toʻda oʻrnashadi. Masofa ${DMIN} m dan tor boʻlsa yelkalar ustma-ust tushadi, ${DMAX} m dan keng boʻlsa toʻda koʻrinmaydi. Ikki personaj ${NEAR} m gacha yaqinlashganda uzoqlashish kuchi maksimal kuchdan katta boʻlsa, kuch kesiladi (5-bob) va ular bir-biriga botib kiradi. Hozir personajlar ustma-ust tushyapti. Ikki ogʻirlikni tanlang.`,
+  env: [{ k: 'F', label: 'Maksimal kuch (dvigatel chegarasi)', min: 1, max: 10, step: 0.1, v: 6, d: 1 },
+        { k: 'chars', label: 'Personajlar soni', min: 50, max: 1000, step: 50, v: 300, d: 0 }],
+  dec: [{ k: 'wS', label: 'Uzoqlashish ogʻirligi w_S', min: 0.05, max: 4, step: 0.05, v: 0.3, d: 2 },
+        { k: 'wC', label: 'Yigʻilish ogʻirligi w_C', min: 0.1, max: 4, step: 0.05, v: 1, d: 2 }],
+  compute(v) {
+    const ds = Math.sqrt(v.wS / v.wC), push = v.wS / NEAR, clip = push > v.F, ok = ds >= DMIN && ds <= DMAX && !clip;
+    const xs = [], sep = [], coh = []; for (let d = 0.2; d <= 2.5; d += 0.05) { xs.push(d); sep.push(v.wS / d); coh.push(v.wC * d); }
+    const wx = [], wy = []; for (let w = 0.05; w <= 4; w += 0.05) { wx.push(w); wy.push(Math.sqrt(w / v.wC)); }
+    return {
+      res: { ds, clip, ok, push },
+      cards: [
+        { l: `Oʻrnashadigan masofa d* (${DMIN}–${DMAX} m)`, v: f(ds, 2) + ' m', good: ds >= DMIN && ds <= DMAX },
+        { l: `${NEAR} m da uzoqlashish kuchi (maksimal ${f(v.F, 1)})`, v: f(push, 2), good: !clip },
+        { l: 'Kuch kesiladimi (5-bob)', v: clip ? 'Kesiladi → botib kiradi' : 'Kesilmaydi', good: !clip },
+        { l: 'Hammasini solishtirsak juftlar soni (7-bob)', v: big(v.chars * (v.chars - 1) / 2), good: ok },
+      ],
+      g1: chart({ xs, series: [{ c: '#e2577f', y: sep }, { c: '#2e9d6a', y: coh }], xmin: 0.2, xmax: 2.5, ymin: 0, ymax: 10, bands: [[DMIN, DMAX, '#2f7fb8']],
+        vlines: [{ x: NEAR, c: '#e0952f', t: 'Ustma-ust' }], marks: [{ x: ds, y: v.wC * ds, c: '#1b2430', t: 'd*' }], xlabel: 'Masofa d (m)', ylabel: 'Pushti = uzoqlashish w_S ÷ d, yashil = yigʻilish w_C × d' }),
+      g1c: `Tuzilma: ikki egri chiziq kesishgan joy — joylashadigan masofa d*. U ko‘k oraliq (${DMIN}~${DMAX} m) ichiga tushishi kerak.`,
+      g2: chart({ xs: wx, series: [{ c: '#2f7fb8', y: wy }], xmin: 0.05, xmax: 4, ymin: 0, ymax: 3, bands: [], vlines: [{ x: v.F * NEAR, c: '#e2577f', t: 'Bundan katta bo‘lsa — kesiladi' }],
+        marks: [{ x: v.wS, y: ds, c: '#e2577f', t: 'Mening tanlovim' }], xlabel: 'Uzoqlashish ogʻirligi w_S', ylabel: `Masofa d* (ajratish og‘irligi ${f(v.wC, 2)} bo‘lganda)` }),
+      g2c: `Natija: masofa ikki og‘irlikning 'nisbati' bilan belgilanadi, kesilish esa qochish og‘irligining 'kattaligi' bilan. w_S ${f(v.F * NEAR, 2)} dan oshsa, kesiladi.`,
+      talk: [
+        ['doctor', ok ? `Masofa ${f(ds, 2)} m, yaqin turganda ham kuch kesilmaydi. Tabiiy to‘da.` : clip ? `Masofa ${f(ds, 2)} m, lekin yaqin turganda ${f(push, 2)} kuchi ${f(v.F, 1)} chegarasida kesiladi. Ular bir-biriga botib ketadi.` : ds < DMIN ? `Masofa ${f(ds, 2)} m juda tor, yelkalar ustma-ust tushadi. Qochish nisbatini oshirib ko‘ring.` : `Masofa ${f(ds, 2)} m juda keng, to‘da bo‘lib ko‘rinmaydi.`],
+        ['haru', `Xulosa: d* = √(${f(v.wS, 2)} ÷ ${f(v.wC, 2)}) = ${f(ds, 3)} m; ${NEAR} m da ${f(v.wS, 2)} ÷ ${NEAR} = ${f(push, 2)}.`],
+        ['fly', ok ? 'Yaxshi. Ikki og‘irlikni ham ikki barobar qilsak, masofa qanday bo‘ladi? Ikkalasini ham oshirib ko‘ring.' : 'Qochishni shunchaki juda kuchli qilsak bo‘lmaydimi?'],
+        ['bot', 'Nisbat bir xil bo‘lsa, natija ham bir xil! Og‘irliklarni katta olsangiz, javob tezroq bo‘ladi!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Ustma-ust tushmaydigan to‘da yasash', s: `Masofa ${DMIN}~${DMAX} m, yaqin turganda ham kuch kesilmasin`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Tuzoq kuzatuvi: nisbat bir xil bo‘lsa ham, kattalik muhim', s: 'To‘g‘rilangandan so‘ng ikki og‘irlikning nisbatini o‘zgartirmasdan (±5%) ikkalasini oshiring — masofa o‘zgarmaydi, lekin kuch kesiladi.',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.wS / v.wC - st.m1.wS / st.m1.wC) <= 0.05 * st.m1.wS / st.m1.wC && v.wS > st.m1.wS && r.clip },
+    { t: 'Shart o‘zgarganda ham: kuchsiz dvigatel bilan qayta', s: 'Maksimal kuchni dastlabki to‘g‘rilashdagidan yarmidan kam qilib, qayta moslang',
+      check: (v, r, st) => !!st.m1 && v.F <= st.m1.F / 2 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 야생 조류 관측소 (6장·3장) ────────────────────────
+// 6장 빅섹 모형(300마리) 결과를 이은 질서 지표 φ(η)
+const ETA = [0, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.3], PHI = [1, 0.99, 0.90, 0.72, 0.50, 0.16, 0.06, 0.05];
+const phiOf = e => { for (let i = 1; i < ETA.length; i++) if (e <= ETA[i]) return PHI[i - 1] + (PHI[i] - PHI[i - 1]) * (e - ETA[i - 1]) / (ETA[i] - ETA[i - 1]); return 0.05; };
+const MAXT = 300, PER = 2;
+const WATCH = {
+  id: 'watch', title: '③ Yovvoyi qushlar kuzatuv stansiyasi', learn: [['../ch06.html', '6-bob tartib ko‘rsatkichi'], ['../ch03.html', '3-bob moslashtirish']],
+  situation: `Har kechqurun qamishzor ustida qaldirg‘ochlar to‘planadi. Kuzatuv stansiyasi kamera bilan bir necha qush yo‘nalishini kuzatib, tartib ko‘rsatkichi φ ni o‘lchaydi va φ ogohlantirish chegarasidan oshsa, 'to‘da harakati boshlandi' xabarini yuboradi. Bitta qushni kuzatish ${PER} soniya oladi va bir o‘lchov ${MAXT} soniyadan (5 daqiqa) oshmasligi kerak. Tartibsiz uchayotgan to‘da ham bir necha qushga qaraganda tasodifan φ katta ko‘rinishi mumkin (taxminan 1.73 ÷ √n gacha), shuning uchun chegara undan past bo‘lsa, yolg‘on ogohlantirish chiqadi. Hozir yolg‘on ogohlantirish tez-tez chiqadi. Kuzatiladigan qushlar soni va ogohlantirish chegarasini belgilang.`,
+  env: [{ k: 'eta', label: 'Bugungi tebranish η (shamol, xalaqit)', min: 0, max: 6, step: 0.1, v: 2.5, d: 1 }],
+  dec: [{ k: 'n', label: 'Kuzatiladigan qushlar soni n', min: 3, max: 300, step: 1, v: 6, d: 0 },
+        { k: 'th', label: 'Ogohlantirish chegarasi (φ bu qiymatdan oshsa xabar)', min: 0.05, max: 1, step: 0.01, v: 0.5, d: 2 }],
+  compute(v) {
+    const phi = phiOf(v.eta), noise = 1.73 / Math.sqrt(v.n), t = v.n * PER;
+    const detect = phi >= v.th, falseA = noise >= v.th, ok = detect && !falseA && t <= MAXT;
+    const ex = [], ey = []; for (let e = 0; e <= 6; e += 0.1) { ex.push(e); ey.push(phiOf(e)); }
+    const nx = [], ny = []; for (let n = 3; n <= 300; n += 3) { nx.push(n); ny.push(1.73 / Math.sqrt(n)); }
+    return {
+      res: { phi, noise, ok, detect, falseA, t },
+      cards: [
+        { l: `Bugungi to‘danining φ si (${f(v.th, 2)} dan yuqori bo‘lsa ushlanadi)`, v: f(phi, 2), good: detect },
+        { l: 'Tartibsiz holatda tasodifiy φ (chegaradan past bo‘lishi kerak)', v: f(noise, 2), good: !falseA },
+        { l: `O‘lchov vaqti (${MAXT} soniyadan kam)`, v: t + 'M', good: t <= MAXT },
+        { l: 'Hukm', v: ok ? 'To‘da harakati to‘g‘ri aytildi' : falseA ? 'Yolg‘on ogohlantirish xavfi' : !detect ? 'To‘da harakati o‘tkazib yuborildi' : 'Vaqt tugadi', good: ok },
+      ],
+      g1: chart({ xs: ex, series: [{ c: '#2f7fb8', y: ey }, { c: '#e2577f', y: ex.map(() => v.th) }], xmin: 0, xmax: 6, ymin: 0, ymax: 1.05, vlines: [{ x: v.eta, c: '#1b2430', t: 'Bugun' }],
+        marks: [{ x: v.eta, y: phi, c: '#1b2430' }], xlabel: 'Tebranish η', ylabel: 'Ko‘k = to‘danining φ (6-bob), pushti = ogohlantirish chegarasi' }),
+      g1c: `Tuzilma: tebranish 3~4 dan oshsa, φ keskin pasayadi. Chegara (pushti) ko‘k chiziq ostida bo‘lishi kerak, shunda to‘da ushlanadi.`,
+      g2: chart({ xs: nx, series: [{ c: '#e0952f', y: ny }, { c: '#e2577f', y: nx.map(() => v.th) }], xmin: 3, xmax: 300, ymin: 0, ymax: 1.05, vlines: [{ x: MAXT / PER, c: '#2e9d6a', t: 'Vaqt chegarasi' }],
+        marks: [{ x: v.n, y: noise, c: '#e0952f', t: 'Mening tanlovim' }], xlabel: 'Kuzatiladigan qushlar soni n', ylabel: 'To‘lqin-to‘q sariq = tartibsiz holatda tasodifiy φ 1.73 ÷ √n' }),
+      g2c: `Natija: kuzatiladigan qushlarni to‘rt barobar oshirsak, tasodifiy φ yarmiga tushadi. Chegarani ${f(v.th, 2)} dan past qilish uchun n ≥ ${Math.ceil((1.73 / v.th) ** 2)} qush kerak.`,
+      talk: [
+        ['doctor', ok ? `Bugungi φ ${f(phi, 2)} chegara ${f(v.th, 2)} dan oshdi, tartibsiz holatdagi ${f(noise, 2)} dan esa chegara yuqori. Ishonchli xabar.` : falseA ? `Atigi ${v.n} qushga qarasak, tartibsiz to‘da ham φ ${f(noise, 2)} gacha chiqadi. ${f(v.th, 2)} chegarasi bilan yolg‘on ogohlantirish chiqadi.` : !detect ? `Bugungi to‘da φ ${f(phi, 2)} bo‘lib, ${f(v.th, 2)} chegarasiga yetmaydi. To‘da harakati o‘tkazib yuboriladi.` : `${t} soniya ${MAXT} soniya chegarasidan oshadi.`],
+        ['moa', `Oddiy qilib aytganda, ${v.n} ta qushdan faqat 'qaysi tomonga ketyapsiz?' deb so‘rasak, tasodifan bir xil javoblar ko‘p chiqishi mumkin. 1.73 ÷ √${v.n} = ${f(noise, 2)}.`],
+        ['fly', ok ? 'Shamol kuchayganda (η 4) ham xabar keladimi? Tebranishni oshirib ko‘ring.' : 'Shunchaki besh qushga qarasak, tez va yaxshi emasmi?'],
+        ['bot', 'φ 0.5 dan oshsa, doim to‘da harakati! Qushlar soni ahamiyatga ega emas!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Yolg‘on ogohlantirishsiz to‘da harakatini xabar qilish', s: `Bugungi to‘dani ushlab (φ ≥ chegara), tartibsiz holatdagi φ ni chegaradan past qilish, ${MAXT} soniyadan kam`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Tuzoq kuzatuvi: bir necha qushga qarasak', s: 'To‘g‘rilangandan so‘ng chegarani o‘zgartirmasdan kuzatiladigan qushlarni kamaytirib, yolg‘on ogohlantirish xavfini ko‘ring',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.th - st.m1.th) < 1e-9 && v.n < st.m1.n && r.falseA },
+    { t: 'Shart o‘zgarganda ham: shamolli kunda qayta', s: 'Tebranish η ni 3.5 dan yuqori qilib, qayta moslang',
+      check: (v, r, st) => !!st.m1 && v.eta >= 3.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { drone: DRONE, crowd: CROWD, watch: WATCH };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || DRONE;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Muhit shartlari (yashil)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Mening qarorim (ko‘k)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Vazifa</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Qaytib o‘qish: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Qiymatlarni o‘zingiz siljitsangiz, hukm boshlanadi.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'drone'); const S = SCENES[id] || DRONE, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 2 Giữ khoảng cách để không va — giữ khoảng cách và 1/d · Phòng thí nghiệm toán học chim sáo</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Tính lực đẩy ra xa khỏi hàng xóm quá gần. Càng gần thì đẩy càng mạnh.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 2 Không va chạm — đẩy ra và 1/d">
+<meta property="og:description" content="Tính lực đẩy ra xa khỏi hàng xóm quá gần. Càng gần thì đẩy càng mạnh.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "부딪히지 않게 — 떨어지기와 1/d", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["떨어지기", "반비례", "벡터 뺄셈"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 2 Giữ khoảng cách để không va — giữ khoảng cách và 1/d · Phòng thí nghiệm toán học chim sáo">
+<meta name="dc.title" content="Chương 2 Giữ khoảng cách để không va — giữ khoảng cách và 1/d · Phòng thí nghiệm toán học chim sáo">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Phòng thí nghiệm toán chim sáo · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Tìm hàng xóm</a><a href="ch02.html" class=on>2 Giữ khoảng cách</a><a href="ch03.html">3 Căn chỉnh</a><a href="ch04.html">4 Tụ lại</a><a href="ch05.html">5 Hợp lực ba</a><a href="ch06.html">6 Chỉ số trật tự</a><a href="ch07.html">7 Bảy hàng xóm</a><a href="practice/">Bài luyện cuối cùng</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm toán học chim sáo · Chương 2</div>
+<h1>Để không va — giữ khoảng cách và 1/d</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="Cận cảnh đàn chim sáo đá. Mỗi con chim gồm thân (con số = số hàng xóm nó đang nhìn, từ 9 trở lên tính là 9), đầu (nguyên âm) và hai đầu cánh (phụ âm ㅅ)." width="1200" height="675"><figcaption>Cận cảnh đàn chim sáo đá. Mỗi con chim gồm thân (con số = số hàng xóm nó đang nhìn, từ 9 trở lên tính là 9), đầu (nguyên âm) và hai đầu cánh (phụ âm ㅅ).</figcaption></figure>
+
+<div class="three">
+  <h3>Dành cho người mới — chương này trong 3 dòng</h3>
+  <ol><li><b>Nội dung:</b> Tính lực đẩy ra xa khỏi hàng xóm quá gần. Càng gần thì đẩy càng mạnh.</li><li><b>Vì sao quan trọng:</b> Đây là bí quyết đầu tiên để hàng nghìn con chim đổi hướng hàng chục lần mỗi giây mà không va vào nhau.</li><li><b>Ngoài thực tế:</b> Dùng để tránh va chạm của robot hút bụi và drone, mô phỏng dòng người ở sân ga tàu điện ngầm, và giữ cho nhân vật trong game không chồng lên nhau.</li></ol>
+  <p class="note">Bạn không cần biết code hay công thức. Code Python nằm trong hộp gấp ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ tổng"><span class="">1 Tìm hàng xóm</span><i>→</i><span class="on">2 Giữ khoảng cách</span><i>→</i><span class="">3 Căn chỉnh</span><i>→</i><span class="">4 Tụ lại</span><i>→</i><span class="">5 Hợp lực ba</span><i>→</i><span class="">6 Chỉ số trật tự</span><i>→</i><span class="">7 Bảy hàng xóm</span></div>
+</div>
+<nav class="jump" aria-label="Lối tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Haru à, con chim ngay cạnh cách 1 đơn vị, con ở phía trên cách 2 đơn vị. Nên tránh con nào nhiều hơn?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Dĩ nhiên là con gần hơn ạ! Nhưng gần hơn bao nhiêu? Gấp đôi à?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Câu hỏi hay đấy. Hôm nay chúng ta sẽ viết cái "bao nhiêu" đó thành công thức.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Khi chim quá gần hàng xóm sẽ va vào nhau. Nhưng nếu đẩy cả những con ở xa thì đàn sẽ tan ra.</p>
+      <p><b>Giới hạn của cách trước</b> — Nếu quy định "có hàng xóm gần thì luôn đẩy ngược lại một đơn vị" với cùng một độ mạnh, thì không phân biệt được con sát nút với con cách xa đủ rộng, nên đàn sẽ giật cục.</p>
+      <p><b>Lời giải</b> — Với mỗi hàng xóm, cộng các mũi tên (tôi − hàng xóm) chia cho d². Vì độ dài mũi tên là d nên chia cho d² thì độ dài thành 1/d — càng gần càng mạnh, và hướng là hướng ra xa hàng xóm. Chỉ áp dụng cho hàng xóm nằm trong sepR.</p>
+      <div class="easy"><b>Nói đơn giản</b> giống như trên xe buýt đông người: người đứng sát mình thì mình tránh mạnh, còn người cách xa một chút thì chỉ nhích người sang một chút.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý, người không thích công thức, sẽ hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Tại sao lại chia cho d² mà không chia cho d? Khác nhau chỗ nào ạ?</div></div>
+      <p class="school">Nhìn theo toán học ở trường: phép trừ vector, vector đơn vị, tỉ lệ nghịch</p>
+      <div class="formula">Giữ khoảng cách S = Σ (tôi − hàng xóm) ÷ d²      (chỉ hàng xóm có d &lt; sepR)<br>Độ dài một mũi tên = d ÷ d² = 1/d</div>
+      <table class="parts"><tr><th>Mảnh</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>tôi − hàng xóm</b></td><td>Mũi tên từ hàng xóm tới tôi = hướng ra xa, độ dài d</td></tr><tr><td><b>÷ d²</b></td><td>Đổi độ dài thành 1/d. Nếu chỉ chia cho d thì độ dài luôn là 1 bất kể khoảng cách</td></tr><tr><td><b>Σ</b></td><td>Cộng tất cả mũi tên của các hàng xóm gần</td></tr><tr><td><b>sepR</b></td><td>Chỉ đẩy những hàng xóm trong khoảng này. Mặc định trên sân chơi là 1.2</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>Tôi ở (0, 0). Hàng xóm (1, 0): tôi − hàng xóm = (−1, 0), d = 1 → (−1, 0) ÷ 1 = <b>(−1, 0)</b>, độ mạnh 1</li><li>Hàng xóm (0, 2): tôi − hàng xóm = (0, −2), d = 2 → (0, −2) ÷ 4 = <b>(0, −0.5)</b>, độ mạnh 0.5</li><li>Tổng S = (−1, −0.5), độ lớn √(1 + 0.25) = <b>1.118</b> → hướng xuống trái, chủ yếu tránh hàng xóm gần bên phải</li><li>Nếu đảo dấu (hàng xóm − tôi) thì được (1, 0.5) → lại bị kéo về phía hàng xóm, sau 3 giây hai con dính sát tới <b>0.009</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Vậy khi gần gấp đôi thì đẩy mạnh gấp đôi phải không ạ? Vì khoảng cách tỉ lệ nghịch.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bạn có thể dừng lại ở đây cũng được. Phép tính trên sẽ xuất hiện lại với đúng các giá trị đó trong bảng thí nghiệm và code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="Hình: tôi ở giữa, hàng xóm cách 1 đẩy bằng mũi tên dài 1, hàng xóm cách 2 đẩy bằng mũi tên dài 0.5, và tổng hai mũi tên hướng xuống trái">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e2577f"/></marker><marker id="m2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e0952f"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<circle cx="300" cy="170" r="90" fill="none" stroke="#c9d3dd" stroke-dasharray="4 5"/><text x="385" y="255" font-size="12" fill="#5b6878">sepR</text>
+<circle cx="300" cy="170" r="9" fill="#e0952f"/><text x="270" y="200" font-size="14" fill="#1b2430">Tôi (0, 0)</text>
+<circle cx="370" cy="170" r="8" fill="#2f7fb8"/><text x="380" y="175" font-size="13" fill="#2f7fb8">Hàng xóm (1, 0), d = 1</text>
+<circle cx="300" cy="30" r="8" fill="#2f7fb8"/><text x="312" y="34" font-size="13" fill="#2f7fb8">Hàng xóm (0, 2), d = 2</text>
+<line x1="300" y1="170" x2="230" y2="170" stroke="#e2577f" stroke-width="3" marker-end="url(#m2)"/><text x="196" y="160" font-size="13" fill="#e2577f">(−1, 0)</text>
+<line x1="300" y1="170" x2="300" y2="205" stroke="#e2577f" stroke-width="3" marker-end="url(#m2)"/><text x="306" y="226" font-size="13" fill="#e2577f">(0, −0.5)</text>
+<line x1="300" y1="170" x2="230" y2="205" stroke="#e0952f" stroke-width="4" marker-end="url(#m2b)"/><text x="150" y="226" font-size="14" fill="#e0952f">Tổng (−1, −0.5)</text>
+<text x="560" y="110" font-size="15" fill="#1b2430">Độ mạnh = 1/d</text><text x="560" y="140" font-size="14" fill="#5b6878">d = 1 → 1</text><text x="560" y="165" font-size="14" fill="#5b6878">d = 2 → 0.5</text><text x="560" y="190" font-size="14" fill="#5b6878">d = 0.5 → 2</text>
+</svg><figcaption>Hàng xóm càng gần càng đẩy bằng mũi tên dài. Né về hướng tổng các mũi tên.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Tự thử thay đổi</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã dồn ba mươi con chim vào một chỗ. Nếu chỉ bật giữ khoảng cách thì chúng sẽ tản ra thế nào?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Dấu thì không quan trọng đâu! Dù sao chỉ độ lớn mới quan trọng thôi.</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Thật sao? Bật 'Lật dấu' thử xem. Đổi thành (láng giềng − mình).</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Đàn chim lao thẳng vào một điểm! Chỉ đổi một dấu mà né tránh thành hút lại.</div></div></div>
+  <div id="anim" data-hint="떨어지기 세기와 거리를 바꿔 보세요. 분홍 화살표가 새마다 받는 떨어지기 힘입니다. 캔버스를 누르면 새들을 그 자리로 다시 모읍니다." data-alt="부딪히지 않게 — 떨어지기와 1/d 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wSep=1.5&sepR=1.2">Đổi giá trị này trong Sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 2: câu hỏi, màn hình thí nghiệm, ba chú thích số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Mỗi khi một người bước vào thang máy, mọi người đều nhích một chút để giữ khoảng cách. Người gần nhất phải nhường nhiều nhất.</p></div><div><h3>Ngoài thực tế</h3><p>Robot hút bụi và robot kho vận dùng cùng cách này với 'trường đẩy ảo' (potential field) để tránh va chạm. Mô phỏng đám đông ở cửa sân vận động (mô hình lực xã hội) và xử lý để nhân vật trong game không chồng lên nhau cũng dùng cách này.</p></div></div>
+  <div class="limit"><h3>Giới hạn của phương pháp này — ở đây chúng ta xem đơn giản hóa</h3><p>1/d sẽ tăng vô hạn khi d tiến về 0. Nếu hai con chim gần như đứng cùng một chỗ, lực sẽ bùng nổ, nên các chương sau sẽ cắt bớt độ lớn tối đa của lực (chương 5). Ngoài ra còn có quan sát cho thấy chim thật giữ một khoảng riêng bằng chiều dài cánh, và khoảng cách đó thay đổi theo mật độ đàn.</p><p class="kicker" style="margin:10px 0 0">Bài đọc liên quan: <a href="https://adminmrobo.github.io/vector_analysis_lab/">Phòng thí nghiệm phân tích vector — đọc mũi tên bằng bốn cây thước</a> · <a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">Cái bát trên trục tọa độ ③ Trường mũi tên — ∇ trong không gian</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép nguyên phép tính của chương này. Đã kèm theo kết quả và hình vẽ chạy thực tế.</p>
+  <details class="fold"><summary>Xem qua mã Python của giáo án (không cần hiểu) <span class="sub">python/ch02_separation.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>d = me - o</code></td><td>Mũi tên từ láng giềng đến mình (hướng ra xa)</td></tr><tr><td><code>s += d / d2</code></td><td>Mũi tên có độ dài d, chia d² để có độ dài 1/d</td></tr><tr><td><code>if 1e-12 &lt; d2 &lt; sepR * sepR</code></td><td>Chỉ láng giềng trong sepR; bỏ qua chính vị trí đó (0)</td></tr></table>
+    <pre class="code"><code># Chương 2 Tách ra — cộng (mình − hàng xóm) ÷ d² cho mỗi hàng xóm gần. Hướng là chiều ra xa, độ lớn là 1/d
+# Chạy: python ch02_separation.py  →  ch02_separation.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (ngang, dọc) cho dễ đọc
+
+def separation(me, others, sepR=1.5):
+    s = np.zeros(2)
+    for o in others:
+        d = me - o; d2 = d @ d
+        if 1e-12 &lt; d2 &lt; sepR * sepR:
+            s += d / d2
+    return s
+
+me = np.array([0.0, 0.0])
+nb = [np.array([1.0, 0.0]), np.array([0.0, 2.0])]
+for o in nb:
+    d = me - o; print(f&quot;Hàng xóm {T2(o)}: (mình − hàng xóm) = {T2(d)}, d = {np.linalg.norm(d):.1f} → lực đẩy {T2(d / (d @ d))}, độ lớn {1/np.linalg.norm(d):.2f}&quot;)
+S = separation(me, nb, sepR=2.5)
+print(f&quot;Tổng = ({S[0]:.3f}, {S[1]:.3f}), độ lớn {np.linalg.norm(S):.3f}&quot;)
+print(f&quot;Nếu đảo dấu (hàng xóm − mình) = ({-S[0]:.3f}, {-S[1]:.3f}) → thay vào đó bị kéo về phía hàng xóm&quot;)
+
+# Xếp một chiều: dồn 20 con gần một điểm, chỉ áp dụng tách ra trong 3 giây
+rng = np.random.default_rng(2)
+def run(sign=1, power=2, T=3.0, dt=0.02):
+    x = rng.uniform(-0.5, 0.5, size=(20, 2)) if sign else None
+    p = x.copy()
+    for _ in range(int(T / dt)):
+        f = np.zeros_like(p)
+        for i in range(len(p)):
+            d = p[i] - p; d2 = (d ** 2).sum(1); m = (d2 &gt; 1e-12) &amp; (d2 &lt; 1.0)
+            f[i] = sign * (d[m] / d2[m, None] ** (power / 2)).sum(0)
+        p += np.clip(f, -3, 3) * dt
+    dd = np.hypot(*(p[:, None, :] - p[None, :, :]).transpose(2, 0, 1)) + np.eye(len(p)) * 9
+    return p, dd.min()
+p1, m1 = run(1)
+rng = np.random.default_rng(2); p2, m2 = run(-1)
+print(f&quot;Sau 3 giây, khoảng cách giữa hai con gần nhất: tách ra {m1:.3f}, đảo dấu {m2:.3f}&quot;)
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+for ax, p, t in zip(axs, (p1, p2), (&quot;separation (me - other) / d^2&quot;, &quot;sign flipped (other - me): clumps&quot;)):
+    ax.scatter(p[:, 0], p[:, 1], c=&quot;#2f7fb8&quot;, s=30); ax.set_title(t); ax.set_aspect(&quot;equal&quot;); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.5, 1.5)
+plt.tight_layout(); plt.savefig(&quot;ch02_separation.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">Láng giềng (1, 0): (mình − láng giềng) = (-1, 0), d = 1.0 → lực đẩy (-1, 0), độ lớn 1.00
+Láng giềng (0, 2): (mình − láng giềng) = (0, -2), d = 2.0 → lực đẩy (0, -0.5), độ lớn 0.50
+Tổng = (-1.000, -0.500), độ lớn 1.118
+Nếu lật dấu (láng giềng − mình) = (1.000, 0.500) → thay vì tách ra lại bị kéo về phía láng giềng
+Sau 3 giây, khoảng cách giữa hai con gần nhất: tách ra 1.003, lật dấu 0.009</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch02_separation.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch02_separation.webp" alt="Không va chạm — Tách ra và 1/d, hình kết quả chạy Python" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch02_separation.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nếu muốn AI viết code này thì sao</h2>
+  <div class="prompt"><h3>Prompt để AI tạo code</h3><button class="btn copy">Sao chép prompt</button><pre>Viết cho tôi mã Python (numpy, matplotlib) tính lực 'tách ra' của đàn chim (boid).
+- Lực tách ra S = Σ (mình − láng giềng) ÷ d² (chỉ láng giềng có khoảng cách d nhỏ hơn sepR).
+- Với mình (0, 0), láng giềng (1, 0), (0, 2), sepR = 2.5: in lực và độ lớn (1/d) của từng láng giềng, tổng và độ lớn của tổng, đến chữ số thập phân thứ ba.
+- In thêm tổng khi đảo dấu (láng giềng − mình).
+- Đặt 20 con trong hình vuông (-0.5~0.5) với hạt giống 2, sepR = 1, dt = 0.02, chỉ áp dụng tách ra trong 3 giây (lực mỗi thành phần cắt ở ±3).
+  Chạy thêm trường hợp đảo dấu từ cùng vị trí ban đầu, in khoảng cách giữa hai con gần nhất sau 3 giây của mỗi trường hợp.
+- Hình: vẽ vị trí cuối của hai trường hợp cạnh nhau. Chữ trên hình bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Góc phán đoán AI — hãy kiểm tra trước những điểm này trong code AI tạo ra</h3><ol><li>Có viết theo (láng giềng − mình) làm dấu bị lật không — nếu tổng là (1, 0.5) thay vì (−1, −0.5), các con chim đang hút nhau.</li><li>Có chia cho d thay vì d² không — khi đó cả hai láng giềng đều có độ lớn 1 và tổng là (−1, −1).</li><li>Kiểm tra xem có bỏ qua con chim ở cùng vị trí (d = 0) không; nếu không sẽ xuất hiện cảnh báo chia cho 0 hoặc nan.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các loại lỗi thường gặp khi viết mã kiểu này. Để kiểm tra thật, hãy lưu mã do AI tạo thành <code>ai.py</code> và đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 1 ÷ 0.5 = 2. 거리 1일 때보다 두 배 세게 밉니다." data-wrong="세기는 1/d예요. 4는 1/d²을 계산한 값입니다. 화살표 길이 d를 d²로 나눴다는 점을 떠올려 보세요."><b>Câu hỏi 1. Một láng giềng cách 0.5. Độ lớn lực tách ra (1/d) là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">2</button><button class="opt" data-ok="0">4</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 화살표가 이웃 쪽을 가리켜 끌어당기는 힘이 됩니다. 파이썬에서도 3초 뒤 두 마리 사이가 0.009까지 붙었습니다." data-wrong="(이웃 − 나)는 나에게서 이웃으로 가는 화살표예요."><b>Câu hỏi 2. Nếu viết lực tách ra sai thành (láng giềng − mình) ÷ d², điều gì xảy ra?</b><div class="opts"><button class="opt" data-ok="0">Đàn chim tán ra nhanh hơn</button><button class="opt" data-ok="1">Đàn chim bị hút lại thành một điểm</button><button class="opt" data-ok="0">Không có thay đổi gì</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 길이 d인 화살표를 d로 나누면 길이 1. 가까운 새와 먼 새를 똑같이 밉니다." data-wrong="길이 d인 화살표를 d로 나누면 길이가 얼마일까요?"><b>Câu hỏi 3. Nếu chỉ chia cho d (÷ d), độ lớn của mỗi mũi tên là bao nhiêu?</b><div class="opts"><button class="opt" data-ok="0">1/d</button><button class="opt" data-ok="1">Bằng 1, không phụ thuộc khoảng cách</button><button class="opt" data-ok="0">d</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Phiếu hoạt động để in (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm tra kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Chúng ta đã không va chạm nữa. Nhưng nếu chỉ có tách ra, đàn chim sẽ chỉ tản ra theo mỗi hướng riêng. Chương tiếp theo là 'bay cùng hướng'.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← Chương trước</small>Chương 1 Tìm láng giềng</a><a class="next" href="ch03.html"><small>Chương sau →</small>Chương 3 Căn chỉnh</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Đẩy ra</dt><dd>Lực đẩy ra xa, cộng (mình − láng giềng) ÷ d² cho mỗi láng giềng gần</dd><dt>Tỉ lệ nghịch</dt><dd>Một bên tăng gấp đôi thì bên kia còn 1/2. Độ lớn tách ra là 1/d</dd><dt>Trừ vector</dt><dd>Cuối − đầu = mũi tên từ điểm đầu đến điểm cuối</dd></dl>
+  <p class="kicker">Có thể tải toàn bộ khái niệm và quan hệ của mọi chương từ <a href="index.html#export">bộ tài liệu ở trang đầu</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch02", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/correlation", "type": "Concept", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이)."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/correlation", "type": "Topic", "label": {"ko": "상관", "en": "Correlation"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch02", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/correlation", "p": "lab:broader", "o": "lab:topic/correlation", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/vector"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/correlation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"skos:definition":[{"@value":"두 값이 함께 움직이는 정도. −1(반대로)~+1(똑같이).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/correlation"}],"skos:broader":[{"@id":"lab:topic/correlation"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/correlation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"상관","@language":"ko"},{"@value":"Correlation","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 2 Giữ khoảng cách để không va — giữ khoảng cách và 1/d · Phòng thí nghiệm toán học chim sáo", "number": "02", "series": "Phòng thí nghiệm toán chim sáo · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector-2d", "lab:concept/norm", "lab:concept/prompt", "lab:term/judgment", "lab:concept/vector"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 2장 부딪히지 않게 — 떨어지기와 1/d · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["vi"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Biên soạn · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Hình: GPT Image · Engine <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

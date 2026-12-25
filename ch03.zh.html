@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_07_starling_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3章 同一方向——对齐与向量平均 · 椋鸟数学实验室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="求出邻居们飞行方向的平均，再把自己的方向一点点转向那里。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第 3 章 朝同一方向 — 对齐与矢量平均">
+<meta property="og:description" content="求出邻居们飞行方向的平均，再把自己的方向一点点转向那里。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_07_starling/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "같은 쪽으로 — 맞추기와 벡터 평균", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "찌르레기 수학 연구실"}, "teaches": ["맞추기", "벡터 평균", "원형 평균"], "url": "https://adminmrobo.github.io/creature_math_07_starling/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第3章 同一方向——对齐与向量平均 · 椋鸟数学实验室">
+<meta name="dc.title" content="第3章 同一方向——对齐与向量平均 · 椋鸟数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="椋鸟数学实验室 · creature_math_07_starling">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html">1 寻找邻居</a><a href="ch02.html">2 分开</a><a href="ch03.html" class=on>3 对齐</a><a href="ch04.html">4 聚集</a><a href="ch05.html">5 三种力的合成</a><a href="ch06.html">6 秩序指标</a><a href="ch07.html">7 七个邻居</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">椋鸟数学实验室 · 第3章</div>
+<h1>同一方向——对齐与向量平均</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 游乐场中的椋鸟群。在晚霞的天空中，数百只文字组成的小鸟汇成一团、弯曲着飞行。" width="1200" height="675"><figcaption>3D 游乐场中的椋鸟群。在晚霞的天空中，数百只文字组成的小鸟汇成一团、弯曲着飞行。</figcaption></figure>
+
+<div class="three">
+  <h3>初次到访的朋友——本章三句话</h3>
+  <ol><li><b>做什么：</b>求出邻居们飞行方向的平均，再把自己的方向一点点转向那里。</li><li><b>为什么重要：</b>这就是原本各飞各的鸟，几秒钟内就朝同一方向流动的原因。平均方向的方法选错了，就会朝完全相反的方向飞。</li><li><b>在现场：</b>用于无人机编队的方向统一、鱼群模拟、把多个传感器的方向（指南针）值合并。</li></ol>
+  <p class="note">不懂代码和公式也没关系。Python代码在最下方的折叠框里。</p>
+  <div class="map" aria-label="整体地图"><span class="">1 寻找邻居</span><i>→</i><span class="">2 分开</span><i>→</i><span class="on">3 对齐</span><i>→</i><span class="">4 聚集</span><i>→</i><span class="">5 三种力的合成</span><i>→</i><span class="">6 秩序指标</span><i>→</i><span class="">7 七个邻居</span></div>
+</div>
+<nav class="jump" aria-label="本章快速导航"><a href="#situation">① 情境</a><a href="#why">② 原因</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 问题</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>莫雅同学，一个朋友指的是从正北向西偏 10°（350°）的方向，另一个朋友指的是从正北向东偏 10°（10°）的方向。平均起来是哪个方向呢？</div></div><div class="say "><img src="img/cast/moa.png" alt="茉雅" width="52" height="52"><div class="b"><span class="who">莫雅</span>350 加 10 再除以 2……是 180°？是南方？这不对啊。两个人明明都指向了接近北方。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>正是这种违和感，就是今天的主题。方向不能当数字来平均，要用箭头来平均。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这个方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这个方法</h3>
+      <p><b>问题情境</b>——要让自己跟着邻居们飞，就需要邻居们“飞行方向的平均”。</p>
+      <p><b>之前方法的局限</b>——如果直接把角度数字相加再除，就不知道 0° 和 360° 其实是同一个方向。350° 和 10° 的平均会变成 180°，正好是相反方向。</p>
+      <p><b>解法</b>——把每个邻居的速度看成箭头（向量），横向与纵向分别相加，再除以鸟的数量。从这个平均箭头减去自己的速度，就得到“需要把方向转多少”。</p>
+      <div class="easy"><b>简单说</b>像拔河的绳子：很多人朝不同方向拉，绳子会朝各自拉力的箭头之和移动。</div>
+    </div>
+    <div class="box math">
+      <h3>数学公式让助手发愁，所以由助手代为提问</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="茉雅"><div><b>莫雅</b>明明是平均，为什么不能用角度来算，而要用箭头？</div></div>
+      <p class="school">用中学数学来看：向量的加法、平均，以及用坐标表示的方向（cos, sin）</p>
+      <div class="formula">平均速度 = (v₁ + v₂ + … + vₙ) ÷ n<br>对齐力 A = 平均速度 − 我的速度</div>
+      <table class="parts"><tr><th>片段</th><th>阅读方法与含义</th></tr><tr><td><b>vᵢ</b></td><td>第 i 个邻居的速度箭头（横向，纵向）</td></tr><tr><td><b>÷ n</b></td><td>除以邻居数，求平均</td></tr><tr><td><b>− 我的速度</b></td><td>要把我现在的箭头移到平均箭头的终点，需要加上的箭头</td></tr><tr><td><b>方向 → 箭头</b></td><td>把角度 θ 换成 (cos θ, sin θ) 再相加，就不会有超过 360° 的问题</td></tr></table>
+      <h3 style="margin-top:12px">用数字试算一次</h3>
+      <ul class="calc"><li>邻居速度 (2, 0)、(1, 1)、(0, 2) → 和 (3, 3) ÷ 3 = <b>(1, 1)</b></li><li>我的速度 (2, −1) → 对齐力 A = (1, 1) − (2, −1) = <b>(−1, 2)</b> → 应该转向左上方</li><li>直接平均 350° 和 10° → <b>180°</b>（错）</li><li>(cos 350°, sin 350°) + (cos 10°, sin 10°) = (1.970, 0) → 方向 <b>0°</b>（对）</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="茉雅"><div><b>莫雅</b>用箭头相加，就能自然地知道 350° 和 10° 其实很接近呢。</div></div>
+    </div>
+  </div>
+  <p class="relax">到这里先停一下也可以。上面的计算会在下面的实验面板和Python代码中以同样的数值再次出现。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图形来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 280" role="img" aria-label="左边是：把 350 度和 10 度的箭头用数字平均得到 180 度，用箭头相加得到 0 度的对比；右边是：三个邻居速度的平均与我的速度之差，就是对齐箭头的示意图">
+<defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="context-stroke"/></marker></defs>
+<rect width="860" height="280" fill="#fff"/>
+<circle cx="170" cy="140" r="90" fill="none" stroke="#e3e8ee"/>
+<line x1="170" y1="140" x2="258.6" y2="155.6" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m3)"/><text x="262" y="170" font-size="13" fill="#2f7fb8">350°</text>
+<line x1="170" y1="140" x2="258.6" y2="124.4" stroke="#2f7fb8" stroke-width="3" marker-end="url(#m3)"/><text x="262" y="122" font-size="13" fill="#2f7fb8">10°</text>
+<line x1="170" y1="140" x2="80" y2="140" stroke="#e2577f" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m3)"/><text x="40" y="128" font-size="13" fill="#e2577f">数字平均 180° ✗</text>
+<line x1="170" y1="140" x2="250" y2="140" stroke="#2f8f63" stroke-width="2" marker-end="url(#m3)"/><text x="120" y="250" font-size="13" fill="#2f8f63">箭头相加得 0° ✓</text>
+<g transform="translate(560,190)">
+<line x1="0" y1="0" x2="80" y2="0" stroke="#9ec5e6" stroke-width="2" marker-end="url(#m3)"/><line x1="0" y1="0" x2="40" y2="-40" stroke="#9ec5e6" stroke-width="2" marker-end="url(#m3)"/><line x1="0" y1="0" x2="0" y2="-80" stroke="#9ec5e6" stroke-width="2" marker-end="url(#m3)"/>
+<line x1="0" y1="0" x2="40" y2="-40" stroke="#2f7fb8" stroke-width="4" marker-end="url(#m3)"/><text x="44" y="-46" font-size="13" fill="#2f7fb8">平均 (1, 1)</text>
+<line x1="0" y1="0" x2="80" y2="40" stroke="#e0952f" stroke-width="3" marker-end="url(#m3)"/><text x="86" y="50" font-size="13" fill="#e0952f">我的速度 (2, −1)</text>
+<line x1="80" y1="40" x2="40" y2="-40" stroke="#e2577f" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#m3)"/><text x="96" y="0" font-size="13" fill="#e2577f">对齐力 (−1, 2)</text>
+</g>
+</svg><figcaption>方向要用箭头来平均。平均箭头减去我的箭头，就是对齐力。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲自动手试一试</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>五十只鸟各自乱飞。只要打开对齐，几秒钟之后它们会看向同一个方向吗？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>把角度平均就行啦！数字嘛，加起来除以个数，搞定。</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>打开“直接平均角度”试试看。看看北方附近会发生什么。</div></div><div class="say "><img src="img/cast/moa.png" alt="茉雅" width="52" height="52"><div class="b"><span class="who">莫雅</span>在 0° 和 360° 的交界处，鸟会突然猛地转身！秩序指标也到不了 1。</div></div></div>
+  <div id="anim" data-hint="맞추기 세기와 이웃 거리를 바꿔 보세요. 아래 숫자는 질서 지표(1이면 모두 같은 쪽, 6장)입니다. &#x27;처음으로&#x27;를 누르면 방향을 다시 흩뜨립니다." data-alt="같은 쪽으로 — 맞추기와 벡터 평균 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wAli=1.0">在 3D 游乐场里调这个值看看 →</a>
+  <details class="fold"><summary>用 15 秒短视频再看一遍 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第 3 章 15 秒短视频：问题、实验画面、数字字幕三个部分"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>操场上只要有几个人开始朝同一方向跑，即使只看旁边的人跟着跑，很快整体也会朝一个方向跑起来。</p></div><div><h3>在现场</h3><p>无人机编队飞行中的“共识（consensus）”算法、多个传感器方向值的合并、风向统计（风向的平均）——都是把角度变成向量再求平均。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里做了简化</h3><p>如果直接照搬邻居的平均，整个鸟群会很快僵住。真实的鸟反应需要时间，而且会因体型和翅膀的力量而跟随的程度不同。这里为了简单，假设所有鸟的反应相同。</p><p class="kicker" style="margin:10px 0 0">推荐一并阅读：<a href="https://adminmrobo.github.io/math_basic_for_ai_dictionary/03_vector_ops.html">数学图鉴第3章 · 向量运算——加法、点积、长度、角度</a></p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用Python验证同样的数值</h2>
+  <p>下面的代码原样实现了本章的计算。附上了实际运行的输出和图形。</p>
+  <details class="fold"><summary>用教案中的 Python 代码看看（不懂也没关系） <span class="sub">python/ch03_alignment.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>avg = vels.mean(0)</code></td><td>把速度箭头的横向、纵向分别平均</td></tr><tr><td><code>avg - mine</code></td><td>对齐力 = 平均 − 我的速度</td></tr><tr><td><code>np.arctan2(m[:, 1], m[:, 0])</code></td><td>把相加得到的箭头方向换算回角度</td></tr></table>
+    <pre class="code"><code># 第3章 对齐——用邻居速度的平均（向量平均）来统一方向。直接平均角度是错的
+# 运行：python ch03_alignment.py  →  ch03_alignment.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+T2 = lambda v: &quot;(&quot; + &quot;, &quot;.join(f&quot;{x:g}&quot; for x in v) + &quot;)&quot;   # (横, 纵) 便于阅读
+
+vels = np.array([[2.0, 0.0], [1.0, 1.0], [0.0, 2.0]])
+mine = np.array([2.0, -1.0])
+avg = vels.mean(0)
+print(f&quot;邻居速度 {&#x27;, &#x27;.join(T2(v) for v in vels)} → 平均 {T2(avg)}&quot;)
+print(f&quot;对齐力 = 平均 − 我的速度 = {T2(avg - mine)}&quot;)
+
+a, b = 350.0, 10.0
+print(f&quot;角度 {a:.0f}° 和 {b:.0f}° 直接平均 → {(a + b) / 2:.0f}°  (正好相反!)&quot;)
+v = np.array([math.cos(math.radians(a)) + math.cos(math.radians(b)), math.sin(math.radians(a)) + math.sin(math.radians(b))])
+print(f&quot;用向量相加求方向 → {round(math.degrees(math.atan2(v[1], v[0]))) % 360:.0f}°&quot;)
+
+# 50 只鸟，只做“转向邻居平均方向”：秩序指标（1 表示全部同向）会增大
+rng = np.random.default_rng(3)
+N, L, R = 50, 10.0, 2.5
+pos = rng.uniform(0, L, (N, 2)); ang = rng.uniform(-np.pi, np.pi, N)
+order = []
+for step in range(120):
+    u = np.c_[np.cos(ang), np.sin(ang)]
+    order.append(np.linalg.norm(u.sum(0)) / N)
+    d = pos[:, None, :] - pos[None, :, :]; d -= L * np.round(d / L)
+    nb = (d ** 2).sum(2) &lt; R * R
+    m = nb.astype(float) @ u
+    ang = np.arctan2(m[:, 1], m[:, 0])
+    pos = (pos + 0.1 * np.c_[np.cos(ang), np.sin(ang)]) % L
+print(f&quot;秩序指标: 开始 {order[0]:.3f} → 10 步 {order[10]:.3f} → 120 步 {order[-1]:.3f}&quot;)
+
+fig, ax = plt.subplots(figsize=(7, 3.6), dpi=110)
+ax.plot(order, color=&quot;#2f7fb8&quot;, lw=2); ax.set_ylim(0, 1.05)
+ax.set_xlabel(&quot;step&quot;); ax.set_ylabel(&quot;order (|sum of unit velocities| / N)&quot;); ax.set_title(&quot;Alignment only: 50 birds turn the same way&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_alignment.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">邻居速度 (2, 0), (1, 1), (0, 2) → 平均 (1, 1)
+对齐力 = 平均 − 我的速度 = (-1, 2)
+角度 350° 和 10° 直接平均 → 180°  (正好相反!)
+用向量相加求方向 → 0°
+秩序指标: 开始 0.240 → 10 步 0.998 → 120 步 1.000</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_07_starling/blob/main/python/notebooks/ch03_alignment.ipynb">在 Colab 中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch03_alignment.webp" alt="同一方向——对齐与向量平均 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch03_alignment.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 如何让AI编写这段代码</h2>
+  <div class="prompt"><h3>用于生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）写一段计算鸟群“对齐”的代码。
+- 输出邻居速度 (2, 0)、(1, 1)、(0, 2) 的平均，以及我的速度 (2, -1) 对应的对齐力（平均 − 我的速度）。
+- 输出角度 350° 与 10° 直接按数字平均的结果，以及用 (cos, sin) 箭头相加求得的方向（0~360°）。
+- 用种子 3 把 50 只鸟撒在边长为 10 的正方形（边缘相连的空间）内，以半径 2.5 内邻居（含自己）的单位方向之和决定方向，每步前进 0.1，共 120 步。
+- 每一步记录秩序指标 = |单位速度之和| ÷ 50，输出开始、10 步、120 步的值，并画成图。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断角——检查AI生成的代码，先看这里</h3><ol><li>是否把方向当作角度数字来平均——如果 350° 与 10° 得到 180°，说明没有转换成向量。</li><li>对齐力是否只用“平均 − 我的速度”——如果直接把平均本身当作力，那么即使鸟已经同向，也会持续加速。</li><li>在边缘相连的空间中计算距离时，是否漏掉了对面的邻居（d − L × round(d ÷ L)）。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上面的列表是写这类代码时常见的错误类型。要实际验证，请把 AI 写的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 和标准值对照：<code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 确认问题</h2>
+  <div class="quiz" data-right="맞아요. 합 (3, 3)을 이웃 수 3으로 나누면 (1, 1)입니다." data-wrong="가로끼리 더하면 3, 세로끼리 더하면 3이에요. 이웃 수로 나누는 것까지 해야 평균입니다."><b>问题 1. 邻居速度为 (2, 0)、(1, 1)、(0, 2) 时，平均速度是多少？</b><div class="opts"><button class="opt" data-ok="0">(3, 3)</button><button class="opt" data-ok="1">(1, 1)</button><button class="opt" data-ok="0">(2, 2)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 평균 − 내 속도 = 0이라 더 틀 필요가 없습니다." data-wrong="맞추기 = 평균 속도 − 내 속도예요. 둘이 같으면?"><b>问题 2. 如果我的速度已经和邻居平均相同，对齐力是多少？</b><div class="opts"><button class="opt" data-ok="0">等于平均速度的大小</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">等于我速度的两倍</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 위쪽과 아래쪽 화살표가 서로 지워집니다. 이웃이 정반대로 나뉘면 평균 방향이 없습니다." data-wrong="(0, 1)과 (0, −1)을 더해 보세요."><b>问题 3. 把方向 90° 和 270° 用箭头相加，结果是？</b><div class="opts"><button class="opt" data-ok="0">180°</button><button class="opt" data-ok="0">0°</button><button class="opt" data-ok="1">长度为 0——方向无法确定</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">可打印活动单（3 个问题 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>现在鸟们已经朝同一方向飞了。不过鸟群边缘的鸟在一点点向外漏掉。下一章是“向中心聚集”。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 上一章</small>第2章 分开</a><a class="next" href="ch04.html"><small>下一章 →</small>第4章 聚集</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>对齐</dt><dd>邻居速度的平均 − 我的速度。让方向与邻居一致</dd><dt>向量平均</dt><dd>把箭头的横向、纵向分别相加再除以个数。不会有角度平均的 360° 问题</dd><dt>圆形平均</dt><dd>把角度换成 (cos, sin) 后平均，再换回角度的方法</dd></dl>
+  <p class="kicker">所有章节的概念与关系，可在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch03", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 같은 쪽으로 — 맞추기와 벡터 평균 · 찌르레기 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"찌르레기 수학 연구실 · creature_math_07_starling","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/vector"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第3章 同一方向——对齐与向量平均 · 椋鸟数学实验室", "number": "03", "series": "椋鸟数学实验室 · creature_math_07_starling", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/vector-2d", "lab:concept/vector", "lab:concept/prompt", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_07_starling/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 같은 쪽으로 — 맞추기와 벡터 평균 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "title_ko": "3장 같은 쪽으로 — 맞추기와 벡터 평균 · 찌르레기 수학 연구실", "series_ko": "찌르레기 수학 연구실 · creature_math_07_starling", "suggestedCitation_ko": "안상선 (2026). 3장 같은 쪽으로 — 맞추기와 벡터 평균 · 찌르레기 수학 연구실. 찌르레기 수학 연구실 · creature_math_07_starling, v1.1.", "language": ["zh"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文字 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>） · M-Robo 公司 CEO · 图画：GPT图像 · 引擎 <a href="js/starling-core.js">starling-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
